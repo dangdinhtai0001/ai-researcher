@@ -23,7 +23,9 @@ recency_window_years: null         # 1-30 hoặc null
 language: vi
 style: intuition_first             # intuition_first | formal | example_driven
 study_aids: [glossary, self_check]  # + flashcards, exercises, reading_path
-output_format: md                  # md | docx | pdf
+output_format: md                  # md | docx | pdf (định dạng tệp, KHÁC output_profile)
+output_profile: learning           # learning = tài liệu học | report = báo cáo Deep Research
+citation_style: claim_id           # claim_id = [C-S01-001] | numeric = [1] + Tài liệu tham khảo
 
 human_gates: [outline, final]      # tập con của: brief, outline, final
 

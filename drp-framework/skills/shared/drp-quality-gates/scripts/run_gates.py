@@ -108,6 +108,50 @@ def topo_violations(sections: list[dict]) -> list[str]:
     return bad
 
 
+META_RE = re.compile(r"<!--\s*drp-meta:\s*([^>]*?)\s*-->", re.I)
+
+
+def load_block_policy() -> dict:
+    if yaml is None:
+        return {}
+    for parent in Path(__file__).resolve().parents:
+        candidate = parent / "configs" / "block-policy.yaml"
+        if candidate.exists():
+            return yaml.safe_load(candidate.read_text(encoding="utf-8")) or {}
+    return {}
+
+
+def chapter_kind(text: str, profile: str) -> str:
+    match = META_RE.search(text)
+    if match:
+        for part in match.group(1).split():
+            if part.startswith("kind="):
+                return part.split("=", 1)[1]
+    return "concept" if profile == "learning" else "deep_dive"
+
+
+def required_blocks(policy: dict, profile: str, kind: str, params: dict) -> set[str]:
+    profiles = policy.get("profiles") or {}
+    prof = profiles.get(profile) or profiles.get("learning") or {}
+    required = set(prof.get("always") or [])
+    kinds = prof.get("kinds") or {}
+    kind_cfg = kinds.get(kind) or kinds.get("default") or {}
+    required |= set(kind_cfg.get("required") or [])
+    for rule in prof.get("rules") or []:
+        when = rule.get("when") or {}
+        ok = True
+        for key, value in when.items():
+            if key == "depth_min":
+                ok = ok and int(params.get("depth_level", 1)) >= int(value)
+            elif key == "aid":
+                ok = ok and value in (params.get("study_aids") or [])
+            else:
+                ok = ok and params.get(key) == value
+        if ok:
+            required |= set(rule.get("require") or [])
+    return required
+
+
 def run(run_dir: Path, enable_extended: bool = True) -> dict:
     gates: list[dict] = []
 
@@ -191,22 +235,19 @@ def run(run_dir: Path, enable_extended: bool = True) -> dict:
         "mỗi chương trong [min x 0.9, max x 1.1]", f"{len(chapters) - len(qg08_failures)}/{len(chapters)} đạt",
         "; ".join(qg08_failures), ["S5"] if qg08_failures else [])
 
-    # QG-09 - khuôn chương
-    required = ["## Mục tiêu học", "## Tiền đề", "## Cơ chế chi tiết", "## Ví dụ", "## Đọc thêm"]
-    if params.get("learner_level") == "novice":
-        required.append("## Trực giác")
-    if int(params.get("depth_level", 1)) >= 2:
-        required.append("## Sai lầm thường gặp")
-    if "self_check" in (params.get("study_aids") or []):
-        required.append("## Tự kiểm tra")
+    # QG-09 - khuôn chương theo configs/block-policy.yaml
+    policy = load_block_policy()
+    profile = params.get("output_profile", "learning")
     qg09_failures = []
     for sid, path in chapters.items():
         text = path.read_text(encoding="utf-8")
-        missing = [h for h in required if h not in text]
+        kind = chapter_kind(text, profile)
+        required = required_blocks(policy, profile, kind, params)
+        missing = [h for h in sorted(required) if f"## {h}" not in text]
         if missing:
             qg09_failures.append(f"{sid}: thiếu {', '.join(missing)}")
     add("QG-09", "chapter", "fail" if qg09_failures else "pass",
-        "100% chương đủ mục PHẢI", f"{len(chapters) - len(qg09_failures)}/{len(chapters)} đạt",
+        "100% chương đủ mục PHẢI theo block-policy", f"{len(chapters) - len(qg09_failures)}/{len(chapters)} đạt",
         "; ".join(qg09_failures), ["S5", "S5A"] if qg09_failures else [])
 
     # QG-10 - trích nguyên văn
@@ -233,6 +274,28 @@ def run(run_dir: Path, enable_extended: bool = True) -> dict:
         claim_ids = {c.get("claim_id") for c in claims}
         for sid, path in chapters.items():
             text = path.read_text(encoding="utf-8")
+            if profile == "report":
+                kind = chapter_kind(text, profile)
+                if kind in ("deep_dive", "default"):
+                    analysis = re.search(r"^##\s+Phân tích chi tiết\s*$", text, re.MULTILINE)
+                    a_text = text[analysis.end():].split("\n## ", 1)[0] if analysis else ""
+                    if len(re.findall(r"^###\s+", a_text, re.MULTILINE)) < 1:
+                        qg13_failures.append(f"{sid}: Phân tích chi tiết chưa có tiểu mục")
+                    risk = re.search(r"^##\s+Điểm nghẽn & rủi ro\s*$", text, re.MULTILINE)
+                    r_text = text[risk.end():].split("\n## ", 1)[0] if risk else ""
+                    if words(r_text) < 40:
+                        qg13_failures.append(f"{sid}: Điểm nghẽn & rủi ro < 40 từ")
+                elif kind == "synthesis":
+                    summary = re.search(r"^##\s+Tóm tắt điều hành\s*$", text, re.MULTILINE)
+                    s_text = text[summary.end():].split("\n## ", 1)[0] if summary else ""
+                    if "luận điểm" not in s_text.lower():
+                        qg13_failures.append(f"{sid}: Tóm tắt điều hành thiếu Luận điểm")
+                    rec = re.search(r"^##\s+Khuyến nghị hành động\s*$", text, re.MULTILINE)
+                    rec_text = (text[rec.end():].split("\n## ", 1)[0] if rec else "").lower()
+                    for tag in ("ngay lập tức", "ngắn hạn", "dài hạn"):
+                        if tag not in rec_text:
+                            qg13_failures.append(f"{sid}: thiếu khuyến nghị mức {tag!r}")
+                continue
             if depth >= 2:
                 pit = re.search(r"^##\s+Sai lầm thường gặp\s*$", text, re.MULTILINE)
                 pit_text = text[pit.end():].split("\n## ", 1)[0] if pit else ""

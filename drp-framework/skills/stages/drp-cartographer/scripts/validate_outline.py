@@ -29,6 +29,7 @@ FIELD_RE = re.compile(r"^-\s*([a-z_]+):\s*(.*)$")
 URL_RE = re.compile(r"https?://[^\s,\)\]]+")
 MEASURABLE_VERBS = ("giải thích", "so sánh", "tính", "mô tả", "phân tích", "trình bày",
                     "áp dụng", "thiết kế", "đánh giá", "chứng minh", "liệt kê", "xác định")
+SECTION_KINDS = {"concept", "mechanism", "measurement", "diagnosis", "tradeoff", "api"}
 
 
 def _err(code: str, message: str, location: str) -> dict:
@@ -46,7 +47,8 @@ def parse_outline(text: str) -> list[dict]:
         match = SECTION_RE.match(line.strip())
         if match:
             current = {"id": match.group(1), "title": match.group(2).strip(), "objective": "",
-                       "prerequisites": [], "maps_to": "", "structural_sources": []}
+                       "prerequisites": [], "maps_to": "", "structural_sources": [],
+                       "kind": "", "central_question": "", "thesis": "", "argument_steps": ""}
             sections.append(current)
             continue
         if current:
@@ -61,6 +63,8 @@ def parse_outline(text: str) -> list[dict]:
                     current["maps_to"] = value.strip('"').strip()
                 elif key == "structural_sources":
                     current["structural_sources"] = URL_RE.findall(value)
+                elif key in ("kind", "central_question", "thesis", "argument_steps"):
+                    current[key] = value
     return sections
 
 
@@ -115,6 +119,33 @@ def run(outline_path: Path, config_path: Path | None = None) -> dict:
             errors.append(_err("R-S1-05", "Thiếu maps_to", loc))
         if not section["structural_sources"]:
             errors.append(_err("R-S1-03", "Thiếu structural_sources (>= 1 URL)", loc))
+        depth = int(params.get("depth_level", 1))
+        if section["kind"] and section["kind"] not in SECTION_KINDS:
+            errors.append(_err("R-S1-07", f"kind không hợp lệ: {section['kind']!r}", loc))
+        if not section["kind"] and depth >= 2:
+            warnings.append(_warn("W-SPINE", "Thiếu kind; mặc định concept", loc))
+        question = section["central_question"]
+        if question:
+            if not question.rstrip().endswith("?"):
+                errors.append(_err("R-S1-07", "central_question phải là một câu hỏi", loc))
+        elif depth >= 2:
+            warnings.append(_warn("W-SPINE", "Thiếu central_question", loc))
+        if section["thesis"]:
+            if len(section["thesis"].split()) < 5:
+                errors.append(_err("R-S1-07", "thesis quá ngắn (cần >= 5 từ)", loc))
+        elif depth >= 3:
+            warnings.append(_warn("W-SPINE", "Thiếu thesis", loc))
+        steps = [s.strip() for s in section["argument_steps"].split("->") if s.strip()]
+        if steps:
+            if len(steps) < 3:
+                errors.append(_err("R-S1-07", f"argument_steps có {len(steps)} bước (cần >= 3)", loc))
+            for i, step in enumerate(steps):
+                if not step.rstrip().endswith("?") and not re.search(r"C-S\d{2}[a-z]?-\d{3}", step):
+                    errors.append(_err("R-S1-07", f"Bước {i + 1} không là câu hỏi hoặc claim id: {step!r}", loc))
+                if i and step.lower() == steps[i - 1].lower():
+                    warnings.append(_warn("W-SPINE", f"Hai bước trùng nhau liên tiếp: {step!r}", loc))
+        elif depth >= 3:
+            warnings.append(_warn("W-SPINE", "Thiếu argument_steps", loc))
 
     graph = {s["id"]: s["prerequisites"] for s in sections}
     if has_cycle(graph):
@@ -142,12 +173,14 @@ def run(outline_path: Path, config_path: Path | None = None) -> dict:
     }
 
 
-def _fixture(tmp: Path, outline: str, in_scope=("Alpha", "Beta"), max_sections=(1, 8)) -> tuple[Path, Path]:
+def _fixture(tmp: Path, outline: str, in_scope=("Alpha", "Beta"), max_sections=(1, 8),
+             depth: int = 1) -> tuple[Path, Path]:
     if yaml is None:
         raise RuntimeError("PyYAML là bắt buộc")
     (tmp / "outline.md").write_text(outline, encoding="utf-8")
     (tmp / "config.resolved.yaml").write_text(
-        yaml.safe_dump({"params": {"in_scope": list(in_scope), "max_sections": list(max_sections)}},
+        yaml.safe_dump({"params": {"in_scope": list(in_scope), "max_sections": list(max_sections),
+                                  "depth_level": depth}},
                        allow_unicode=True), encoding="utf-8")
     return tmp / "outline.md", tmp / "config.resolved.yaml"
 
@@ -157,12 +190,20 @@ VALID = """## S01 — Alpha
 - prerequisites: []
 - maps_to: "Alpha"
 - structural_sources: [https://example.org/a]
+- kind: concept
+- central_question: Vì sao Alpha cần ba bước?
+- thesis: Ba bước tách được ba câu hỏi khác nhau.
+- argument_steps: vì sao Alpha cần ba bước? -> điều gì xảy ra nếu gộp? -> bước ba làm gì?
 
 ## S02 — Beta
 - objective: So sánh được Beta với Alpha.
 - prerequisites: [S01]
 - maps_to: "Beta"
 - structural_sources: [https://example.org/a]
+- kind: mechanism
+- central_question: Beta khác Alpha ở đâu?
+- thesis: Beta thêm một bước kiểm tra.
+- argument_steps: Beta khác Alpha ở đâu? -> bước kiểm tra làm gì? -> khi nào nên dùng Beta?
 """
 
 
@@ -190,6 +231,19 @@ def self_test() -> int:
         rep = run(*_fixture(Path(tmp), VALID.replace("- structural_sources: [https://example.org/a]\n", "",
                                                   1)))
         checks.append(("missing_structural_source", any(e["code"] == "R-S1-03" for e in rep["errors"])))
+    with tempfile.TemporaryDirectory() as tmp:
+        rep = run(*_fixture(Path(tmp), VALID.replace("- kind: concept", "- kind: nonsense")))
+        checks.append(("invalid_kind", any(e["code"] == "R-S1-07" for e in rep["errors"])))
+    with tempfile.TemporaryDirectory() as tmp:
+        rep = run(*_fixture(Path(tmp), VALID.replace(
+            "vì sao Alpha cần ba bước? -> điều gì xảy ra nếu gộp? -> bước ba làm gì?",
+            "vì sao Alpha cần ba bước? -> bước ba làm gì?")))
+        checks.append(("short_argument", any(e["code"] == "R-S1-07" for e in rep["errors"])))
+    with tempfile.TemporaryDirectory() as tmp:
+        outline = "\n".join(line for line in VALID.splitlines()
+                            if not line.startswith(("- kind", "- central_question", "- thesis", "- argument_steps")))
+        rep = run(*_fixture(Path(tmp), outline, depth=4))
+        checks.append(("missing_spine_warning", any(w["code"] == "W-SPINE" for w in rep["warnings"])))
     for name, ok in checks:
         print(("PASS " if ok else "FAIL ") + name)
     return 0 if all(ok for _, ok in checks) else 1

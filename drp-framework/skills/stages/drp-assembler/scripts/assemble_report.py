@@ -28,6 +28,8 @@ except ImportError:  # pragma: no cover
 
 SECTION_RE = re.compile(r"^##\s+(S\d{2}[a-z]?)\s*[—–-]\s*(.+)$")
 FIELD_RE = re.compile(r"^-\s*([a-z_]+):\s*(.*)$")
+CITE_RE = re.compile(r"\[(C-S\d{2}[a-z]?-\d{3})\]")
+META_RE = re.compile(r"<!--\s*drp-meta:\s*[^>]*?-->", re.I)
 DISCLAIMER_TOPICS = ("pháp lý", "y tế", "tài chính", "legal", "medical", "financial")
 
 
@@ -62,6 +64,81 @@ def parse_outline(text: str) -> list[dict]:
 
 def _err(code: str, message: str, location: str) -> dict:
     return {"code": code, "message": message, "location": location}
+
+
+def load_claims(path: Path) -> dict[str, dict]:
+    claims: dict[str, dict] = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                claim = json.loads(line)
+                if claim.get("claim_id"):
+                    claims[claim["claim_id"]] = claim
+    return claims
+
+
+def render_citations(text: str, claims: dict[str, dict], style: str,
+                     order: list[str] | None = None) -> str:
+    """Đổi [C-Sxx-nnn] thành [n] theo lần xuất hiện đầu; order dùng chung toàn tài liệu."""
+    if style != "numeric":
+        return text
+    order = order if order is not None else []
+
+    def repl(match: re.Match) -> str:
+        cid = match.group(1)
+        if cid not in order:
+            order.append(cid)
+        return f"[{order.index(cid) + 1}]"
+
+    return CITE_RE.sub(repl, text)
+
+
+def references_md(order: list[str], claims: dict[str, dict]) -> list[str]:
+    lines = ["## Tài liệu tham khảo", ""]
+    for i, cid in enumerate(order, 1):
+        claim = claims.get(cid) or {}
+        text = claim.get("text") or "(không tìm thấy claim)"
+        urls = sorted({s.get("url") for s in claim.get("sources") or [] if s.get("url")})
+        lines.append(f"{i}. **{cid}** — {text} Nguồn: {', '.join(urls) if urls else '—'}")
+    return lines
+
+
+def number_chapter(text: str, chapter_no: int) -> str:
+    """Đánh số chương và khối theo kiểu báo cáo: ## N. Title, ### N.k. Block, #### H3."""
+    out: list[str] = []
+    block_no = 0
+    for line in text.splitlines():
+        if META_RE.match(line.strip()):
+            continue
+        if line.startswith("# "):
+            title = re.sub(r"^S\d{2}[a-z]?\s*(?:[—–-]\s*)?", "", line[2:].strip())
+            out.append(f"## {chapter_no}. {title}")
+        elif line.startswith("## "):
+            block_no += 1
+            out.append(f"### {chapter_no}.{block_no}. {line[3:].strip()}")
+        elif line.startswith("### "):
+            out.append(f"#### {line[4:].strip()}")
+        else:
+            out.append(line)
+    return "\n".join(out)
+
+
+def extract_block(text: str, name: str) -> str:
+    match = re.search(rf"^##\s+{re.escape(name)}\s*$", text, re.MULTILINE)
+    if not match:
+        return ""
+    rest = text[match.end():]
+    nxt = re.search(r"^##\s+", rest, re.MULTILINE)
+    return (rest[:nxt.start()] if nxt else rest).strip()
+
+
+def remove_block(text: str, name: str) -> str:
+    match = re.search(rf"^##\s+{re.escape(name)}\s*$", text, re.MULTILINE)
+    if not match:
+        return text
+    rest = text[match.end():]
+    nxt = re.search(r"^##\s+", rest, re.MULTILINE)
+    return text[:match.start()] + (rest[nxt.start():] if nxt else "")
 
 
 def run(run_dir: Path, version: str = "1.0.0", doc_date: str | None = None) -> dict:
@@ -105,35 +182,70 @@ def run(run_dir: Path, version: str = "1.0.0", doc_date: str | None = None) -> d
                 sources.append(json.loads(line))
 
     topic = config.get("topic", run_dir.name)
+    profile = config.get("output_profile", "learning")
+    citation_style = config.get("citation_style") or ("numeric" if profile == "report" else "claim_id")
+    claims = load_claims(run_dir / "claims.jsonl")
     in_scope = ", ".join(config.get("in_scope") or []) or "(Cartographer đề xuất)"
     out_scope = ", ".join(config.get("out_of_scope") or []) or "—"
-    front = [
-        f"# {topic}", "",
-        f"- **Run:** `{run_dir.name}`",
-        f"- **Phiên bản:** {version}",
-        f"- **Ngày:** {doc_date}",
-        f"- **Mục tiêu:** {config.get('goal', '')}",
-        f"- **Người học:** {config.get('learner_level', '')}",
-        f"- **Trong phạm vi:** {in_scope}",
-        f"- **Ngoài phạm vi:** {out_scope}",
-        "",
-        "## Cách đọc tài liệu",
-        "Đọc theo thứ tự ở bảng lộ trình học. Mỗi chương gồm mục tiêu, tiền đề, trực giác, cơ chế, "
-        "ví dụ, sai lầm thường gặp, tự kiểm tra và đọc thêm. Citation dạng `[C-Sxx-nnn]` trỏ tới claim "
-        "trong hệ thống bằng chứng của run.",
-    ]
-    if any(k in topic.lower() or k in in_scope.lower() for k in DISCLAIMER_TOPICS):
-        front += ["", "> **Lưu ý:** Tài liệu này không thay thế tư vấn chuyên môn."]
-    limitation_path = run_dir / "qa" / "limitations.md"
-    if limitation_path.exists():
-        front += ["", "## Báo cáo hạn chế", limitation_path.read_text(encoding="utf-8").strip()]
 
-    path_table = ["## Lộ trình học", "", "| # | Chương | Tiền đề | Thời gian đọc |", "|---|---|---|---|"]
-    for idx, section in enumerate(sections, 1):
-        chapter_words = words(chapters[section["id"]].read_text(encoding="utf-8"))
-        minutes = max(1, round(chapter_words / 200))
-        prereq = ", ".join(section["prerequisites"]) or "—"
-        path_table.append(f"| {idx} | {section['id']} — {section['title']} | {prereq} | ~{minutes} phút |")
+    limitation_path = run_dir / "qa" / "limitations.md"
+    limitation_md = limitation_path.read_text(encoding="utf-8").strip() if limitation_path.exists() else ""
+    disclaimer = any(k in topic.lower() or k in in_scope.lower() for k in DISCLAIMER_TOPICS)
+
+    if profile == "report":
+        front = [
+            f"# {topic}", "",
+            f"- **Run:** `{run_dir.name}`",
+            f"- **Phiên bản:** {version}",
+            f"- **Ngày:** {doc_date}",
+            f"- **Mục tiêu:** {config.get('goal', '')}",
+            f"- **Trong phạm vi:** {in_scope}",
+            f"- **Ngoài phạm vi:** {out_scope}",
+        ]
+        if disclaimer:
+            front += ["", "> **Lưu ý:** Tài liệu này không thay thế tư vấn chuyên môn."]
+        executive = ""
+        executive_section = ""
+        for section in sections:
+            text = chapters[section["id"]].read_text(encoding="utf-8")
+            meta = META_RE.search(text)
+            if meta and "kind=synthesis" in meta.group(0):
+                executive = extract_block(text, "Tóm tắt điều hành")
+                executive_section = section["id"]
+                break
+        if executive:
+            front += ["", "## Tóm tắt điều hành", executive]
+        front += ["", "## Mục lục", ""]
+        front += [f"{i}. {s['title']}" for i, s in enumerate(sections, 1)]
+        if limitation_md:
+            front += ["", "## Báo cáo hạn chế", limitation_md]
+        path_table = []
+    else:
+        front = [
+            f"# {topic}", "",
+            f"- **Run:** `{run_dir.name}`",
+            f"- **Phiên bản:** {version}",
+            f"- **Ngày:** {doc_date}",
+            f"- **Mục tiêu:** {config.get('goal', '')}",
+            f"- **Người học:** {config.get('learner_level', '')}",
+            f"- **Trong phạm vi:** {in_scope}",
+            f"- **Ngoài phạm vi:** {out_scope}",
+            "",
+            "## Cách đọc tài liệu",
+            "Đọc theo thứ tự ở bảng lộ trình học. Mỗi chương gồm mục tiêu, tiền đề, trực giác, cơ chế, "
+            "ví dụ, sai lầm thường gặp, tự kiểm tra và đọc thêm. Citation dạng `[C-Sxx-nnn]` trỏ tới claim "
+            "trong hệ thống bằng chứng của run.",
+        ]
+        if disclaimer:
+            front += ["", "> **Lưu ý:** Tài liệu này không thay thế tư vấn chuyên môn."]
+        if limitation_md:
+            front += ["", "## Báo cáo hạn chế", limitation_md]
+        path_table = ["## Lộ trình học", "", "| # | Chương | Tiền đề | Thời gian đọc |", "|---|---|---|---|"]
+        for idx, section in enumerate(sections, 1):
+            chapter_words = words(chapters[section["id"]].read_text(encoding="utf-8"))
+            minutes = max(1, round(chapter_words / 200))
+            prereq = ", ".join(section["prerequisites"]) or "—"
+            path_table.append(f"| {idx} | {section['id']} — {section['title']} | {prereq} | ~{minutes} phút |")
 
     glossary_md = ["## Glossary", "", "| Thuật ngữ | VI | Định nghĩa | Chương |", "|---|---|---|---|"]
     for entry in sorted(glossary, key=lambda e: str(e.get("term", "")).lower()):
@@ -149,13 +261,40 @@ def run(run_dir: Path, version: str = "1.0.0", doc_date: str | None = None) -> d
                 sources_md.append(f"- {src.get('url')} — truy cập {str(src.get('accessed_at', ''))[:10]}")
             sources_md.append("")
 
-    chapter_texts = [(section["id"], chapters[section["id"]].read_text(encoding="utf-8"))
-                     for section in sections]
-    full = "\n\n".join(["\n".join(front), "\n".join(path_table)]
-                       + [text for _, text in chapter_texts]
-                       + ["\n".join(glossary_md), "\n".join(sources_md)])
-    for sid, text in chapter_texts:
-        if text not in full:
+    raw_texts = [(section["id"], chapters[section["id"]].read_text(encoding="utf-8"))
+                 for section in sections]
+    if profile == "report" and executive_section:
+        raw_texts = [(sid, remove_block(text, "Tóm tắt điều hành") if sid == executive_section else text)
+                     for sid, text in raw_texts]
+    citation_order: list[str] = []
+    rendered: list[tuple[str, str]] = []
+    for idx, (sid, text) in enumerate(raw_texts, 1):
+        if profile == "report":
+            text = number_chapter(text, idx)
+        text = render_citations(text, claims, citation_style, citation_order)
+        rendered.append((sid, text))
+
+    parts = ["\n".join(front)]
+    if path_table:
+        parts.append("\n".join(path_table))
+    parts += [text for _, text in rendered]
+    if profile == "report":
+        if citation_order:
+            parts.append("\n".join(references_md(citation_order, claims)))
+    else:
+        parts += ["\n".join(glossary_md), "\n".join(sources_md)]
+    full = "\n\n".join(parts)
+
+    def normalize(text: str) -> str:
+        text = CITE_RE.sub("", text)
+        text = re.sub(r"\[\d+\]", "", text)
+        text = META_RE.sub("", text)
+        text = re.sub(r"^#{1,6}\s+.*$", "", text, flags=re.M)
+        return " ".join(text.split())
+
+    normalized_full = normalize(full)
+    for sid, text in raw_texts:
+        if normalize(text) not in normalized_full:
             errors.append(_err("E-CONTENT", f"Nội dung {sid} bị thay đổi khi ghép", sid))
     if errors:
         return _report(errors, warnings, len(chapters))
@@ -169,9 +308,12 @@ def run(run_dir: Path, version: str = "1.0.0", doc_date: str | None = None) -> d
         "run_id": run_dir.name,
         "version": version,
         "assembled_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "output_profile": profile,
+        "citation_style": citation_style,
+        "references": len(citation_order),
         "order": [s["id"] for s in sections],
         "chapters": [{"section": sid, "file": str(chapters[sid].relative_to(run_dir)), "sha256": sha256(text)}
-                     for sid, text in chapter_texts],
+                     for sid, text in raw_texts],
         "glossary_entries": len(glossary),
         "sources": len(sources),
         "limitation_report": limitation_path.exists(),
@@ -213,6 +355,16 @@ def _fixture(tmp: Path) -> Path:
         {"source_id": "S-0002", "url": "https://docs.example.net/b", "tier": "T2", "accessed_at": "2026-12-15", "status": "active"},
     ]
     (run_dir / "sources.jsonl").write_text("\n".join(json.dumps(s) for s in sources) + "\n", encoding="utf-8")
+    claims = [
+        {"claim_id": "C-S01-001", "section": "S01", "text": "Alpha có cơ chế A.", "key": True,
+         "sources": [{"url": "https://example.org/a", "tier": "T1", "accessed": "2026-12-15"}],
+         "confidence": 1.0, "status": "verified"},
+        {"claim_id": "C-S02-001", "section": "S02", "text": "Beta có cơ chế B.", "key": True,
+         "sources": [{"url": "https://docs.example.net/b", "tier": "T2", "accessed": "2026-12-15"}],
+         "confidence": 1.0, "status": "verified"},
+    ]
+    (run_dir / "claims.jsonl").write_text("\n".join(json.dumps(c, ensure_ascii=False) for c in claims) + "\n",
+                                          encoding="utf-8")
     return run_dir
 
 
@@ -247,6 +399,25 @@ def self_test() -> int:
         rep = run(run_dir)
         full = (run_dir / "report" / "full.md").read_text(encoding="utf-8")
         checks.append(("limitation_report", rep["status"] == "pass" and "Báo cáo hạn chế" in full))
+    with tempfile.TemporaryDirectory() as tmp:
+        run_dir = _fixture(Path(tmp))
+        (run_dir / "report" / "S02-beta.md").write_text(
+            "# S02 Beta\n\n<!-- drp-meta: profile=report kind=synthesis -->\n\n"
+            "## Tóm tắt điều hành\nLuận điểm: Beta nhanh hơn.\n\n"
+            "## Khuyến nghị hành động\nDùng Beta [C-S02-001].\n", encoding="utf-8")
+        config = yaml.safe_load((run_dir / "config.resolved.yaml").read_text(encoding="utf-8"))
+        config["params"]["output_profile"] = "report"
+        (run_dir / "config.resolved.yaml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
+        rep = run(run_dir, "1.0.0", "2026-12-15")
+        full = (run_dir / "report" / "full.md").read_text(encoding="utf-8")
+        checks.append(("report_assembly", rep["status"] == "pass"))
+        checks.append(("report_no_learning_path", "## Lộ trình học" not in full and "## Cách đọc" not in full))
+        checks.append(("report_numeric_citations", "[1]" in full and "[2]" in full))
+        checks.append(("report_references", "## Tài liệu tham khảo" in full and "**C-S01-001**" in full))
+        checks.append(("report_numbered", "## 1. Alpha" in full and "## 2. Beta" in full))
+        checks.append(("report_exec_summary_once",
+                       full.count("Luận điểm: Beta nhanh hơn.") == 1
+                       and full.index("## Tóm tắt điều hành") < full.index("## 1. Alpha")))
     for name, ok in checks:
         print(("PASS " if ok else "FAIL ") + name)
     return 0 if all(ok for _, ok in checks) else 1

@@ -67,11 +67,13 @@ extended_gates: [QG-13, QG-14]   # mặc định bật
 # Execution Procedure
 
 1. **Chạy script trước** (R-S6-01): QG-01..QG-14 (subset tất định) từ `drp-quality-gates`. Không chấm LLM khi script chưa xong.
-2. **Chấm QG-12** theo rubric 1–5 cho từng chương:
+2. **Chấm QG-12** theo rubric 1–5 cho từng chương (6 tiêu chí):
    - Thuật ngữ được giải thích trước khi dùng.
    - Bước suy luận không nhảy cóc.
    - Ví dụ vừa sức với `learner_level`.
    - Trực giác và cơ chế khớp nhau.
+   - Mạch lập luận xuyên khối: câu hỏi trung tâm được trả lời và quay lại; khối sau nối khối trước; tiểu mục là bước lập luận, không là nhãn chủ đề. Với `output_profile=report`: luận điểm ở Tóm tắt điều hành khớp với các nhánh Phân tích và Khuyến nghị; mỗi nhánh có câu hỏi riêng và bảng so sánh/điểm nghẽn.
+   - Kinh tế khối: mỗi khối có lý do tồn tại, không khối trang trí; ví dụ là bằng chứng có phân tích, không phải minh họa rời. Với `output_profile=report`: không lặp lại toàn bộ báo cáo trong từng chương; mỗi chương làm đúng vai trò của nó.
    Điều kiện đạt: trung bình ≥ 4.0 và không chương nào < 3.
 3. **Xác nhận QG-13/QG-14** (mặc định bật):
    - QG-13 độ sâu: chương có đủ thành phần bắt buộc theo `depth_level` (§3.2), kèm `evidence` vị trí.

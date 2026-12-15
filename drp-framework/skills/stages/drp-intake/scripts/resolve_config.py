@@ -42,7 +42,7 @@ ALLOWED_KEYS = {
     "research_questions_per_section", "sources_per_section_min", "min_sources_per_claim",
     "source_tiers_allowed", "recency_window_years", "verification_rounds",
     "gap_fill_max_iterations", "words_per_section", "language", "style", "study_aids",
-    "output_format", "budget", "human_gates",
+    "output_format", "budget", "human_gates", "output_profile", "citation_style",
 }
 
 DEFAULTS = {
@@ -51,6 +51,7 @@ DEFAULTS = {
     "source_tiers_allowed": ["T1", "T2", "T3"], "recency_window_years": None,
     "language": "vi", "style": "intuition_first", "study_aids": ["glossary", "self_check"],
     "output_format": "md", "human_gates": ["outline", "final"],
+    "output_profile": "learning", "citation_style": "claim_id",
 }
 
 

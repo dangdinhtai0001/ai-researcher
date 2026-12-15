@@ -1,20 +1,24 @@
 {
   "run_id": "<run_id>",
   "reviewed_at": "<iso-8601>",
-  "rubric_version": "proposed-1",
+  "rubric_version": "proposed-2",
   "sections": {
     "S01": {
       "scores": {
         "terminology": 4,
         "reasoning": 4,
         "examples": 5,
-        "intuition": 4
+        "intuition": 4,
+        "argument_thread": 4,
+        "block_economy": 4
       },
       "evidence": {
         "terminology": "<heading/đoạn cho điểm < 4>",
         "reasoning": "",
         "examples": "",
-        "intuition": ""
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
       },
       "notes": ""
     }

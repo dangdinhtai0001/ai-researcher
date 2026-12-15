@@ -11,6 +11,7 @@
     "run_id": {"type": "string", "pattern": "^(auto|[0-9]{8}-[a-z0-9-]+)$", "default": "auto"},
     "topic": {"type": "string", "minLength": 3, "maxLength": 200},
     "goal": {"enum": ["understand", "practice", "exam", "design"], "default": "understand"},
+    "output_profile": {"enum": ["learning", "report"], "default": "learning"},
     "learner_level": {"enum": ["novice", "intermediate", "advanced"], "default": "novice"},
     "prior_knowledge": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1}, "default": []},
     "in_scope": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
@@ -47,6 +48,7 @@
       "default": ["glossary", "self_check"]
     },
     "output_format": {"enum": ["md", "docx", "pdf"], "default": "md"},
+    "citation_style": {"enum": ["claim_id", "numeric"], "default": "claim_id"},
     "budget": {"$ref": "#/$defs/budget"},
     "human_gates": {
       "type": "array",
@@ -62,7 +64,8 @@
         "seed_sources", "preset", "depth_level", "max_sections", "research_questions_per_section",
         "sources_per_section_min", "min_sources_per_claim", "source_tiers_allowed",
         "recency_window_years", "verification_rounds", "gap_fill_max_iterations",
-        "words_per_section", "language", "style", "study_aids", "output_format", "budget", "human_gates"
+        "words_per_section", "language", "style", "study_aids", "output_format", "budget", "human_gates",
+        "output_profile", "citation_style"
       ]
     },
     "sectionsRange": {

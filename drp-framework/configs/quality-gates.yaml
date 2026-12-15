@@ -111,9 +111,9 @@ gates:
 
   - id: QG-12
     name: "Phù hợp trình độ"
-    metric: "điểm rubric 1-5 trung bình (thuật ngữ được giải thích, bước suy luận không nhảy, ví dụ vừa sức, trực giác khớp cơ chế)"
+    metric: "điểm rubric 1-5 trung bình (thuật ngữ được giải thích, bước suy luận không nhảy, ví dụ vừa sức, trực giác khớp cơ chế, mạch lập luận xuyên khối, kinh tế khối)"
     threshold: "trung bình >= 4.0; không chương nào < 3"
-    method: "Reviewer chấm theo rubric Phụ lục D.6"
+    method: "Reviewer chấm theo rubric Phụ lục D.6 + references/qg12-rubric.md"
     scope: chapter
     required: true
     routing: [S5]

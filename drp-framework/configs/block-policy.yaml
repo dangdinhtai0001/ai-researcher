@@ -1,0 +1,118 @@
+# block-policy.yaml
+# Chính sách khối của một chương: khối nào bắt buộc/tùy chọn theo output_profile,
+# kind của section, depth_level, goal và study_aids.
+#
+# Nguồn chuẩn: DRP-SPEC-001 §6.2 (khuôn chương co giãn, 15 mục). File này thay cho
+# danh sách 8 khối cố định trước đây của drp-writer: §6.2 là hợp đồng, còn đây là
+# cách vận hành hóa nó. Script đọc file này: check_chapter.py, run_gates.py (QG-09).
+#
+# Cách dùng:
+# - `always`: khối luôn bắt buộc với profile.
+# - `kinds.<kind>.required|optional`: khối theo loại section.
+# - `rules[].when`: điều kiện; khóa `depth_min` là ">=", các khóa khác là bằng.
+#     depth_min, goal, aid (thuộc study_aids), learner_level, kind, profile.
+# - `rules[].require`: các khối bắt buộc thêm khi điều kiện đúng.
+# - `block_order`: thứ tự chuẩn; khối có mặt phải theo thứ tự này.
+
+version: 1
+
+profiles:
+  learning:
+    label: "Tài liệu học có lập luận"
+    block_order:
+      - Mục tiêu học
+      - Tiền đề
+      - Trực giác
+      - Cơ chế chi tiết
+      - Ví dụ
+      - Sai lầm thường gặp
+      - So sánh phương án & trade-off
+      - Điều kiện biên & hệ quả
+      - Bối cảnh & lịch sử thiết kế
+      - Đối chiếu triển khai thực tế
+      - Vấn đề còn mở
+      - Tự kiểm tra
+      - Bài tập
+      - Tóm tắt ôn tập
+      - Đọc thêm
+    always:
+      - Mục tiêu học
+      - Tiền đề
+      - Cơ chế chi tiết
+      - Đọc thêm
+    kinds:
+      concept:
+        # Chương khái niệm: trực giác quan trọng; ví dụ có thể thay bằng ví dụ ngắn.
+        required: [Trực giác, Ví dụ, Tự kiểm tra]
+        optional: [Sai lầm thường gặp, So sánh phương án & trade-off, Vấn đề còn mở]
+      mechanism:
+        # Chương cơ chế: trực giác là tùy chọn (đúng §6.2 với learner không phải novice).
+        required: [Ví dụ, Sai lầm thường gặp, Tự kiểm tra]
+        optional: [Trực giác, So sánh phương án & trade-off, Điều kiện biên & hệ quả,
+                   Bối cảnh & lịch sử thiết kế, Đối chiếu triển khai thực tế, Vấn đề còn mở]
+      measurement:
+        required: [Trực giác, Ví dụ, Sai lầm thường gặp, Tự kiểm tra]
+        optional: [Điều kiện biên & hệ quả, Vấn đề còn mở]
+      diagnosis:
+        required: [Trực giác, Ví dụ, Sai lầm thường gặp, Tự kiểm tra]
+        optional: [So sánh phương án & trade-off, Điều kiện biên & hệ quả, Vấn đề còn mở]
+      tradeoff:
+        required: [So sánh phương án & trade-off, Điều kiện biên & hệ quả, Tự kiểm tra]
+        optional: [Trực giác, Ví dụ, Sai lầm thường gặp, Vấn đề còn mở]
+      api:
+        required: [Trực giác, Ví dụ, Sai lầm thường gặp, Tự kiểm tra]
+        optional: [Điều kiện biên & hệ quả, Đối chiếu triển khai thực tế]
+    rules:
+      - when: {depth_min: 2}
+        require: [Ví dụ, Sai lầm thường gặp]
+      - when: {depth_min: 3}
+        require: [So sánh phương án & trade-off, Điều kiện biên & hệ quả]
+      - when: {depth_min: 4}
+        require: [Bối cảnh & lịch sử thiết kế, Đối chiếu triển khai thực tế, Vấn đề còn mở]
+      - when: {learner_level: novice}
+        require: [Trực giác]
+      - when: {goal: design}
+        require: [So sánh phương án & trade-off]
+      - when: {goal: exam}
+        require: [Tóm tắt ôn tập]
+      - when: {aid: exercises}
+        require: [Bài tập]
+
+  report:
+    label: "Báo cáo Deep Research"
+    # Báo cáo là một lập luận cấp tài liệu: mỗi chương đảm nhận một vai trò
+    # (scope, context, deep_dive, synthesis), không lặp lại toàn bộ báo cáo.
+    block_order:
+      - Câu hỏi của nhánh
+      - Phân tích chi tiết
+      - Bảng so sánh hoặc ma trận
+      - Điểm nghẽn & rủi ro
+      - Điều chỉnh nhận thức
+      - Hiện trạng
+      - Xu hướng & biến động
+      - Hệ quả cho câu hỏi chính
+      - Mục tiêu & câu hỏi
+      - Nguồn dữ liệu
+      - Cách tiếp cận & hạn chế
+      - Tóm tắt điều hành
+      - Trade-off
+      - Khuyến nghị hành động
+      - Câu hỏi mở / bước tiếp theo
+    always: []
+    kinds:
+      scope:
+        required: [Mục tiêu & câu hỏi, Nguồn dữ liệu, Cách tiếp cận & hạn chế]
+        optional: []
+      context:
+        required: [Hiện trạng, Xu hướng & biến động, Hệ quả cho câu hỏi chính]
+        optional: []
+      deep_dive:
+        required: [Câu hỏi của nhánh, Phân tích chi tiết, Điểm nghẽn & rủi ro]
+        optional: [Bảng so sánh hoặc ma trận, Điều chỉnh nhận thức]
+      synthesis:
+        required: [Tóm tắt điều hành, Trade-off, Khuyến nghị hành động, Câu hỏi mở / bước tiếp theo]
+        optional: []
+      default:
+        required: [Câu hỏi của nhánh, Phân tích chi tiết, Điểm nghẽn & rủi ro]
+        optional: [Bảng so sánh hoặc ma trận, Điều chỉnh nhận thức]
+    rules: []

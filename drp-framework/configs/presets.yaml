@@ -54,3 +54,5 @@ defaults:
   study_aids: [glossary, self_check]
   output_format: md
   human_gates: [outline, final]
+  output_profile: learning
+  citation_style: claim_id

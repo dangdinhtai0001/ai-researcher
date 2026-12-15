@@ -94,7 +94,7 @@ Ngoài phạm vi:
 8. **Merge claim.** Sau khi các shard hoàn tất, dùng `drp-evidence-manager` để merge `notes/<id>.claims.jsonl` vào `claims.jsonl`. Orchestrator là chủ sở hữu ghi duy nhất.
 9. **S4.** Gọi `drp-critic` (bỏ qua nếu `verification_rounds=0`; khi đó chỉ tính confidence tự động). Áp verdict từ `claims.review.jsonl` vào `claims.jsonl`. Nếu còn gap và còn lượt lặp, tạo Task gap-fill **chỉ cho section có gap** (R-S4-04) rồi quay lại S4.
 10. **Hợp nhất glossary** từ `glossary_seed` + định nghĩa trong claim đã kiểm chứng.
-11. **S5 song song.** Gọi `drp-writer` cho từng section với notes/claims đã được duyệt.
+11. **S5 song song.** Render `S5-WRITER-INSTRUCTIONS.md` từ `templates/writer-instructions.md` (điền `run_id`, `output_profile`, `depth_level`, `learner_level`, `style`, `words_per_section`, tên template chương), rồi gọi `drp-writer` cho từng section với notes/claims đã được duyệt.
 12. **S5A.** Gọi `drp-assembler` để hợp nhất chương, front matter, glossary, nguồn.
 13. **S6.** Gọi `drp-reviewer`. Nếu QG fail: định tuyến theo loại lỗi (mục Routing trong `pipeline.yaml`), chạy lại **chỉ chương fail** qua S5 → S6, tối đa 2 vòng (R-S6-02). Không viết lại chương đã đạt.
 14. **G2.** Trình tài liệu + QA report. Chỉ chuyển S6A khi `approve`, hoặc `approve` kèm `accept_limitations: true` khi còn QG fail (R-S6-03).

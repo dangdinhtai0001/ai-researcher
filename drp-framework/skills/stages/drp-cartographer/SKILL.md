@@ -6,11 +6,11 @@ version: 1.0.0
 
 # Purpose
 
-Xây dựng cấu trúc tri thức của chủ đề nghiên cứu: outline các section, objective đo được, đồ thị tiền đề dạng DAG, ánh xạ phạm vi và nguồn cấu trúc cho từng section (S1). Outline phải được duyệt tại G1 trước khi nghiên cứu sâu.
+Xây dựng cấu trúc tri thức của chủ đề nghiên cứu: outline các section, objective đo được, đồ thị tiền đề dạng DAG, ánh xạ phạm vi, nguồn cấu trúc và **spine lập luận** (kind, câu hỏi trung tâm, các bước lập luận) cho từng section (S1). Outline phải được duyệt tại G1 trước khi nghiên cứu sâu.
 
 # Scope
 
-Trong phạm vi: thu thập nguồn cấu trúc, phân tích phạm vi chủ đề, đề xuất `in_scope` khi brief để rỗng, tạo section, prerequisite, thứ tự topo, `maps_to`, `structural_sources`.
+Trong phạm vi: thu thập nguồn cấu trúc, phân tích phạm vi chủ đề, đề xuất `in_scope` khi brief để rỗng, tạo section, prerequisite, thứ tự topo, `maps_to`, `structural_sources`, spine lập luận.
 
 Ngoài phạm vi: viết nội dung chương, nghiên cứu chuyên sâu thay Researcher, đưa kiến thức vào outline, thay đổi cấu hình.
 
@@ -74,6 +74,10 @@ structural_source_hints: [url]
    - `prerequisites`: danh sách id.
    - `maps_to`: mục phạm vi tương ứng hoặc `prerequisite-extra`.
    - `structural_sources`: ≥ 1 URL.
+   - `kind`: `concept | mechanism | measurement | diagnosis | tradeoff | api` (quyết định khối bắt buộc của chương).
+   - `central_question`: một câu hỏi mà chương phải trả lời (depth ≥ 2).
+   - `argument_steps`: chuỗi 3–6 câu hỏi lập luận, ngăn bằng `->`; bước sau chỉ có nghĩa khi bước trước đã trả lời (depth ≥ 3).
+   - `thesis` (tùy chọn): một câu định hướng, không phải kết luận có bằng chứng (R-S1-06).
 5. **Dựng đồ thị tiền đề.** Kiểm tra DAG (không chu trình) và sắp section theo thứ tự topo hợp lệ (R-S1-04). Nếu phát hiện chu trình, sửa quan hệ hoặc tách section.
 6. **Ánh xạ phạm vi.** Mỗi mục `in_scope` phải ánh xạ tới ≥ 1 section. Section ngoài `in_scope` nhưng là tiền đề bắt buộc gắn `maps_to: prerequisite-extra` kèm lý do (R-S1-05).
 7. **Chỉ cấu trúc.** Không đưa nội dung kiến thức, định nghĩa sâu hay kết luận vào outline (R-S1-06).
@@ -93,12 +97,18 @@ generated_at: 2026-12-15T10:30:00Z
 - prerequisites: []
 - maps_to: "Tiến trình và luồng"
 - structural_sources: [https://example.org/syllabus]
+- kind: mechanism
+- central_question: Vì sao kernel phải nhìn thấy từng luồng?
+- argument_steps: Kernel nhìn thấy gì khi một luồng chạy? -> Vì sao luồng và tiến trình dùng chung cơ chế clone? -> Khi nào mô hình nhiều tiến trình rẻ hơn?
 
 ## S02 — Lập lịch CPU
 - objective: So sánh được các thuật toán lập lịch theo thời gian chờ trung bình.
 - prerequisites: [S01]
 - maps_to: "Lập lịch CPU"
 - structural_sources: [https://example.org/toc]
+- kind: tradeoff
+- central_question: Chính sách nào tốt cho workload nào?
+- argument_steps: Đo công bằng và đáp ứng ra sao? -> Chính sách nào tối ưu loại nào? -> Cái giá của mỗi lựa chọn là gì?
 ```
 
 Kèm `coverage` (không bắt buộc trong file): mỗi mục `in_scope` → section(s); mỗi section → nguồn cấu trúc.
@@ -108,6 +118,7 @@ Kèm `coverage` (không bắt buộc trong file): mỗi mục `in_scope` → sec
 - ≥ 3 nguồn cấu trúc độc lập; `seed_sources` được ưu tiên và đã dùng nếu truy cập được.
 - Số section trong `max_sections`.
 - 100% section có đủ 6 trường; objective bắt đầu bằng động từ đo được.
+- Spine: 100% section có `kind`; depth ≥ 2 có `central_question` là câu hỏi; depth ≥ 3 có `argument_steps` ≥ 3 bước, mỗi bước là câu hỏi hoặc claim id, không trùng liên tiếp.
 - Đồ thị tiền đề là DAG; thứ tự section là topo hợp lệ.
 - 100% mục `in_scope` được ánh xạ (QG-01 tại G1).
 - 0 nội dung kiến thức trong outline.

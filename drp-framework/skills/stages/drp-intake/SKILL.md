@@ -105,6 +105,7 @@ resolved_at: "2026-12-15T10:00:00Z"
 params:
   topic: "Kiến thức chuyên sâu về hệ điều hành"
   goal: understand
+  output_profile: learning
   learner_level: novice
   preset: deep
   depth_level: 3

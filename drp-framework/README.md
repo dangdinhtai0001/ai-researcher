@@ -39,7 +39,7 @@ drp-framework/
 │   └── shared/          # 8 Shared Skills: SKILL.md + scripts/ + tests/ (+ references/)
 ├── schemas/             # brief, config, task, claim, source, artifact
 ├── configs/             # presets, quality-gates, source-tiers, security-policy
-├── templates/           # brief, outline, research-notes, report
+├── templates/           # brief, outline, research-notes, report, report-chapter, report-document, writer-instructions
 └── examples/
     └── operating-system-internals/brief.yaml
 ```
