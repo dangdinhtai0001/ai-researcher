@@ -1,0 +1,67 @@
+gaps:
+  - id: G-S20-001
+    section: S20
+    type: low_confidence
+    detail: "C-S20-004 chỉ có 1 nguồn T3, confidence 0.5 < 0.8; cần thêm nguồn T1/T2 độc lập."
+    iteration: 1
+    status: open
+  - id: G-S29-001
+    section: S29
+    type: low_confidence
+    detail: "C-S29-002 toàn nguồn T3, confidence 0.6 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S29-002
+    section: S29
+    type: low_confidence
+    detail: "C-S29-009 toàn nguồn T3, confidence 0.6 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S29-003
+    section: S29
+    type: low_confidence
+    detail: "C-S29-012 toàn nguồn T3, confidence 0.6 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S36-001
+    section: S36
+    type: low_confidence
+    detail: "C-S36-001 toàn nguồn T3, confidence 0.7 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S36-002
+    section: S36
+    type: low_confidence
+    detail: "C-S36-002 toàn nguồn T3, confidence 0.7 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S36-003
+    section: S36
+    type: low_confidence
+    detail: "C-S36-003 toàn nguồn T3, confidence 0.6 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S40-001
+    section: S40
+    type: low_confidence
+    detail: "C-S40-001 toàn nguồn T3, confidence 0.7 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S40-002
+    section: S40
+    type: low_confidence
+    detail: "C-S40-002 toàn nguồn T3, confidence 0.6 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S40-003
+    section: S40
+    type: low_confidence
+    detail: "C-S40-006 toàn nguồn T3, confidence 0.6 < 0.8; cần nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open
+  - id: G-S40-004
+    section: S40
+    type: insufficient_sources
+    detail: "Phương pháp gated chưa tìm được nguồn đáng tin trong ngân sách"
+    iteration: 1
+    status: open

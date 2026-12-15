@@ -1,0 +1,196 @@
+glossary:
+- term: Process
+  aliases:
+  - process
+  definition: Chương trình đang thực thi với không gian địa chỉ và tài nguyên riêng.
+  status: provisional
+  introduced_in: S01
+  term_vi: Tiến trình
+- term: Thread
+  aliases:
+  - thread
+  definition: Đơn vị thực thi trong tiến trình, chia sẻ không gian địa chỉ với các
+    luồng khác.
+  status: provisional
+  introduced_in: S01
+  term_vi: Luồng
+- term: Process Control Block
+  aliases:
+  - PCB
+  definition: Cấu trúc dữ liệu kernel lưu trạng thái và tài nguyên của tiến trình.
+  status: provisional
+  introduced_in: S05
+  term_vi: Khối điều khiển tiến trình
+- term: Thread Control Block
+  aliases:
+  - TCB
+  definition: Cấu trúc dữ liệu kernel lưu trạng thái thực thi của một luồng.
+  status: provisional
+  introduced_in: S05
+  term_vi: Khối điều khiển luồng
+- term: Scheduler
+  aliases:
+  - scheduler
+  definition: Thành phần kernel chọn tác vụ nào chạy trên CPU tiếp theo.
+  status: provisional
+  introduced_in: S07
+  term_vi: Bộ lập lịch
+- term: Run queue
+  aliases:
+  - runqueue
+  definition: Hàng đợi các tác vụ ở trạng thái runnable chờ CPU.
+  status: provisional
+  introduced_in: S07
+  term_vi: Hàng đợi sẵn sàng
+- term: Time slice
+  aliases:
+  - quantum
+  definition: Khoảng thời gian tối đa một tác vụ chạy trước khi bị xem xét chiếm CPU
+    lại.
+  status: provisional
+  introduced_in: S08
+  term_vi: Lượng tử thời gian
+- term: Context switch
+  aliases:
+  - context-switch
+  definition: Thao tác lưu trạng thái tác vụ đang chạy và khôi phục trạng thái tác
+    vụ kế tiếp.
+  status: provisional
+  introduced_in: S10
+  term_vi: Chuyển ngữ cảnh
+- term: Race condition
+  aliases:
+  - race
+  definition: Kết quả phụ thuộc vào thứ tự xen kẽ không xác định của các thao tác
+    đồng thời.
+  status: provisional
+  introduced_in: S12
+  term_vi: Điều kiện tranh chấp
+- term: Critical section
+  aliases:
+  - critical-section
+  definition: Đoạn mã truy cập tài nguyên chia sẻ cần được loại trừ tương hỗ.
+  status: provisional
+  introduced_in: S12
+  term_vi: Miền găng
+- term: Mutex
+  aliases:
+  - mutex
+  - lock
+  definition: Khóa đảm bảo tại một thời điểm chỉ một luồng vào miền găng.
+  status: provisional
+  introduced_in: S13
+  term_vi: Khóa loại trừ tương hỗ
+- term: Futex
+  aliases:
+  - fast-userspace-mutex
+  definition: Cơ chế kernel hỗ trợ chờ/thức cho mutex cài đặt chủ yếu ở user space.
+  status: provisional
+  introduced_in: S13
+  term_vi: Futex
+- term: Semaphore
+  aliases:
+  - semaphore
+  definition: Bộ đếm đồng bộ điều khiển số đơn vị tài nguyên được truy cập đồng thời.
+  status: provisional
+  introduced_in: S14
+  term_vi: Đèn hiệu
+- term: Condition variable
+  aliases:
+  - condvar
+  definition: Cơ chế chờ sự kiện đi kèm mutex, cho phép luồng ngủ đến khi điều kiện
+    đổi.
+  status: provisional
+  introduced_in: S14
+  term_vi: Biến điều kiện
+- term: Deadlock
+  aliases:
+  - deadlock
+  definition: Tập tác vụ chờ nhau vĩnh viễn vì mỗi tác vụ giữ tài nguyên tác vụ khác
+    cần.
+  status: provisional
+  introduced_in: S15
+  term_vi: Bế tắc
+- term: Virtual memory
+  aliases:
+  - VM
+  definition: Lớp trừu tượng ánh xạ địa chỉ ảo của tiến trình sang bộ nhớ vật lý hoặc
+    đĩa.
+  status: provisional
+  introduced_in: S19
+  term_vi: Bộ nhớ ảo
+- term: Page table
+  aliases:
+  - page-table
+  definition: Cấu trúc dữ liệu ánh xạ trang địa chỉ ảo sang khung vật lý.
+  status: provisional
+  introduced_in: S19
+  term_vi: Bảng trang
+- term: TLB
+  aliases:
+  - translation-lookaside-buffer
+  definition: Cache phần cứng lưu các ánh xạ trang gần nhất để tăng tốc chuyển địa
+    chỉ.
+  status: provisional
+  introduced_in: S19
+  term_vi: TLB
+- term: Page fault
+  aliases:
+  - pagefault
+  definition: Sự kiện khi truy cập trang chưa có ánh xạ hoặc chưa hiện diện trong
+    RAM.
+  status: provisional
+  introduced_in: S20
+  term_vi: Lỗi trang
+- term: Thrashing
+  aliases:
+  - thrashing
+  definition: Hệ thống dành phần lớn thời gian nạp/thải trang thay vì thực thi hữu
+    ích.
+  status: provisional
+  introduced_in: S22
+  term_vi: Trượt trang quá mức
+- term: Copy-on-write
+  aliases:
+  - COW
+  definition: Kỹ thuật chia sẻ trang vật lý cho đến khi một bên ghi thì mới sao chép.
+  status: provisional
+  introduced_in: S23
+  term_vi: Sao chép khi ghi
+- term: Page cache
+  aliases:
+  - pagecache
+  definition: Vùng RAM kernel giữ dữ liệu tệp đĩa để tăng tốc đọc và gom ghi.
+  status: provisional
+  introduced_in: S28
+  term_vi: Bộ đệm trang
+- term: File descriptor
+  aliases:
+  - fd
+  definition: Số nguyên đại diện cho tài nguyên I/O mở trong bảng mô tả của tiến trình.
+  status: provisional
+  introduced_in: S30
+  term_vi: Bộ mô tả tệp
+- term: Resource leak
+  aliases:
+  - leak
+  definition: Tài nguyên được cấp phát nhưng không bao giờ giải phóng, tích lũy theo
+    thời gian.
+  status: provisional
+  introduced_in: S32
+  term_vi: Rò rỉ tài nguyên
+- term: Backpressure
+  aliases:
+  - backpressure
+  definition: Cơ chế làm chậm nguồn sinh việc khi hệ phía sau không theo kịp.
+  status: provisional
+  introduced_in: S35
+  term_vi: Điều tiết ngược
+- term: Thundering herd
+  aliases:
+  - thundering-herd
+  definition: Hiện tượng nhiều tác vụ cùng thức dậy cho một sự kiện, tranh nhau xử
+    lý.
+  status: provisional
+  introduced_in: S39
+  term_vi: Bầy thức giấc

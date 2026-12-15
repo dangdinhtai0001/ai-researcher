@@ -1,0 +1,32 @@
+{
+  "run_id": "20261215-thread-process-memory-io",
+  "version": "1.0.0",
+  "published_at": "2026-12-15T16:25:00Z",
+  "formats": [
+    {
+      "format": "md",
+      "path": "exports/20261215-thread-process-memory-io/thread-process-memory-io-v1.0.0.md",
+      "sha256": "9aa6b8b842d4f9d59eb270ed5070e4e85208d7e775d807e3ced97edb33471bd6"
+    }
+  ],
+  "title": "Thread, process, bộ nhớ và I/O: từ cơ chế đến chẩn đoán nghẽn",
+  "language": "vi",
+  "author": "DRP",
+  "license": "CC-BY-4.0",
+  "qg_summary": {
+    "total": 14,
+    "pass": 9,
+    "fail": 1,
+    "skipped": 4,
+    "qg12_average": 4.49
+  },
+  "limitation": true,
+  "gate": {
+    "G2": "approved",
+    "accepted_limitations": true
+  },
+  "source_hashes": {
+    "report/full.md": "9aa6b8b842d4f9d59eb270ed5070e4e85208d7e775d807e3ced97edb33471bd6",
+    "claims.jsonl": "9e2b0280a7311d983344d046de5f538f9ca1a05d77fb0c5854855c203f8dea78"
+  }
+}

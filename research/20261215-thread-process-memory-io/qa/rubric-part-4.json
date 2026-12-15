@@ -1,0 +1,157 @@
+{
+  "run_id": "20261215-thread-process-memory-io",
+  "reviewed_at": "2026-12-15T23:12:43+07:00",
+  "rubric_version": "proposed-1",
+  "sections": {
+    "S31": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: RAII xuất hiện ở §Cơ chế chi tiết mà không mở rộng acronym (chỉ mô tả constructor/destructor), 'Pin' ở đoạn async chưa được giải thích. Reasoning/trace fd tái sử dụng và mutex destroy rất chặt, ví dụ đúng trình độ intermediate."
+    },
+    "S32": {
+      "scores": {
+        "terminology": 3,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "§Cơ chế chi tiết, đoạn 'Rò rỉ ẩn thường nằm ở thread-local': 'key TSD' dùng làm khái niệm trung tâm nhưng TSD không được mở rộng/định nghĩa (không có dẫn chương khác); cùng đoạn 'Về công cụ': 'các bit V/A' không giải thích; đoạn 2 dùng 'RSS' lần đầu mà không định nghĩa.",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Phần lớn thuật ngữ (EMFILE/EAGAIN, RLIMIT, fdinfo, WeakHashMap, phân loại Memcheck, LSan/ASan) được giải thích tốt; 3 thuật ngữ trên chưa được giải thích trước khi dùng. Lập luận đơn điệu hóa và baseline/xu hướng rõ ràng; 3 trace (fd, heap, luồng) vừa sức."
+    },
+    "S33": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: 'Nulgrind', 'origin tracking', 'redzone' (chỉ giải thích gián tiếp qua chức năng) chưa được định nghĩa rõ; shadow memory, quarantine, poison lại rất rõ. Ví dụ đọc shadow 10 byte và ví dụ LSan 7 byte cụ thể, đúng độ sâu."
+    },
+    "S34": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: 'async-signal-safe' chỉ được mô tả gián tiếp (không malloc/mutex/logging) chứ không định nghĩa; các giá trị KillMode được liệt kê nhưng không giải thích từng giá trị. Mạch lập luận thứ tự đóng cổng vào → drain → giải phóng rất chắc; trace deploy 7 bước gắn với systemd."
+    },
+    "S35": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: 'no internal processes' và '__DEVEL__sane_behavior' được nhắc mà không giải thích, 'work-conserving' chỉ gloss ngắn. memory.high/max, oom_score, pids.max, EMFILE/ENFILE, highWaterMark đều rõ; 3 trace (memory, pids, backpressure) tốt."
+    },
+    "S36": {
+      "scores": {
+        "terminology": 3,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "§M/M/1 và điểm gãy và §Trung bình và đuôi: 'FCFS' dùng lặp lại (cả §Ví dụ, §Tự kiểm tra) nhưng không mở rộng/định nghĩa; xuyên suốt §Định luật Little, §M/M/1, §Nhiều tầng, §Trung bình và đuôi có jargon nội bộ 'T3' trong ngoặc '(chưa xác minh: nguồn hiện có chỉ là T3)' mà người học không hiểu, không có giải thích hay dẫn nguồn.",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Suy luận đếm cửa sổ thời gian cho L = λW, bảng W = S/(1-ρ) và p99 = ln(100)·W đều được dẫn giải từng bước; ví dụ số (λ=1000, W=50ms → L=50; ρ≈0,98 → p99≈230ms) kiểm tra được. Chỉ vấp ở thuật ngữ chưa giải thích."
+    },
+    "S37": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: 'off-CPU stack', 'debugfs', 'cswch/s' chưa được định nghĩa; các thuật ngữ lõi (run queue, schedstat, voluntary/involuntary, lag/virtual deadline) rõ. Ví dụ schedstat được tính lại đúng (2,17 ms/lượt, ~8% chờ) và có kiểm tra chéo pidstat/perf sched."
+    },
+    "S38": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: 'watermark' (low/min) không giải thích; 'memory.oom.group' chỉ gloss. PSI some/full, reclaim/kswapd/direct, MemAvailable, overcommit, oom_score/adj, VmRSS/VmSwap, madvise được giải thích tốt. Kịch bản container 2 GiB đi đúng thứ tự đọc số liệu."
+    },
+    "S39": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: 'somaxconn', 'SO_REUSEPORT', 'EFD_SEMAPHORE', 'cswch/s' chưa giải thích. Thundering herd, EPOLLEXCLUSIVE, eventfd, level/edge-triggered, SQE/CQE được giải thích rõ; ví dụ 200 thread accept → 199 EAGAIN và ước lượng wakeup có ghi rõ là số học từ giả định."
+    },
+    "S40": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": ""
+      },
+      "notes": "Terminology 4: 'kprobes/uprobes', 'ring buffer', 'fault localization' chỉ được nêu tên. USE, RED, golden signals, white-box/black-box, root cause được định nghĩa đầy đủ. Ví dụ điều tra rò rỉ fd 6 bước + kế hoạch xác minh 3 mức + kiểm tra chéo strace khép kín vòng lặp."
+    }
+  }
+}

@@ -1,0 +1,253 @@
+{
+  "run_id": "20261215-thread-process-memory-io",
+  "version": "1.0.0",
+  "assembled_at": "2026-12-15T16:18:35+00:00",
+  "order": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40"
+  ],
+  "chapters": [
+    {
+      "section": "S01",
+      "file": "report\\S01-execution-models.md",
+      "sha256": "93f1c126a7dc34d2d50de96c68be34037b61a298f16f6c12c0c95ab316fc51ce"
+    },
+    {
+      "section": "S02",
+      "file": "report\\S02-process-lifecycle.md",
+      "sha256": "804190145ca73f5529b65b7a42e1fb71a00914cb66c001a669ce43b39e1a31ca"
+    },
+    {
+      "section": "S03",
+      "file": "report\\S03-process-api.md",
+      "sha256": "4b1e3e0fc490a8ff7a8fb2914ebc215f9ab7c6eff0d7d8973da32b4ca0c28298"
+    },
+    {
+      "section": "S04",
+      "file": "report\\S04-thread-models.md",
+      "sha256": "acfdb3357d1e72d105a3d6c8f5cdccbfaa4521c251d46a82c8d235c9dcc46fb9"
+    },
+    {
+      "section": "S05",
+      "file": "report\\S05-kernel-data.md",
+      "sha256": "ca211d12f66708a1e623cb11bc1ea147c25e929a9ca24b5cac614dfa286e550e"
+    },
+    {
+      "section": "S06",
+      "file": "report\\S06-thread-create-join-cancel.md",
+      "sha256": "c976b1e0b5e0051e3b7aaf9c02ff6e58674f4a9b3cf7668d30eabddecfef32f2"
+    },
+    {
+      "section": "S07",
+      "file": "report\\S07-scheduling-metrics.md",
+      "sha256": "061e5f8468486b769bb7efe3d62487f56bd22823fc1b3b40020876700c54cb62"
+    },
+    {
+      "section": "S08",
+      "file": "report\\S08-scheduling-policies.md",
+      "sha256": "2ccbc7f9894cfc876df643766585346259c5113ee5e91321d122d71c396f8e7d"
+    },
+    {
+      "section": "S09",
+      "file": "report\\S09-multicore-scheduling.md",
+      "sha256": "fc4fb147c9d0a1d19d2528cc75482f7c79b5af45a9ac01cb5f394498cf8eda21"
+    },
+    {
+      "section": "S10",
+      "file": "report\\S10-context-switch.md",
+      "sha256": "b257d0b767b1317ab5c0761424bfee67daa04d841d27dadd57f4a931aba5da8c"
+    },
+    {
+      "section": "S11",
+      "file": "report\\S11-realtime-priority-starvation.md",
+      "sha256": "88817aa887aae77d106422fb2296d0aa4b84ca610b8c8cabd1b0c18da4df4b16"
+    },
+    {
+      "section": "S12",
+      "file": "report\\S12-race-condition-critical-section.md",
+      "sha256": "ae80c8b19812aaf312ac34ca22119791419bea5143e312392826834104b9dec9"
+    },
+    {
+      "section": "S13",
+      "file": "report\\S13-locks-spinlock-mutex-futex.md",
+      "sha256": "100313c558ed3beaa94890f3093c7ff575a95652297261d85ed0a90c859b922b"
+    },
+    {
+      "section": "S14",
+      "file": "report\\S14-condition-variable-semaphore-monitor.md",
+      "sha256": "ebadd0f34f293e89f15288cd4582c43e8cd3e10fd3e42f0cf11c5f7643263451"
+    },
+    {
+      "section": "S15",
+      "file": "report\\S15-deadlock-strategies.md",
+      "sha256": "4a44edda140c3d0173438d62337ffb933846176fe997adc575272e276b993289"
+    },
+    {
+      "section": "S16",
+      "file": "report\\S16-concurrency-bugs.md",
+      "sha256": "5a5fda2c26a6861f629ed5e4ccd0e7516998232bce487b85da5c72afb4ad3031"
+    },
+    {
+      "section": "S17",
+      "file": "report\\S17-address-space.md",
+      "sha256": "34304a0dbba9f26c009f3ff1c97b6b8b05a4cdd2673a93ca4861efcefbffecdb"
+    },
+    {
+      "section": "S18",
+      "file": "report\\S18-dynamic-allocation.md",
+      "sha256": "77d9053859fdbc9accd4fd00b81ab54fb768ce45eaf6c9af678ad83a18a43a98"
+    },
+    {
+      "section": "S19",
+      "file": "report\\S19-paging-tlb.md",
+      "sha256": "89e2758a3c128531663b1dfc1cf478bdfbec1a6f399431c523d25cc3e646387d"
+    },
+    {
+      "section": "S20",
+      "file": "report\\S20-demand-paging.md",
+      "sha256": "089002caea7c5a97403c5b794e7804cc339226db2b2cbfc9cfb44401f9e6c976"
+    },
+    {
+      "section": "S21",
+      "file": "report\\S21-page-replacement-working-set.md",
+      "sha256": "7660717e7613f9d081d240bcb79cf4bd9628d27f6df6317f13bfeb2458cc6b48"
+    },
+    {
+      "section": "S22",
+      "file": "report\\S22-swapping-thrashing.md",
+      "sha256": "12c087db82662008d8c255b0dd840186ac13869cc30daa3b2974324f295cf094"
+    },
+    {
+      "section": "S23",
+      "file": "report\\S23-mmap-shared-memory-cow.md",
+      "sha256": "e55be4f86fc3f30bb13398768db054b6e4e05b835e8e3963ab5ef4480a35ff79"
+    },
+    {
+      "section": "S24",
+      "file": "report\\S24-io-models.md",
+      "sha256": "ec119aba134f0242a5211bee4d94e57dfab80ccd63ae75b2ed131bbf0fa1793c"
+    },
+    {
+      "section": "S25",
+      "file": "report\\S25-select-poll-epoll.md",
+      "sha256": "466f6812e93270ce9452b87942c39fb184aaab3a34d7134e783f8abc54fb9656"
+    },
+    {
+      "section": "S26",
+      "file": "report\\S26-interrupt-dma-driver.md",
+      "sha256": "5f7c585e74ceb71ca2b884206b7147d99ddf31f243a902c9a12e9d3de4289b17"
+    },
+    {
+      "section": "S27",
+      "file": "report\\S27-disk-io-scheduling.md",
+      "sha256": "8747555bac652afe4b18659147039a1011a7d17d45b6312e8bd1e600559ec2a6"
+    },
+    {
+      "section": "S28",
+      "file": "report\\S28-page-cache-writeback.md",
+      "sha256": "c4b8909c19384b46446c4a9ab0e2490d97c799f918b04a352f0268d7ee974127"
+    },
+    {
+      "section": "S29",
+      "file": "report\\S29-event-loop-thread-pool.md",
+      "sha256": "49690d6ebeb8e2a0e2092b5b51ee6f43cf74656cad14bd00000c494f0f095640"
+    },
+    {
+      "section": "S30",
+      "file": "report\\S30-resources-ownership.md",
+      "sha256": "7aa9473c9697e5025f9536a8782d3cbfdf08f0c663b945a40050a8ba940857e4"
+    },
+    {
+      "section": "S31",
+      "file": "report\\S31-ownership-release-order.md",
+      "sha256": "f5b4ace08b2924ef8cd6e99a83381e0229e9bc1ebbf3dcb0d8cf268cb229b785"
+    },
+    {
+      "section": "S32",
+      "file": "report\\S32-resource-leak-signals.md",
+      "sha256": "ff41686b30440f5a9f70bdc8f46b756cca58d2168c7962e3edb06c294c574407"
+    },
+    {
+      "section": "S33",
+      "file": "report\\S33-leak-detection-tools.md",
+      "sha256": "ff5efd66b5621a5930d1afdb2e552c9e2cb6e52f6c168ef40aee8efb053b3164"
+    },
+    {
+      "section": "S34",
+      "file": "report\\S34-safe-shutdown.md",
+      "sha256": "2efdcf1ce0337b09e684e5e5fbabf9ae3d904a60e2d65c5b84cf6e09fa1dd608"
+    },
+    {
+      "section": "S35",
+      "file": "report\\S35-resource-limits-cgroups.md",
+      "sha256": "c21a930acdcf6c9bd006f8c91c4d0c5209ce5858cb0044a2352458d5f55fed23"
+    },
+    {
+      "section": "S36",
+      "file": "report\\S36-little-law-queues-tail-latency.md",
+      "sha256": "eaff0fb70852685f648ef13d3dd374ad143948ab12ba4543c17def873d76063d"
+    },
+    {
+      "section": "S37",
+      "file": "report\\S37-cpu-saturation-context-switch-storm.md",
+      "sha256": "41ee3ec560650dd75bddbaec107fba6721e4bd20f8964a40406b2b1b5cf75919"
+    },
+    {
+      "section": "S38",
+      "file": "report\\S38-memory-saturation-oom-page-fault-storm.md",
+      "sha256": "66cb040c3f982d129698766b2aba8163049c5ae258a285eff4abccd6963877b7"
+    },
+    {
+      "section": "S39",
+      "file": "report\\S39-io-storm-thundering-herd.md",
+      "sha256": "1688fa5dfbbded7e7529c4341041e26c38ff36e8acb3b769adc236070a083aa4"
+    },
+    {
+      "section": "S40",
+      "file": "report\\S40-diagnostic-workflow-design.md",
+      "sha256": "65d4453c2efcd077d04bfc4940fed716dc0f8fd8dc6fe3e03bb3cf9767c9dd55"
+    }
+  ],
+  "glossary_entries": 26,
+  "sources": 332,
+  "limitation_report": true,
+  "warnings": []
+}

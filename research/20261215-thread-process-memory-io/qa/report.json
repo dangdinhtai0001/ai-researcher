@@ -1,0 +1,644 @@
+{
+  "run_id": "20261215-thread-process-memory-io",
+  "reviewed_at": "2026-12-15T16:15:09+00:00",
+  "summary": {
+    "gates_total": 14,
+    "pass": 9,
+    "fail": 1,
+    "error": 0,
+    "skipped": 4,
+    "chapters_scored": 40
+  },
+  "qg12": {
+    "average": 4.49,
+    "min_chapter": 3.0,
+    "status": "pass",
+    "sections": {
+      "S01": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Mô hình chương trình–tiến trình–luồng và bảng thuộc tính process-wide/per-thread rõ ràng; ví dụ /proc và fork–exec cụ thể, tăng dần độ khó. Còn dùng CFS, scheduling entity, LWP, IPC mà không mở rộng. Câu 'kernel không cần biết chúng thuộc cùng một chương trình' hơi quá: kernel vẫn quản lý thread group qua TGID."
+      },
+      "S02": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Bảng trạng thái R/S/D/T/Z/X gắn với chuyển đổi và hai hàng đợi; trace pipe, zombie và quan sát theo luồng đều tốt. CFS, vruntime, subreaper, init chưa được định nghĩa rõ."
+      },
+      "S03": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Fork/execve/wait được đặt trong vòng đời và mẫu thu hồi; ví dụ shell, posix_spawn và waitid WNOWAIT đều minh họa đúng cơ chế. Các cờ WNOHANG/WUNTRACED/WCONTINUED và MMU chỉ được liệt kê, chưa giải thích."
+      },
+      "S04": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Ba mô hình 1:1/N:1/M:N và đánh đổi runtime–kernel rõ; trace carrier thread tốt. Câu 'Java chuyển carrier thread sang virtual thread khác' mô tả ngược chiều mount/unmount; carrier thread được dùng trước khi định nghĩa."
+      },
+      "S05": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "PCB/TCB và mô hình task_struct dùng con trỏ chia sẻ được giải thích mạch lạc; ví dụ TGID 2000 và setuid rất cụ thể. Còn CFS, EEVDF, scheduling entity chưa mở rộng."
+      },
+      "S06": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 4,
+          "intuition": 5
+        },
+        "notes": "Join/detach/cancel, cancellation point và cleanup LIFO được trình bày tốt; trace worker giữ mutex minh họa đúng hậu quả. Code shutdown ghi `stop = 1` ngoài mutex trước broadcast — mẫu chưa an toàn về dữ liệu nếu worker đọc cờ dưới mutex."
+      },
+      "S07": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 4
+        },
+        "notes": "Các độ đo và bảng FCFS/SJF có số liệu kiểm được; cảnh báo trung bình che đuôi tốt. Ẩn dụ nhà hàng đồng nhất response time với 'món đầu tiên' trong khi cơ chế định nghĩa là lần đầu được CPU; vruntime/EEVDF chưa mở rộng."
+      },
+      "S08": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "MLFQ rules, quantum và bảng RR có kiểm chứng tay; lịch sử policy tốt. Aging, EDF, CBS, virtual deadline chưa được giải thích."
+      },
+      "S09": {
+        "average": 4.0,
+        "min": 3.0,
+        "scores": {
+          "terminology": 3,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 5
+        },
+        "notes": "Affinity/load balancing/sched_domain gắn với NUMA và cache-hot; ví dụ taskset/EINVAL/numactl thực tế. Đoạn sched_tick→softirq→domain→imbalance nén nhiều bước; ví dụ chưa có số đo cụ thể."
+      },
+      "S10": {
+        "average": 4.0,
+        "min": 3.0,
+        "scores": {
+          "terminology": 3,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 5
+        },
+        "notes": "Chuỗi context switch, CR3 và PTI/PCID được giải thích theo mức chi phí; trace hai kịch bản tốt. Lập luận ba mức chi phí gộp PTI (áp dụng mọi lần vào/ra kernel) với chuyển process nên dễ gây hiểu nhầm; ví dụ chưa có số đo thực."
+      },
+      "S11": {
+        "average": 4.0,
+        "min": 3.0,
+        "scores": {
+          "terminology": 3,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 5
+        },
+        "notes": "Ví von khoa cấp cứu khớp với starvation, aging và RT bandwidth. Cần bổ sung định nghĩa vruntime và ví dụ có trace."
+      },
+      "S12": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Mạch từ định nghĩa race condition đến data race và công cụ rất chặt; hai trace counter++ và ví dụ check-then-act đều có số liệu."
+      },
+      "S13": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Trace futex word = 0 với đúng hai điểm vào kernel rất rõ; phân biệt ba tầng khóa mạch lạc."
+      },
+      "S14": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Đối chiếu semaphore/condvar/monitor và Hoare/Mesa được triển khai nhất quán; ví dụ bounded buffer có chuyển trạng thái cụ thể."
+      },
+      "S15": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Bốn trace ví dụ (vòng wait-for, ww-mutex, self-deadlock, priority inheritance ba mức) đều cụ thể; ví von ngã tư khớp bốn điều kiện Coffman."
+      },
+      "S16": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Hai ví dụ code có trace thời gian rõ (lost wakeup và TOCTOU). Tiền đề nêu S15 dạy 'priority ceiling' nhưng S15 không trình bày cơ chế này."
+      },
+      "S17": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Ví dụ dòng maps được chú giải đầy đủ từng cột và nối đúng về PT_LOAD/VMA; phần 32-bit so với 64-bit hữu ích."
+      },
+      "S18": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Ví dụ free list [10, 30, 20] với yêu cầu 15 có trace cho cả ba chính sách; phân biệt hai loại phân mảnh được giữ nhất quán từ trực giác đến ví dụ."
+      },
+      "S19": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 4
+        },
+        "notes": "Ví dụ mảng int 4 MB với ~1024 phần tử mỗi trang và phép tách TLB miss/fault bằng mincore rất tốt; chỉ lệch nhẹ con số ở phần trực giác."
+      },
+      "S20": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Trace fault B1–B6 gắn đúng ru_minflt/ru_majflt; liên hệ Multics với frame allocator/PTE hiện đại rõ ràng."
+      },
+      "S21": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4
+        },
+        "notes": "Ví dụ Belady nêu 9/10 fault nhưng thiếu chuỗi truy cập cụ thể nên khó tái lập; PTE, kswapd, MGLRU dùng tại chỗ mà chưa giải thích."
+      },
+      "S22": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4
+        },
+        "notes": "PSI được giải thích cơ chế some/full nhưng acronym chỉ xuất hiện ở mục Đọc thêm; OOM killer/kswapd ngầm định đã biết. Bảng chẩn đoán 4 bước là ví dụ tốt nhưng chưa có giá trị output cụ thể."
+      },
+      "S23": {
+        "average": 4.25,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 5
+        },
+        "notes": "Trực giác sổ tay/tờ giấy khớp đầy đủ với mmap, shared memory, COW và KSM. DAX, tmpfs, userfaultfd, struct page chỉ được nhắc ở mức tóm tắt; ví dụ KSM không có số liệu."
+      },
+      "S24": {
+        "average": 4.25,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 5
+        },
+        "notes": "Ẩn dụ quán ăn phủ đúng bốn mô hình và trục ai-chờ/ai-giữ-đồ. SQPOLL và edge-triggered được dùng trước khi giải thích; các trace A/B không có số đo."
+      },
+      "S25": {
+        "average": 4.25,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 4
+        },
+        "notes": "Ví dụ tăng dần độ khó: bảng so sánh, vòng đời edge-triggered, eventfd, ước lượng 160 MB cho 1 triệu fd. open file description là khóa trọng tâm nhưng không định nghĩa tại chỗ; thundering herd chưa giải thích."
+      },
+      "S26": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4
+        },
+        "notes": "Mô hình bottom half ngủ trong ngữ cảnh tiến trình (xv6) được đặt cạnh softirq/BH của Linux mà không phân biệt rõ hai mô hình. Nhiều thuật ngữ kernel (softirq, workqueue, irq_chip, fasteoi, stvec) chỉ nêu tên."
+      },
+      "S27": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4
+        },
+        "notes": "Đoạn cơ chế dài, gộp nhiều cơ chế trong một khối; B-WF2Q+, FUA, NCQ, ioprio class chưa được giải thích đầy đủ. Ví dụ seek có số liệu, các ví dụ stat/scheduler chủ yếu là quy trình."
+      },
+      "S28": {
+        "average": 4.25,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 4,
+          "intuition": 4
+        },
+        "notes": "Mạch suy luận nối chặt từ write() đến durability và io_uring. folio, buffer_head chỉ được nhắc; một số kết luận bền dữ liệu dựa man page đơn lẻ."
+      },
+      "S29": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4
+        },
+        "notes": "aiocb chưa giải thích; nhiều nhận định libuv/Node.js được đánh dấu chưa xác minh. Ví dụ chat 10.000 kết nối minh họa tốt nhưng thiếu số đo."
+      },
+      "S30": {
+        "average": 4.25,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 5
+        },
+        "notes": "Ẩn dụ tủ hồ sơ khớp từng phần với fd, open file description, offset chia sẻ, close cuối và RLIMIT. mnt_id/ino, RAII, lsof còn ngầm định; các trace rò rỉ fd và offset sau fork tốt nhưng không có số đếm cụ thể."
+      },
+      "S31": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: RAII xuất hiện ở §Cơ chế chi tiết mà không mở rộng acronym (chỉ mô tả constructor/destructor), 'Pin' ở đoạn async chưa được giải thích. Reasoning/trace fd tái sử dụng và mutex destroy rất chặt, ví dụ đúng trình độ intermediate."
+      },
+      "S32": {
+        "average": 4.5,
+        "min": 3.0,
+        "scores": {
+          "terminology": 3,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Phần lớn thuật ngữ (EMFILE/EAGAIN, RLIMIT, fdinfo, WeakHashMap, phân loại Memcheck, LSan/ASan) được giải thích tốt; 3 thuật ngữ trên chưa được giải thích trước khi dùng. Lập luận đơn điệu hóa và baseline/xu hướng rõ ràng; 3 trace (fd, heap, luồng) vừa sức."
+      },
+      "S33": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: 'Nulgrind', 'origin tracking', 'redzone' (chỉ giải thích gián tiếp qua chức năng) chưa được định nghĩa rõ; shadow memory, quarantine, poison lại rất rõ. Ví dụ đọc shadow 10 byte và ví dụ LSan 7 byte cụ thể, đúng độ sâu."
+      },
+      "S34": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: 'async-signal-safe' chỉ được mô tả gián tiếp (không malloc/mutex/logging) chứ không định nghĩa; các giá trị KillMode được liệt kê nhưng không giải thích từng giá trị. Mạch lập luận thứ tự đóng cổng vào → drain → giải phóng rất chắc; trace deploy 7 bước gắn với systemd."
+      },
+      "S35": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: 'no internal processes' và '__DEVEL__sane_behavior' được nhắc mà không giải thích, 'work-conserving' chỉ gloss ngắn. memory.high/max, oom_score, pids.max, EMFILE/ENFILE, highWaterMark đều rõ; 3 trace (memory, pids, backpressure) tốt."
+      },
+      "S36": {
+        "average": 4.5,
+        "min": 3.0,
+        "scores": {
+          "terminology": 3,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Suy luận đếm cửa sổ thời gian cho L = λW, bảng W = S/(1-ρ) và p99 = ln(100)·W đều được dẫn giải từng bước; ví dụ số (λ=1000, W=50ms → L=50; ρ≈0,98 → p99≈230ms) kiểm tra được. Chỉ vấp ở thuật ngữ chưa giải thích."
+      },
+      "S37": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: 'off-CPU stack', 'debugfs', 'cswch/s' chưa được định nghĩa; các thuật ngữ lõi (run queue, schedstat, voluntary/involuntary, lag/virtual deadline) rõ. Ví dụ schedstat được tính lại đúng (2,17 ms/lượt, ~8% chờ) và có kiểm tra chéo pidstat/perf sched."
+      },
+      "S38": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: 'watermark' (low/min) không giải thích; 'memory.oom.group' chỉ gloss. PSI some/full, reclaim/kswapd/direct, MemAvailable, overcommit, oom_score/adj, VmRSS/VmSwap, madvise được giải thích tốt. Kịch bản container 2 GiB đi đúng thứ tự đọc số liệu."
+      },
+      "S39": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: 'somaxconn', 'SO_REUSEPORT', 'EFD_SEMAPHORE', 'cswch/s' chưa giải thích. Thundering herd, EPOLLEXCLUSIVE, eventfd, level/edge-triggered, SQE/CQE được giải thích rõ; ví dụ 200 thread accept → 199 EAGAIN và ước lượng wakeup có ghi rõ là số học từ giả định."
+      },
+      "S40": {
+        "average": 4.75,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5
+        },
+        "notes": "Terminology 4: 'kprobes/uprobes', 'ring buffer', 'fault localization' chỉ được nêu tên. USE, RED, golden signals, white-box/black-box, root cause được định nghĩa đầy đủ. Ví dụ điều tra rò rỉ fd 6 bước + kế hoạch xác minh 3 mức + kiểm tra chéo strace khép kín vòng lặp."
+      }
+    }
+  },
+  "gates": [
+    {
+      "id": "QG-01",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "100% in_scope được ánh xạ",
+      "measured": "0/0",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-02",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "0 chu trình; 0 forward reference",
+      "measured": "cycle=False; topo_violations=0; forward_refs=0",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-05",
+      "scope": "run",
+      "status": "fail",
+      "threshold": "100% key >= 0.8 hoặc nhãn; <= 5% nhãn",
+      "measured": "142/142 đạt; 7.0% nhãn",
+      "evidence": "",
+      "routed_to": [
+        "S3",
+        "S4"
+      ],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-06",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": ">= 2 domain gốc; >= 1 T1/T2",
+      "measured": "40/40 chương đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-08",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "mỗi chương trong [min x 0.9, max x 1.1]",
+      "measured": "40/40 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-09",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% chương đủ mục PHẢI",
+      "measured": "40/40 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-10",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "0 trích > 15 từ; <= 2% tổng từ",
+      "measured": "0 vi phạm",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-13",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% thành phần bắt buộc theo depth_level",
+      "measured": "40/40 chương đạt cấu trúc",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Heuristic cấu trúc; Reviewer xác nhận ngữ nghĩa",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-14",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% citation truy vết được (subset; fidelity mẫu do Critic/Reviewer)",
+      "measured": "0 citation không truy vết",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Phần mẫu câu không nguồn cần LLM",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-03",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": ">= 95% đoạn có citation; 100% key",
+      "measured": "structural subset đã có trong drp-citation-validator",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Cần mẫu LLM để xác định đoạn chứa claim",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-04",
+      "scope": "run",
+      "status": "skipped",
+      "threshold": ">= 98% URL 2xx; 100% citation có trong 99-sources",
+      "measured": "index subset đã có trong drp-citation-validator",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Kiểm HTTP cần network adapter",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-07",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "0 mâu thuẫn mở không nêu",
+      "measured": "0 conflicted claims",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Cần Reviewer đánh giá cách trình bày",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-11",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "100% chương áp dụng đạt ngưỡng tự kiểm tra",
+      "measured": "presence đã kiểm bởi QG-09",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Chất lượng câu hỏi tự kiểm tra cần phán đoán",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-12",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "trung bình >= 4.0; không chương < 3",
+      "measured": "trung bình 4.49; thấp nhất 3.0",
+      "evidence": "qa/rubric.json",
+      "routed_to": []
+    }
+  ],
+  "routing": [
+    {
+      "target": "S3",
+      "gates": [
+        "QG-05"
+      ]
+    },
+    {
+      "target": "S4",
+      "gates": [
+        "QG-05"
+      ]
+    }
+  ],
+  "status": "fail"
+}
