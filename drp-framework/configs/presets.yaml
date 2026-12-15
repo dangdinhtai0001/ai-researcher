@@ -1,0 +1,120 @@
+# presets.yaml
+# Nguồn chuẩn: DRP-SPEC-001 Phụ lục B (§3.3 tuyên bố Phụ lục B là nguồn giá trị chuẩn).
+# DEC-02: bảng trong §3.3 có giá trị khác Phụ lục B -> chỉ dùng Phụ lục B làm baseline.
+# Các preset dưới đây là baseline đã hiệu chỉnh TỐI THIỂU để thỏa C-01..C-08.
+# Giá trị gốc của Phụ lục B giữ trong upstream_appendix_b để truy vết.
+# C-05 (thời gian) là NÊN nên không hiệu chỉnh; quick/standard có thể phát cảnh báo.
+
+presets:
+  quick:
+    depth_level: 1
+    max_sections: [5, 8]
+    research_questions_per_section: [3, 3]
+    sources_per_section_min: 2
+    verification_rounds: 0
+    gap_fill_max_iterations: 0
+    words_per_section: [300, 500]
+    budget: {max_searches: 55, max_fetches: 30, max_parallel: 3, time_limit_min: 20}
+
+  standard:
+    depth_level: 2
+    max_sections: [10, 20]
+    research_questions_per_section: [3, 5]
+    sources_per_section_min: 4
+    verification_rounds: 1
+    gap_fill_max_iterations: 1
+    words_per_section: [600, 1000]
+    budget: {max_searches: 121, max_fetches: 106, max_parallel: 5, time_limit_min: 60}
+
+  deep:
+    depth_level: 3
+    max_sections: [20, 40]
+    research_questions_per_section: [4, 7]
+    sources_per_section_min: 8
+    verification_rounds: 2
+    gap_fill_max_iterations: 2
+    words_per_section: [1200, 1800]
+    budget: {max_searches: 310, max_fetches: 406, max_parallel: 8, time_limit_min: 150}
+
+  expert:
+    depth_level: 4
+    max_sections: [40, 60]
+    research_questions_per_section: [5, 8]
+    sources_per_section_min: 12
+    verification_rounds: 2
+    gap_fill_max_iterations: 3
+    words_per_section: [1800, 2500]
+    budget: {max_searches: 575, max_fetches: 910, max_parallel: 10, time_limit_min: 300}
+
+# Giá trị nguyên bản Phụ lục B (chỉ để truy vết, KHÔNG dùng trực tiếp).
+upstream_appendix_b:
+  quick:
+    depth_level: 1
+    max_sections: [5, 8]
+    research_questions_per_section: [2, 3]
+    sources_per_section_min: 2
+    verification_rounds: 0
+    gap_fill_max_iterations: 0
+    words_per_section: [200, 400]
+    budget: {max_searches: 40, max_fetches: 30, max_parallel: 3, time_limit_min: 20}
+  standard:
+    depth_level: 2
+    max_sections: [10, 20]
+    research_questions_per_section: [3, 5]
+    sources_per_section_min: 4
+    verification_rounds: 1
+    gap_fill_max_iterations: 1
+    words_per_section: [600, 1000]
+    budget: {max_searches: 120, max_fetches: 100, max_parallel: 5, time_limit_min: 60}
+  deep:
+    depth_level: 3
+    max_sections: [20, 40]
+    research_questions_per_section: [4, 7]
+    sources_per_section_min: 8
+    verification_rounds: 2
+    gap_fill_max_iterations: 2
+    words_per_section: [1200, 1800]
+    budget: {max_searches: 300, max_fetches: 250, max_parallel: 8, time_limit_min: 150}
+  expert:
+    depth_level: 4
+    max_sections: [40, 60]
+    research_questions_per_section: [5, 8]
+    sources_per_section_min: 12
+    verification_rounds: 2
+    gap_fill_max_iterations: 3
+    words_per_section: [1800, 2500]
+    budget: {max_searches: 600, max_fetches: 500, max_parallel: 10, time_limit_min: 300}
+
+calibration_notes:
+  - id: CAL-01
+    preset: quick
+    changes:
+      - "research_questions_per_section: [2,3] -> [3,3] (C-08; R-S2-02 yêu cầu >= 3 loại câu hỏi)"
+      - "words_per_section: [200,400] -> [300,500] (C-07; W_FLOOR[1]=300)"
+      - "budget.max_searches: 40 -> 55 (C-03; 8 x 3 x 1.5 = 36 <= 0.8 x (55-8) = 37.6)"
+  - id: CAL-02
+    preset: standard
+    changes:
+      - "budget.max_searches: 120 -> 121 (C-03; 20 x 3 x 1.5 = 90 <= 0.8 x (121-8) = 90.4)"
+      - "budget.max_fetches: 100 -> 106 (C-06; 20 x 4 = 80 <= 0.8 x (106-6) = 80)"
+  - id: CAL-03
+    preset: deep
+    changes:
+      - "budget.max_searches: 300 -> 310 (C-03; 40 x 4 x 1.5 = 240 <= 0.8 x (310-8) = 241.6)"
+      - "budget.max_fetches: 250 -> 406 (C-06; 40 x 8 = 320 <= 0.8 x (406-6) = 320)"
+  - id: CAL-04
+    preset: expert
+    changes:
+      - "budget.max_searches: 600 -> 575 (C-03 vẫn đạt; giữ 600 cũng hợp lệ, dùng 575 làm mức tối thiểu an toàn)"
+      - "budget.max_fetches: 500 -> 910 (C-06; 60 x 12 = 720 <= 0.8 x (910-6) = 723.2)"
+
+# Giá trị mặc định cấp tham số (DRP-SPEC-001 §3.1) khi không nằm trong preset.
+defaults:
+  min_sources_per_claim: 2
+  source_tiers_allowed: [T1, T2, T3]
+  recency_window_years: null
+  language: vi
+  style: intuition_first
+  study_aids: [glossary, self_check]
+  output_format: md
+  human_gates: [outline, final]

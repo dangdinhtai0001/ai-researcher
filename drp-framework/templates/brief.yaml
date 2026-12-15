@@ -1,0 +1,33 @@
+# brief.yaml — mẫu đầy đủ mọi khóa (DRP-SPEC-001 Phụ lục A)
+# Chỉ topic là bắt buộc. Giá trị dưới đây là mặc định.
+
+spec_version: "1.0"
+run_id: auto                       # auto = <yyyymmdd>-<slug>
+topic: "<bắt buộc>"                 # 3-200 ký tự
+
+goal: understand                   # understand | practice | exam | design
+learner_level: novice              # novice | intermediate | advanced
+prior_knowledge: []                # tối đa 20 mục
+in_scope: []                       # rỗng => Cartographer đề xuất, G1 tự bật (C-04)
+out_of_scope: []                   # không trùng in_scope
+seed_sources: []                   # URL giáo trình/tài liệu muốn ưu tiên
+
+preset: standard                   # quick | standard | deep | expert
+overrides: {}                      # ghi đè khóa bất kỳ trong §3.1, ví dụ {depth_level: 3}
+                                   # LƯU Ý: khóa xuất hiện cả ở top-level và trong overrides là lỗi cấu hình.
+
+min_sources_per_claim: 2
+source_tiers_allowed: [T1, T2, T3]  # T4 không bao giờ nằm trong sources của claim
+recency_window_years: null         # 1-30 hoặc null
+
+language: vi
+style: intuition_first             # intuition_first | formal | example_driven
+study_aids: [glossary, self_check]  # + flashcards, exercises, reading_path
+output_format: md                  # md | docx | pdf
+
+human_gates: [outline, final]      # tập con của: brief, outline, final
+
+# Các khóa có thể đặt trực tiếp thay vì trong overrides:
+# depth_level, max_sections, research_questions_per_section, sources_per_section_min,
+# verification_rounds, gap_fill_max_iterations, words_per_section,
+# budget: {max_searches, max_fetches, max_parallel, time_limit_min}

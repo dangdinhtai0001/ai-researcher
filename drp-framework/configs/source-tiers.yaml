@@ -1,0 +1,64 @@
+# source-tiers.yaml
+# Chính sách phân tầng nguồn theo DRP-SPEC-001 §5.1.
+
+tiers:
+  T1:
+    weight: 1.0
+    label: "Nguồn chuẩn"
+    examples:
+      - "Tiêu chuẩn/spec, RFC"
+      - "Tài liệu chính thức của nhà phát triển"
+      - "man page"
+      - "Mã nguồn upstream"
+      - "Bài báo qua bình duyệt"
+      - "Giáo trình chuẩn"
+    claim_rule: "Đủ để xác nhận một key claim."
+    can_sole_support_key_claim: true
+  T2:
+    weight: 0.8
+    label: "Nguồn học thuật/kỹ thuật có kiểm soát"
+    examples:
+      - "Giáo trình/bài giảng đại học"
+      - "Tài liệu kỹ thuật của nhà cung cấp"
+      - "Bài trình bày hội nghị"
+      - "Tạp chí chuyên ngành"
+    claim_rule: "Đủ làm nguồn chính khi có >= 2 nguồn độc lập."
+    can_sole_support_key_claim: false
+  T3:
+    weight: 0.5
+    label: "Nguồn cộng đồng có tác giả"
+    examples:
+      - "Blog kỹ thuật có tác giả xác định"
+      - "Tài liệu cộng đồng còn được bảo trì"
+    claim_rule: "Cần được hỗ trợ bởi nguồn T1/T2 cho key claim."
+    can_sole_support_key_claim: false
+  T4:
+    weight: 0.2
+    label: "Nguồn không kiểm soát"
+    examples:
+      - "Diễn đàn, Q&A"
+      - "Wiki không kiểm soát"
+      - "Nội dung SEO"
+    claim_rule: "Chỉ làm manh mối để tìm nguồn T1–T3; KHÔNG ĐƯỢC là nguồn duy nhất của bất kỳ claim nào."
+    can_sole_support_key_claim: false
+    allowed_in_claim_sources: false
+
+rules:
+  default_allowed_in_claims: [T1, T2, T3]
+  never_sole_source: [T4]
+  independence_definition: "Khác domain gốc VÀ không trích lại cùng một nguồn upstream."
+  recency:
+    applies_when: "recency_window_years != null"
+    stale_usage: "Chỉ dùng cho kiến thức nền tảng hoặc lịch sử, PHẢI đánh dấu."
+    version_claims: "PHẢI có as_of (R-S3-04)."
+
+confidence:
+  formula: "min(1.0, best_weight + 0.1 × (independent_sources − 1)) − 0.3 × open_conflict"
+  labels:
+    high: ">= 0.8"
+    medium: "0.5 – 0.79"
+    low: "< 0.5"
+  rules:
+    - "Key claim PHẢI đạt >= min_sources_per_claim nguồn độc lập HOẶC 1 nguồn T1."
+    - "Key claim medium PHẢI được Critic tìm thêm nguồn."
+    - "Key claim low KHÔNG ĐƯỢC tồn tại; chỉ dùng kèm cảnh báo hoặc loại bỏ."

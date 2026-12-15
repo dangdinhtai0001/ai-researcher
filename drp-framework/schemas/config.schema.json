@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drp.local/schemas/config.schema.json",
+  "title": "DRP Resolved Configuration",
+  "description": "config.resolved.yaml sau khi drp-intake áp preset, brief và overrides. Bất biến trong suốt run; S7 tạo config.resolved.v<N>.yaml.",
+  "type": "object",
+  "required": ["run_id", "spec_version", "framework_version", "resolved_at", "params", "budget_pools", "gates"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {"type": "string", "pattern": "^[0-9]{8}-[a-z0-9-]+$"},
+    "spec_version": {"type": "string"},
+    "framework_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "resolved_at": {"type": "string", "format": "date-time"},
+    "params": {"$ref": "brief.schema.json"},
+    "budget_pools": {
+      "type": "object",
+      "required": ["s1_reserved", "section_work", "gap_fill_reserve"],
+      "additionalProperties": false,
+      "properties": {
+        "s1_reserved": {"$ref": "#/$defs/pool"},
+        "section_work": {"$ref": "#/$defs/pool"},
+        "gap_fill_reserve": {"$ref": "#/$defs/pool"}
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}, "default": []},
+    "gates": {
+      "type": "object",
+      "required": ["G0", "G1", "G2"],
+      "additionalProperties": false,
+      "properties": {
+        "G0": {"enum": ["on", "off"]},
+        "G1": {"enum": ["on", "off"]},
+        "G2": {"enum": ["on", "off"]}
+      }
+    },
+    "config_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+  },
+  "$defs": {
+    "pool": {
+      "type": "object",
+      "required": ["searches", "fetches"],
+      "additionalProperties": false,
+      "properties": {
+        "searches": {"type": "integer", "minimum": 0},
+        "fetches": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

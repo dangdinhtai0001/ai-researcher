@@ -1,0 +1,154 @@
+# quality-gates.yaml
+# Định nghĩa QG theo DRP-SPEC-001 §7. QG-13/QG-14 là đề xuất (DEC-01) vì §7 chỉ có QG-01..QG-12
+# trong khi lịch sử thay đổi v1.1.0 nhắc tới QG-13 (độ sâu) và QG-14 (fidelity) kèm trường evidence.
+
+meta:
+  spec_ref: "DRP-SPEC-001 §7"
+  pass_condition: "Toàn bộ QG-01..QG-12 đạt (QG-13/14 chỉ chặn khi được bật và phê duyệt)."
+  status_enum: [pass, fail, error, skipped]
+  evidence_required_for: [fail, error]
+
+gates:
+  - id: QG-01
+    name: "Phủ outline"
+    metric: "phần trăm mục in_scope được ánh xạ tới >= 1 section"
+    threshold: "100%"
+    method: "script đối chiếu maps_to trong outline"
+    scope: run
+    required: true
+    routing: [S1]
+
+  - id: QG-02
+    name: "Toàn vẹn tiền đề"
+    metric: "số chu trình trong đồ thị tiền đề; số thuật ngữ dùng trước chương định nghĩa không có dẫn"
+    threshold: "0 chu trình; 0 vi phạm (trừ khi có dẫn 'xem chương Sxx')"
+    method: "script trên đồ thị outline + glossary"
+    scope: run
+    required: true
+    routing: [S1, S5, drp-glossary-manager]
+
+  - id: QG-03
+    name: "Phủ trích dẫn"
+    metric: "tỷ lệ đoạn chứa claim có citation; tỷ lệ key claim có citation"
+    threshold: ">= 95% đoạn chứa claim; 100% key claim"
+    method: "script + mẫu LLM"
+    scope: chapter
+    required: true
+    routing: [S5, drp-citation-validator]
+
+  - id: QG-04
+    name: "Hiệu lực liên kết"
+    metric: "tỷ lệ URL trả HTTP 2xx lúc phát hành; tỷ lệ citation trỏ nguồn có trong 99-sources.md"
+    threshold: ">= 98% URL; 100% citation"
+    method: "script kiểm tra liên kết"
+    scope: run
+    required: true
+    routing: [S4, S5, S5A, drp-citation-validator]
+
+  - id: QG-05
+    name: "Độ tin cậy key claim"
+    metric: "tỷ lệ key claim có confidence >= 0.8 hoặc nhãn 'chưa xác minh'; tỷ lệ key claim gắn nhãn"
+    threshold: "100% đạt điều kiện đầu; <= 5% gắn nhãn"
+    method: "script trên claims.jsonl"
+    scope: run
+    required: true
+    routing: [S3, S4]
+
+  - id: QG-06
+    name: "Đa dạng nguồn"
+    metric: "số domain gốc mỗi chương; số nguồn T1/T2 mỗi chương"
+    threshold: ">= 2 domain gốc; >= 1 nguồn T1/T2"
+    method: "script trên sources + claims"
+    scope: chapter
+    required: true
+    routing: [S3, S4]
+
+  - id: QG-07
+    name: "Xử lý mâu thuẫn"
+    metric: "số mâu thuẫn mở không được nêu trong chương"
+    threshold: "0"
+    method: "script + Reviewer"
+    scope: chapter
+    required: true
+    routing: [S4, S5]
+
+  - id: QG-08
+    name: "Độ dài"
+    metric: "số từ mỗi chương so với [min, max]"
+    threshold: "trong [min x 0.9, max x 1.1]"
+    method: "script đếm từ (quy tắc Phụ lục H.1; tạm thời: token văn xuôi, bỏ front matter, code block, citation, heading)"
+    scope: chapter
+    required: true
+    routing: [S5]
+
+  - id: QG-09
+    name: "Tuân thủ khuôn"
+    metric: "tỷ lệ chương có đủ mục PHẢI theo §6.2"
+    threshold: "100%"
+    method: "script kiểm heading"
+    scope: chapter
+    required: true
+    routing: [S5, S5A]
+
+  - id: QG-10
+    name: "Giới hạn trích nguyên văn"
+    metric: "số trích > 15 từ; tổng trích/tổng từ; số trích mỗi nguồn"
+    threshold: "0 trích > 15 từ; <= 2% tổng từ; <= 1 trích/nguồn"
+    method: "script"
+    scope: run
+    required: true
+    routing: [S5]
+
+  - id: QG-11
+    name: "Chất lượng tự kiểm"
+    metric: "tỷ lệ chương áp dụng đạt ngưỡng mục 7 của §6.2"
+    threshold: "100%"
+    method: "script + Reviewer"
+    scope: chapter
+    required: true
+    routing: [S5]
+
+  - id: QG-12
+    name: "Phù hợp trình độ"
+    metric: "điểm rubric 1-5 trung bình (thuật ngữ được giải thích, bước suy luận không nhảy, ví dụ vừa sức, trực giác khớp cơ chế)"
+    threshold: "trung bình >= 4.0; không chương nào < 3"
+    method: "Reviewer chấm theo rubric Phụ lục D.6"
+    scope: chapter
+    required: true
+    routing: [S5]
+
+  # ---- Đề xuất, chờ phê duyệt (DEC-01) ----
+  - id: QG-13
+    name: "Độ sâu chương"
+    proposed: true
+    metric: "tỷ lệ chương có đủ thành phần bắt buộc theo depth_level"
+    threshold: "100%"
+    method: "script/Reviewer kiểm thành phần §3.2; mỗi vi phạm PHẢI kèm evidence (heading/vị trí)"
+    scope: chapter
+    required: false
+    evidence_field: "evidence"
+    routing: [S3, S5]
+
+  - id: QG-14
+    name: "Fidelity bằng chứng"
+    proposed: true
+    metric: "tỷ lệ claim trong chương truy vết được về claims.jsonl; số câu khẳng định không nguồn trong mẫu"
+    threshold: "100% claim truy vết; 0 câu không nguồn trong mẫu"
+    method: "script ánh xạ claim_id + mẫu LLM; mỗi vi phạm PHẢI kèm evidence"
+    scope: chapter
+    required: false
+    evidence_field: "evidence"
+    routing: [S4, S5]
+
+routing_map:
+  missing_evidence: [S3, S4]
+  missing_content: [S5]
+  citation_error: [S5, drp-citation-validator]
+  structure_error: [S5A]
+  depth_error: [S3, S5]
+  fidelity_error: [S4, S5]
+  level_fit: [S5]
+
+report_schema:
+  fields: [id, section, status, threshold, measured, evidence, routed_to, proposed]
+  rule: "Không đánh dấu pass khi chưa có measured; tool lỗi => error, không phải pass."

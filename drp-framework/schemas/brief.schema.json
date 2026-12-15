@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drp.local/schemas/brief.schema.json",
+  "title": "DRP Brief",
+  "description": "brief.yaml theo DRP-SPEC-001 §3.1 và Phụ lục A. Ràng buộc chéo (C-01..C-09, trùng in_scope/out_of_scope, khóa trùng top-level/overrides) được drp-intake kiểm tra vì JSON Schema không biểu diễn đủ.",
+  "type": "object",
+  "required": ["topic"],
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {"type": "string", "default": "1.0"},
+    "run_id": {"type": "string", "pattern": "^(auto|[0-9]{8}-[a-z0-9-]+)$", "default": "auto"},
+    "topic": {"type": "string", "minLength": 3, "maxLength": 200},
+    "goal": {"enum": ["understand", "practice", "exam", "design"], "default": "understand"},
+    "learner_level": {"enum": ["novice", "intermediate", "advanced"], "default": "novice"},
+    "prior_knowledge": {"type": "array", "maxItems": 20, "items": {"type": "string", "minLength": 1}, "default": []},
+    "in_scope": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+    "out_of_scope": {"type": "array", "items": {"type": "string", "minLength": 1}, "default": []},
+    "seed_sources": {"type": "array", "items": {"type": "string", "format": "uri"}, "default": []},
+    "preset": {"enum": ["quick", "standard", "deep", "expert"], "default": "standard"},
+    "overrides": {
+      "type": "object",
+      "default": {},
+      "propertyNames": {"$ref": "#/$defs/paramKeys"},
+      "additionalProperties": true
+    },
+    "depth_level": {"type": "integer", "minimum": 1, "maximum": 4},
+    "max_sections": {"$ref": "#/$defs/sectionsRange"},
+    "research_questions_per_section": {"$ref": "#/$defs/questionsRange"},
+    "sources_per_section_min": {"type": "integer", "minimum": 1, "maximum": 20},
+    "min_sources_per_claim": {"type": "integer", "minimum": 1, "maximum": 3, "default": 2},
+    "source_tiers_allowed": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["T1", "T2", "T3"]},
+      "default": ["T1", "T2", "T3"]
+    },
+    "recency_window_years": {"type": ["integer", "null"], "minimum": 1, "maximum": 30, "default": null},
+    "verification_rounds": {"type": "integer", "minimum": 0, "maximum": 3},
+    "gap_fill_max_iterations": {"type": "integer", "minimum": 0, "maximum": 3},
+    "words_per_section": {"$ref": "#/$defs/wordsRange"},
+    "language": {"type": "string", "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$", "default": "vi"},
+    "style": {"enum": ["intuition_first", "formal", "example_driven"], "default": "intuition_first"},
+    "study_aids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["glossary", "self_check", "flashcards", "exercises", "reading_path"]},
+      "default": ["glossary", "self_check"]
+    },
+    "output_format": {"enum": ["md", "docx", "pdf"], "default": "md"},
+    "budget": {"$ref": "#/$defs/budget"},
+    "human_gates": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["brief", "outline", "final"]},
+      "default": ["outline", "final"]
+    }
+  },
+  "$defs": {
+    "paramKeys": {
+      "enum": [
+        "topic", "goal", "learner_level", "prior_knowledge", "in_scope", "out_of_scope",
+        "seed_sources", "preset", "depth_level", "max_sections", "research_questions_per_section",
+        "sources_per_section_min", "min_sources_per_claim", "source_tiers_allowed",
+        "recency_window_years", "verification_rounds", "gap_fill_max_iterations",
+        "words_per_section", "language", "style", "study_aids", "output_format", "budget", "human_gates"
+      ]
+    },
+    "sectionsRange": {
+      "type": "array", "prefixItems": [
+        {"type": "integer", "minimum": 3, "maximum": 60},
+        {"type": "integer", "minimum": 3, "maximum": 60}
+      ], "items": false, "minItems": 2, "maxItems": 2
+    },
+    "questionsRange": {
+      "type": "array", "prefixItems": [
+        {"type": "integer", "minimum": 2, "maximum": 10},
+        {"type": "integer", "minimum": 2, "maximum": 10}
+      ], "items": false, "minItems": 2, "maxItems": 2
+    },
+    "wordsRange": {
+      "type": "array", "prefixItems": [
+        {"type": "integer", "minimum": 150, "maximum": 4000},
+        {"type": "integer", "minimum": 150, "maximum": 4000}
+      ], "items": false, "minItems": 2, "maxItems": 2
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_searches": {"type": "integer", "minimum": 10, "maximum": 2000},
+        "max_fetches": {"type": "integer", "minimum": 10, "maximum": 2000},
+        "max_parallel": {"type": "integer", "minimum": 1, "maximum": 16},
+        "time_limit_min": {"type": "integer", "minimum": 5, "maximum": 600}
+      }
+    }
+  }
+}

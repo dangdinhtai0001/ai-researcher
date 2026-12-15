@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drp.local/schemas/claim.schema.json",
+  "title": "DRP Claim",
+  "description": "Một dòng trong claims.jsonl hoặc claim shard (DRP-SPEC-001 Phụ lục C.3).",
+  "type": "object",
+  "required": ["claim_id", "section", "text", "key", "sources", "confidence", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "claim_id": {"type": "string", "pattern": "^C-S[0-9]{2}[a-z]?-[0-9]{3}$"},
+    "section": {"type": "string", "pattern": "^S[0-9]{2}[a-z]?$"},
+    "text": {"type": "string", "minLength": 10},
+    "key": {"type": "boolean"},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/claimSource"}
+    },
+    "independent_sources": {"type": "integer", "minimum": 0},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "status": {"enum": ["verified", "unverified", "conflicted", "resolved"]},
+    "as_of": {"type": ["string", "null"]},
+    "deprecated": {"type": "boolean", "default": false},
+    "deprecation_reason": {"type": "string"},
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "open": {"type": "boolean"},
+        "sources": {"type": "array", "items": {"type": "string", "format": "uri"}},
+        "resolution": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "claimSource": {
+      "type": "object",
+      "required": ["url", "tier", "accessed"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "tier": {"enum": ["T1", "T2", "T3", "T4"]},
+        "accessed": {"type": "string", "format": "date"},
+        "quote_words": {"type": "integer", "minimum": 0, "maximum": 15}
+      }
+    }
+  }
+}

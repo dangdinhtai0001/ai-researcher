@@ -1,0 +1,75 @@
+# State machine chính thức cho DRP run (DEC-05).
+# Ba cấp trạng thái độc lập: run, stage, task.
+
+run:
+  initial: initialized
+  states:
+    initialized: "Run directory đã tạo, chưa qua S0"
+    running: "Đang thực thi stage/task"
+    awaiting_human_gate: "Dừng tại G0/G1/G2 chờ quyết định hợp lệ"
+    paused: "Dừng do ngân sách, thời gian hoặc yêu cầu người dùng; có checkpoint"
+    failed: "Stage/task thất bại không thể retry tự động"
+    published: "S6A hoàn tất, tài liệu đã phát hành"
+    revising: "S7 đang chạy sau phát hành"
+  transitions:
+    - {from: initialized, event: intake_valid, to: running}
+    - {from: initialized, event: intake_rejected, to: failed}
+    - {from: running, event: gate_reached, to: awaiting_human_gate, guard: gate_enabled}
+    - {from: awaiting_human_gate, event: gate_approved, to: running}
+    - {from: awaiting_human_gate, event: gate_revise, to: running, action: reopen_source_stage}
+    - {from: awaiting_human_gate, event: gate_rejected, to: paused}
+    - {from: running, event: budget_exhausted, to: paused, action: finalize_mode}
+    - {from: running, event: time_limit_reached, to: paused, action: checkpoint}
+    - {from: running, event: stage_failed, to: failed}
+    - {from: failed, event: retry, to: running, guard: retry_budget_available}
+    - {from: failed, event: resume, to: running, guard: checkpoint_valid}
+    - {from: paused, event: resume, to: running, guard: checkpoint_valid}
+    - {from: running, event: publish_completed, to: published, guard: g2_approved_and_qg_ok_or_limitation_accepted}
+    - {from: published, event: revision_requested, to: revising}
+    - {from: revising, event: revision_completed, to: published}
+    - {from: revising, event: revision_failed, to: failed}
+  invariants:
+    - "Không vào published nếu G2 chưa approved."
+    - "Không vào published nếu còn QG fail mà chưa có limitation report được chấp nhận."
+    - "Mọi chuyển sang paused/failed PHẢI có checkpoint hợp lệ."
+    - "Resume chỉ chạy các đơn vị chưa completed."
+
+stage:
+  initial: pending
+  states: [pending, ready, running, awaiting_gate, completed, failed, skipped]
+  transitions:
+    - {from: pending, event: dependencies_completed, to: ready}
+    - {from: ready, event: task_granted, to: running, guard: budget_available}
+    - {from: running, event: gate_reached, to: awaiting_gate}
+    - {from: awaiting_gate, event: gate_approved, to: completed}
+    - {from: awaiting_gate, event: gate_revise, to: running, action: scope_to_requested_changes}
+    - {from: running, event: output_validated, to: completed}
+    - {from: running, event: output_invalid, to: failed, guard: retries_exhausted}
+    - {from: running, event: retry, to: running, guard: retries_available}
+    - {from: pending, event: not_applicable, to: skipped, guard: e.g_s4_when_verification_rounds_eq_0}
+
+task:
+  initial: pending
+  states: [pending, ready, running, completed, failed, blocked, cancelled, skipped]
+  transitions:
+    - {from: pending, event: scheduled, to: ready}
+    - {from: ready, event: dispatched, to: running}
+    - {from: running, event: contract_valid, to: completed}
+    - {from: running, event: contract_invalid, to: ready, guard: schema_retries_available}
+    - {from: running, event: contract_invalid, to: failed, guard: schema_retries_exhausted}
+    - {from: running, event: tool_failure, to: ready, guard: tool_retries_available, action: backoff}
+    - {from: running, event: tool_failure, to: failed, guard: tool_retries_exhausted}
+    - {from: ready, event: dependency_lost, to: blocked}
+    - {from: blocked, event: dependency_restored, to: ready}
+    - {from: pending, event: cancelled_by_user, to: cancelled}
+    - {from: ready, event: cancelled_by_user, to: cancelled}
+    - {from: pending, event: not_applicable, to: skipped}
+  terminal: [completed, failed, cancelled, skipped]
+
+# Quy tắc chung
+invariants:
+  - "Một Task chỉ có một write scope và một Agent sở hữu tại một thời điểm."
+  - "Retry KHÔNG ĐƯỢC xóa artifact đã completed."
+  - "Task running bị mất khi resume chuyển về ready, không giữ trạng thái running."
+  - "Stage completed chỉ khi mọi Task bắt buộc completed và gate (nếu có) approved."
+  - "Human gate phải chặn workflow cho đến khi có quyết định hợp lệ (OR-10)."

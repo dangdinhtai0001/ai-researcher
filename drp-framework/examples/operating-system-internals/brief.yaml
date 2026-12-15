@@ -1,0 +1,33 @@
+# Ví dụ brief: Kiến thức chuyên sâu về hệ điều hành (DRP-SPEC-001 Phụ lục G)
+
+spec_version: "1.0"
+run_id: auto
+topic: "Kiến thức chuyên sâu về hệ điều hành (Operating System Internals)"
+goal: understand
+learner_level: novice
+prior_knowledge:
+  - "Biết lập trình ứng dụng"
+  - "Chưa có kiến thức về hệ điều hành"
+in_scope:
+  - "Tiến trình và luồng"
+  - "Lập lịch CPU"
+  - "Đồng bộ hóa và deadlock"
+  - "Quản lý bộ nhớ (phân trang, bộ nhớ ảo)"
+  - "Hệ thống tệp"
+  - "I/O và trình điều khiển thiết bị"
+  - "Ảo hóa và container"
+  - "Bảo vệ và bảo mật"
+out_of_scope:
+  - "Giao diện người dùng của hệ điều hành di động"
+  - "Hệ điều hành thời gian thực chi tiết"
+seed_sources:
+  - "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+  - "https://www.kernel.org/doc/html/latest/"
+
+preset: deep
+overrides:
+  max_sections: [20, 30]
+  words_per_section: [1200, 1600]
+
+study_aids: [glossary, self_check, reading_path]
+human_gates: [outline, final]

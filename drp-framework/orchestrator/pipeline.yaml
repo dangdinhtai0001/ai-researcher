@@ -1,0 +1,170 @@
+pipeline:
+  spec_version: "1.0"
+  framework_version: "1.0.0"
+  state_file: run.state.json
+  log_file: run.log.jsonl
+  artifact_manifest: artifact.manifest.json
+
+agents:
+  orchestrator: {model_tier: low,    tools: [fs_read, fs_write, run_checks]}
+  cartographer: {model_tier: high,   tools: [web_search, web_fetch, fs_write]}
+  planner:      {model_tier: medium, tools: [fs_read, fs_write]}
+  researcher:   {model_tier: medium, tools: [web_search, web_fetch, fs_read, fs_write]}
+  critic:       {model_tier: high,   tools: [web_search, web_fetch, fs_read, fs_write]}
+  writer:       {model_tier: high,   tools: [fs_read, fs_write]}
+  assembler:    {model_tier: low,    tools: [fs_read, fs_write]}
+  reviewer:     {model_tier: high,   tools: [fs_read, fs_write, run_checks]}
+  publisher:    {model_tier: low,    tools: [fs_read, fs_write, export]}
+  revision:     {model_tier: high,   tools: [fs_read, fs_write, run_checks]}
+
+# DRP-PROP-001 §6.6 + DEC-03: Orchestrator là chủ sở hữu duy nhất của claims.jsonl.
+write_scopes:
+  orchestrator: ["config.resolved*.yaml", "run.state.json", "run.log.jsonl", "tasks/", "claims.jsonl", "glossary.yaml", "artifact.manifest.json"]
+  cartographer: ["outline.md"]
+  planner: ["plan.yaml"]
+  researcher: ["notes/${section_id}.md", "notes/${section_id}.claims.jsonl"]
+  critic: ["claims.review.jsonl", "gaps.yaml"]
+  writer: ["report/${section_id}-*.md", "report/aids/${section_id}-*.md"]
+  assembler: ["report/00-front-matter.md", "report/98-glossary.md", "report/99-sources.md", "report/full.md", "report/assembly.manifest.json"]
+  reviewer: ["qa/"]
+  publisher: ["exports/", "publish.manifest.json"]
+  revision: ["<phạm vi được cấp trong yêu cầu revision>"]
+
+budget_pools:
+  s1_reserved: {searches: 8, fetches: 6}          # S1_POOL_SEARCH / S1_POOL_FETCH
+  section_work: {searches: "<= 80% x (max_searches - S1_POOL_SEARCH)", fetches: "<= 80% x (max_fetches - S1_POOL_FETCH)"}
+  gap_fill_reserve: {searches: ">= 20%", fetches: ">= 20%"}
+  finalize_at_ratio: 0.90
+
+stages:
+  - id: S0
+    skill: drp-intake
+    agent: orchestrator
+    outputs: [brief.yaml, config.resolved.yaml, run.state.json]
+    timeout_min: 2
+    retries: 1
+    gate: {id: G0, key: brief, default: off}
+
+  - id: S1
+    skill: drp-cartographer
+    agent: cartographer
+    depends_on: [S0]
+    outputs: [outline.md]
+    timeout_min: 15
+    retries: 1
+    gate: {id: G1, key: outline, default: on}
+
+  - id: S2
+    skill: drp-planner
+    agent: planner
+    depends_on: [S1, "G1:approved"]
+    outputs: [plan.yaml]
+    timeout_min: 5
+    retries: 1
+
+  - id: S3
+    skill: drp-researcher
+    agent: researcher
+    depends_on: [S2]
+    parallel_by: section
+    max_parallel: budget.max_parallel
+    outputs: [notes/]
+    timeout_min_per_section: 10
+    retries: 1
+
+  - id: S4
+    skill: drp-critic
+    agent: critic
+    depends_on: [S3, merge_claims]
+    loop_to: S3
+    loop_while: gaps_open
+    loop_max: gap_fill_max_iterations
+    loop_scope: sections_with_gaps
+    outputs: [claims.review.jsonl, gaps.yaml]
+    timeout_min: 20
+    retries: 1
+
+  - id: S5
+    skill: drp-writer
+    agent: writer
+    depends_on: [S4, merge_verdicts, merge_glossary]
+    parallel_by: section
+    max_parallel: budget.max_parallel
+    outputs: [report/]
+    timeout_min_per_section: 10
+    retries: 1
+
+  - id: S5A
+    skill: drp-assembler
+    agent: assembler
+    depends_on: [S5]
+    outputs: [report/00-front-matter.md, report/98-glossary.md, report/99-sources.md, report/full.md]
+    timeout_min: 10
+    retries: 1
+
+  - id: S6
+    skill: drp-reviewer
+    agent: reviewer
+    depends_on: [S5A]
+    loop_to: S5
+    loop_max: 2
+    loop_scope: failed_sections
+    outputs: [qa/report.json]
+    timeout_min: 15
+    retries: 1
+    gate: {id: G2, key: final, default: on}
+
+  - id: S6A
+    skill: drp-publisher
+    agent: publisher
+    depends_on: [S6, "G2:approved"]
+    outputs: [exports/, publish.manifest.json]
+    timeout_min: 10
+    retries: 1
+
+  - id: S7
+    skill: drp-revision
+    agent: revision
+    trigger: on_demand
+    depends_on: [S6A]
+    outputs: [CHANGELOG.md]
+    timeout_min: 60
+    retries: 1
+
+human_gates:
+  G0:
+    key: brief
+    default: off
+    decision_schema: {decision: "approve|reject|revise", comment: string, config_overrides: object}
+  G1:
+    key: outline
+    default: on
+    decision_schema: {decision: "approve|reject|revise", comment: string, requested_changes: [string]}
+  G2:
+    key: final
+    default: on
+    decision_schema: {decision: "approve|reject|revise", accept_limitations: boolean, comment: string}
+
+# Định tuyến QG fail theo loại lỗi (DRP-SPEC-001 §4.7, mở rộng cho QG-13/14)
+routing:
+  missing_evidence: [S3, S4]
+  missing_content: [S5]
+  citation_error: [S5, drp-citation-validator]
+  structure_error: [S5A]
+  depth_error: [S3, S5]
+  fidelity_error: [S4, S5]
+  level_fit: [S5]
+
+error_policy:
+  tool_retries: 2
+  backoff_seconds: [2, 4]
+  circuit_breaker: {window: 20, fail_ratio: 0.30, pause_seconds: 60}
+  finalize_at_budget_ratio: 0.90
+  max_notes_tokens_per_chapter: 30000
+  schema_retries: 1
+  time_limit_action: "pause_and_checkpoint"
+  retry_preserves_completed_artifacts: true
+
+checkpoint:
+  after: [stage_completed, section_completed, gate_decision]
+  resume_policy: "skip_completed; running -> ready; keep_artifacts"
