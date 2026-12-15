@@ -47,7 +47,7 @@ config: {depth_level: 3, learner_level: novice, words_per_section: [1200, 1600]}
 ```yaml
 previous_qa: qa/report.json
 revision_round: 1
-enabled_proposed_gates: [QG-13, QG-14]
+enabled_extended_gates: [QG-13, QG-14]
 ```
 
 # Dependencies
@@ -58,6 +58,11 @@ enabled_proposed_gates: [QG-13, QG-14]
 | `drp-citation-validator` | Chi tiết lỗi citation |
 | `drp-artifact-manager` | Ghi `qa/report.json` |
 | `drp-orchestrator` | Nhận routing và chạy vòng revision |
+| `scripts/build_qa_report.py` | Gộp gates + rubric thành qa/report.json, kiểm pass-without-measure |
+| `references/qg12-rubric.md` | Neo điểm 1–5 cho bốn tiêu chí QG-12 |
+| `templates/qg12-scores.json` | Khung điểm chuẩn để Reviewer điền (scores + evidence + notes) |
+
+**Script tất định:** chạy `python scripts/build_qa_report.py --gates qa/gates.json --rubric qa/rubric.json --run-id <run_id> --out qa/report.json`; QG-12 do Reviewer chấm nhưng ngưỡng và tổng hợp do script quyết định.
 
 # Execution Procedure
 
@@ -68,7 +73,7 @@ enabled_proposed_gates: [QG-13, QG-14]
    - Ví dụ vừa sức với `learner_level`.
    - Trực giác và cơ chế khớp nhau.
    Điều kiện đạt: trung bình ≥ 4.0 và không chương nào < 3.
-3. **Chấm QG-13/QG-14** nếu được bật (định nghĩa đề xuất, DEC-01):
+3. **Chấm QG-13/QG-14** nếu được bật (gate mở rộng, DEC-01):
    - QG-13 độ sâu: chương có đủ thành phần bắt buộc theo `depth_level` (§3.2), kèm `evidence` vị trí.
    - QG-14 fidelity: mọi claim trình bày trong chương truy vết được về `claims.jsonl`; 0 claim không nguồn; kèm `evidence`.
 4. **Tổng hợp `qa/report.json`** theo từng QG, từng chương: `id`, `status` (`pass|fail|error|skipped`), `threshold`, `measured`, `evidence`, `routed_to`.
@@ -138,7 +143,7 @@ enabled_proposed_gates: [QG-13, QG-14]
 | QG-12 dao động giữa các lần chấm | Ghi rõ rubric/evidence; dùng trung vị nhiều lần chấm nếu có; không làm tròn lên |
 | Hết 2 vòng revision | Dừng G2, trình danh sách fail kèm Báo cáo hạn chế |
 | Người dùng reject tại G2 | Route lại theo loại lỗi được nêu, không chạy lại toàn bộ |
-| QG-13/14 chưa được duyệt | Đánh dấu `skipped`, không chặn phát hành |
+| QG-13/14 chưa bật | Đánh dấu `skipped`, không chặn phát hành |
 
 # Examples
 

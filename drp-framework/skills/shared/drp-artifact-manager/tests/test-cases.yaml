@@ -1,0 +1,16 @@
+# Chạy: python scripts/artifact_tool.py --self-test
+cases:
+  - {name: init_tree, type: integration, expect: pass}
+  - {name: versioning, type: integration, expect: pass}
+  - {name: auto_supersede, type: integration, expect: pass}
+  - {name: write_scope, type: security, expect: pass}
+  - {name: checkpoint, type: integration, expect: pass}
+  - {name: resume_running_to_ready, type: integration, expect: pass}
+  - {name: verify_ok, type: integration, expect: pass}
+  - {name: verify_detects_tamper, type: validation, expect: fail}
+
+acceptance:
+  - "Không cho ghi ngoài write scope."
+  - "Không ghi đè artifact đã phát hành; version tăng đơn điệu."
+  - "Checkpoint ghi nguyên tử (tmp + replace)."
+  - "Resume bỏ qua đơn vị completed, đưa running về ready."

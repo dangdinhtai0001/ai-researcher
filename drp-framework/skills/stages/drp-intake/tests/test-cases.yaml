@@ -1,0 +1,16 @@
+# Chạy: python scripts/resolve_config.py --self-test
+cases:
+  - {name: valid_minimal, type: integration, expect: pass}
+  - {name: run_id_slug, type: unit, expect: pass}
+  - {name: missing_topic, type: validation, expect: fail}
+  - {name: unknown_key, type: validation, expect: fail}
+  - {name: duplicate_key, type: validation, expect: fail}
+  - {name: c04_forces_g1, type: integration, expect: pass}
+  - {name: c03_violation, type: validation, expect: fail}
+  - {name: c07_violation, type: validation, expect: fail}
+  - {name: c01_violation, type: validation, expect: fail}
+
+acceptance:
+  - "Cùng brief + preset + overrides cho cùng config_hash."
+  - "C-01..C-04, C-06..C-08 là lỗi; C-05, C-09 chỉ cảnh báo."
+  - "Không bắt đầu S1 khi G0 đang bật và chưa có quyết định."

@@ -1,0 +1,16 @@
+# Chạy: python scripts/run_gates.py --self-test
+cases:
+  - {name: baseline_pass, type: integration, expect: pass}
+  - {name: cycle_detected, type: validation, expect: fail}
+  - {name: low_key_claim_detected, type: validation, expect: fail}
+  - {name: missing_heading_detected, type: validation, expect: fail}
+  - {name: word_count_detected, type: validation, expect: fail}
+  - {name: extended_disabled_skipped, type: integration, expect: pass}
+  - {name: extended_baseline, type: integration, expect: pass}
+  - {name: extended_qg13_numeric_example, type: validation, expect: fail}
+  - {name: extended_qg14_traceability, type: validation, expect: fail}
+
+acceptance:
+  - "Không gate nào được đánh dấu pass khi chưa có số đo."
+  - "QG cần LLM/mạng luôn là skipped + delegated_to, không tự pass."
+  - "Ngưỡng lấy từ config, không hardcode trong logic đo."

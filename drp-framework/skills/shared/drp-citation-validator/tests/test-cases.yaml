@@ -1,0 +1,16 @@
+# Chạy: python scripts/validate_citations.py --self-test
+cases:
+  - {name: valid_chapter, type: integration, expect: pass}
+  - {name: missing_claim, type: validation, expect: fail}
+  - {name: missing_source_index, type: validation, expect: fail}
+  - {name: unverified_unlabeled, type: validation, expect: fail}
+  - {name: unverified_labeled, type: validation, expect: pass}
+  - {name: quote_too_long, type: validation, expect: fail}
+  - {name: uncited_key_claim, type: validation, expect: fail}
+  - {name: url_check_2xx, type: integration, expect: pass}
+  - {name: url_check_404, type: validation, expect: fail}
+
+acceptance:
+  - "Không sửa văn bản hay citation; chỉ báo lỗi kèm vị trí."
+  - "Độ phủ citation ngữ nghĩa được cảnh báo là cần mẫu LLM, không tự nhận pass."
+  - "Timeout/không kiểm được URL ghi unknown, không pass."

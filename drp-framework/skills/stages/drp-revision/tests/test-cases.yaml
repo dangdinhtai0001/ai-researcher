@@ -1,0 +1,14 @@
+# Chạy: python scripts/impact_analysis.py --self-test
+cases:
+  - {name: transitive_impact, type: integration, expect: pass}
+  - {name: stages_for_deepen, type: unit, expect: pass}
+  - {name: typo_patch, type: integration, expect: pass}
+  - {name: add_section_major_gates, type: integration, expect: pass}
+  - {name: unknown_target, type: validation, expect: fail}
+  - {name: unknown_type, type: validation, expect: fail}
+  - {name: config_change_includes_s0, type: integration, expect: pass}
+
+acceptance:
+  - "Chỉ chạy lại tập stage/section bị ảnh hưởng (D6)."
+  - "Semver: MAJOR khi outline đổi, MINOR khi nội dung đổi, PATCH khi chính tả/link/format."
+  - "Có G1 khi outline đổi và G2 trước phát hành lại."

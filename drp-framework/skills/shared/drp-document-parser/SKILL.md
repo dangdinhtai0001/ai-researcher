@@ -48,6 +48,9 @@ strip_boilerplate: true
 |---|---|
 | `drp-artifact-manager` | Ghi tệp text đã parse vào cache |
 | `drp-source-manager` | Nhận metadata để phân tầng |
+| `scripts/extract_text.py` | Trích text HTML/MD/JSON/XML, giữ provenance, hash, giới hạn kích thước |
+
+**Script tất định:** chạy `python scripts/extract_text.py <document> --content-type ... --out <text>`; PDF không hỗ trợ phải báo lỗi rõ, không trả text rỗng giả.
 
 # Execution Procedure
 

@@ -1,0 +1,13 @@
+# Chạy: python scripts/extract_text.py --self-test
+cases:
+  - {name: html_strip_boilerplate, type: unit, expect: pass}
+  - {name: html_keep_heading, type: unit, expect: pass}
+  - {name: markdown_passthrough, type: unit, expect: pass}
+  - {name: json_pretty, type: unit, expect: pass}
+  - {name: truncate_marker, type: unit, expect: pass}
+  - {name: pdf_rejected, type: validation, expect: fail}
+
+acceptance:
+  - "Không tóm tắt, không đổi nghĩa nội dung."
+  - "PDF không hỗ trợ phải báo lỗi rõ, không trả text rỗng giả."
+  - "Hash tất định với cùng nội dung."

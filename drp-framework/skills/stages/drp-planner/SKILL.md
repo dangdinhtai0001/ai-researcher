@@ -55,6 +55,9 @@ fetch_cache_index: cache/index.json
 | `drp-artifact-manager` | Ghi `plan.yaml` đúng write scope |
 | `drp-glossary-manager` | Chuẩn hóa glossary seed ban đầu |
 | `drp-orchestrator` | Nhận Task S3 và quản lý ngân sách |
+| `scripts/validate_plan.py` | Kiểm câu hỏi, loại bắt buộc, task id, ngân sách 80%, glossary seed |
+
+**Script tất định:** chạy `python scripts/validate_plan.py --plan plan.yaml --config config.resolved.yaml --outline outline.md` trước khi bàn giao; script quyết định R-S2-01..R-S2-04 và C-01/C-06.
 
 # Execution Procedure
 

@@ -1,0 +1,14 @@
+# Chạy: python scripts/budget_ledger.py --self-test
+cases:
+  - {name: init, type: unit, expect: pass}
+  - {name: fresh_allowed, type: unit, expect: pass}
+  - {name: finalize_at_90pct, type: integration, expect: pass}
+  - {name: exhausted_blocks, type: integration, expect: fail}
+  - {name: breaker_open_35pct, type: integration, expect: pass}
+  - {name: breaker_closes_after_pause, type: integration, expect: pass}
+  - {name: breaker_stays_closed_30pct, type: integration, expect: pass}
+
+acceptance:
+  - "Mỗi lời gọi đều tiêu ngân sách, kể cả lời gọi lỗi."
+  - "Circuit breaker mở khi > 30% lỗi trong 20 lần gần nhất và tự đóng sau 60 s."
+  - "Không script nào gọi mạng; network adapter là thành phần riêng."

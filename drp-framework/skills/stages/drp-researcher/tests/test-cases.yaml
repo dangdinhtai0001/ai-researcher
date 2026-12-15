@@ -1,0 +1,14 @@
+# Chạy: python scripts/validate_notes.py --self-test
+cases:
+  - {name: valid_notes, type: integration, expect: pass}
+  - {name: duplicate_claim, type: validation, expect: fail}
+  - {name: t4_source_rejected, type: validation, expect: fail}
+  - {name: quote_limit, type: validation, expect: fail}
+  - {name: insufficient_sources, type: validation, expect: fail}
+  - {name: budget_exceeded, type: validation, expect: fail}
+  - {name: single_root_domain, type: validation, expect: fail}
+
+acceptance:
+  - "Mỗi claim có URL, tier, ngày truy cập; trích <= 15 từ."
+  - "Section đạt >= sources_per_section_min, >= 2 domain gốc, >= 1 T1/T2."
+  - "Không đọc notes section khác và không ghi claims.jsonl chung."

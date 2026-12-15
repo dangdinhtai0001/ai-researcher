@@ -1,0 +1,13 @@
+# Chạy: python scripts/merge_claims.py --self-test
+cases:
+  - {name: single_t2_confidence_0_8, type: unit, expect: pass}
+  - {name: dedupe_two_domains_0_9, type: integration, expect: pass}
+  - {name: conflict_penalty, type: integration, expect: pass}
+  - {name: key_low_after_rounds_unverified, type: integration, expect: pass}
+  - {name: invalid_tier_rejected, type: validation, expect: fail}
+  - {name: unregistered_source_rejected, type: validation, expect: fail}
+
+acceptance:
+  - "Confidence luôn tính bằng công thức chuẩn, không nhận giá trị gán tay."
+  - "Key claim confidence < 0.5 bị báo lỗi."
+  - "Shard lỗi bị từ chối từng dòng, không làm hỏng các dòng hợp lệ."

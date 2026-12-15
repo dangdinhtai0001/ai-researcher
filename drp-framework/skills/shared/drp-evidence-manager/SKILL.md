@@ -51,6 +51,9 @@ gap_iterations_used: 1
 | `drp-source-manager` | Metadata nguồn, domain gốc, tier |
 | `drp-artifact-manager` | Ghi `claims.jsonl`, merge report |
 | `drp-orchestrator` | Chủ sở hữu quyền ghi `claims.jsonl` |
+| `scripts/merge_claims.py` | Merge shard, validate schema, tính confidence theo công thức |
+
+**Script tất định:** chạy `python scripts/merge_claims.py <shards> --sources sources.jsonl --out claims.jsonl` trước khi báo hoàn tất; `--self-test` kiểm chính script. Không gán confidence bằng tay, không merge khi script fail.
 
 # Execution Procedure
 

@@ -52,6 +52,9 @@ previous_report: qa/citation-report.json
 | `drp-web-research` | Kiểm HTTP status có log |
 | `drp-source-manager` | Canonical URL, tier |
 | `drp-artifact-manager` | Ghi báo cáo vào `qa/` |
+| `scripts/validate_citations.py` | Kiểm citation, nguồn, nhãn, trích dẫn, `as_of` |
+
+**Script tất định:** chạy `python scripts/validate_citations.py --run-dir research/<run_id> --out qa/citation-report.json`; script quyết định các lỗi cấu trúc. Phần ngữ nghĩa (đoạn nào thực sự chứa claim) vẫn cần mẫu LLM do script cảnh báo.
 
 # Execution Procedure
 

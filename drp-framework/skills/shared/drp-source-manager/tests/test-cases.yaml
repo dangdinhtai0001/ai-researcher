@@ -1,0 +1,13 @@
+# Chạy: python scripts/normalize_sources.py --self-test
+cases:
+  - {name: canonicalize_tracking_fragment_www, type: unit, expect: pass}
+  - {name: root_domain_multi_label, type: unit, expect: pass}
+  - {name: valid_registry, type: integration, expect: pass}
+  - {name: dedupe_and_merge_claims, type: integration, expect: pass}
+  - {name: t4_claim_source_rejected, type: integration, expect: fail}
+  - {name: missing_tier_rejected, type: integration, expect: fail}
+
+acceptance:
+  - "Exit 0 khi mọi case pass; exit 1 nếu có case fail."
+  - "Không gọi mạng trong self-test."
+  - "Registry chỉ được ghi khi không có lỗi."

@@ -1,0 +1,14 @@
+# Chạy: python scripts/validate_plan.py --self-test
+cases:
+  - {name: valid_plan, type: integration, expect: pass}
+  - {name: question_count, type: validation, expect: fail}
+  - {name: tradeoff_required_depth3, type: validation, expect: fail}
+  - {name: budget_80pct, type: validation, expect: fail}
+  - {name: task_id_format, type: validation, expect: fail}
+  - {name: glossary_section, type: validation, expect: fail}
+  - {name: section_not_in_outline, type: validation, expect: fail}
+
+acceptance:
+  - "Planner không tìm kiếm web và không đổi outline."
+  - "Tổng ngân sách section <= 80% max_searches, reserve >= 20%."
+  - "Glossary seed chỉ chứa thuật ngữ, định nghĩa ngắn tạm thời."

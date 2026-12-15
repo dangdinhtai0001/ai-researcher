@@ -1,0 +1,14 @@
+# Chạy: python scripts/check_chapter.py --self-test
+cases:
+  - {name: valid_chapter, type: integration, expect: pass}
+  - {name: missing_heading, type: validation, expect: fail}
+  - {name: word_count, type: validation, expect: fail}
+  - {name: unknown_citation, type: validation, expect: fail}
+  - {name: quote_limit, type: validation, expect: fail}
+  - {name: unverified_unlabeled, type: validation, expect: fail}
+  - {name: unknown_bold_warning, type: integration, expect: pass}
+
+acceptance:
+  - "Writer không tìm kiếm web và không thêm claim ngoài claims.jsonl."
+  - "Mỗi key claim được trích; claim unverified có nhãn."
+  - "Độ dài trong words_per_section ±10%."

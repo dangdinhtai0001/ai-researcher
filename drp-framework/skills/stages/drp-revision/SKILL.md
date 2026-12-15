@@ -63,6 +63,9 @@ acceptance_criteria: "..."
 | `drp-evidence-manager` | Cập nhật claim khi có bằng chứng mới |
 | `drp-glossary-manager` | Đồng bộ thuật ngữ sau thay đổi |
 | `drp-citation-validator` | Kiểm citation của phần đổi |
+| `scripts/impact_analysis.py` | Closure ảnh hưởng theo prerequisite + xref, rerun set, semver, gate |
+
+**Script tất định:** chạy `python scripts/impact_analysis.py --outline outline.md --xref report/xref-index.json --changes changes.yaml` trước khi lập rerun set; script quyết định section ảnh hưởng gián tiếp và semver tối thiểu.
 
 # Execution Procedure
 

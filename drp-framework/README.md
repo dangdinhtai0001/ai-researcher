@@ -30,10 +30,13 @@ drp-framework/
 ├── orchestrator/
 │   ├── SKILL.md
 │   ├── pipeline.yaml
-│   └── state-machine.yaml
+│   ├── state-machine.yaml
+│   ├── scripts/state_tool.py
+│   └── tests/test-cases.yaml
 ├── skills/
-│   ├── stages/          # 10 Stage Skills (S0–S7)
-│   └── shared/          # 8 Shared Skills
+│   ├── AUDIT-deterministic-first.md
+│   ├── stages/          # 10 Stage Skills: SKILL.md + scripts/ + tests/
+│   └── shared/          # 8 Shared Skills: SKILL.md + scripts/ + tests/ (+ references/)
 ├── schemas/             # brief, config, task, claim, source, artifact
 ├── configs/             # presets, quality-gates, source-tiers, security-policy
 ├── templates/           # brief, outline, research-notes, report
@@ -41,7 +44,7 @@ drp-framework/
     └── operating-system-internals/brief.yaml
 ```
 
-Mỗi Skill chỉ gồm `SKILL.md` ở cấp này; các thư mục `references/`, `schemas/`, `templates/`, `examples/`, `tests/` được lược bỏ vì hợp đồng dùng chung đã được đặt ở cấp framework (được phép theo DRP-PROP-001 §5.2).
+Mỗi Skill gồm `SKILL.md` và, khi có kiểm tra tất định, `scripts/` + `tests/test-cases.yaml`; `references/` chỉ chứa tài liệu cần cho phần phán đoán còn lại. Các hợp đồng dùng chung (schema, config, template) nằm ở cấp framework (được phép theo DRP-PROP-001 §5.2).
 
 ## Danh mục Skill
 
@@ -69,7 +72,7 @@ Mỗi Skill chỉ gồm `SKILL.md` ở cấp này; các thư mục `references/`
 | SH-03 | `drp-citation-validator` | Kiểm tra citation và provenance |
 | SH-04 | `drp-web-research` | Tìm kiếm/fetch chuẩn hóa: log, ngân sách, retry, cache |
 | SH-05 | `drp-document-parser` | Đọc và trích xuất tài liệu giữ provenance |
-| SH-06 | `drp-quality-gates` | Thực thi QG-01..QG-14 |
+| SH-06 | `drp-quality-gates` | Thực thi QG-01..QG-12; QG-13/QG-14 opt-in (mở rộng) |
 | SH-07 | `drp-glossary-manager` | Vòng đời thuật ngữ, hợp nhất glossary |
 | SH-08 | `drp-artifact-manager` | Artifact, phiên bản, write scope, checkpoint/resume |
 
@@ -88,11 +91,21 @@ Mỗi Skill chỉ gồm `SKILL.md` ở cấp này; các thư mục `references/`
 
 ### 2. Bán tự động (khuyến nghị)
 
-Nạp thêm `orchestrator/`. Orchestrator đọc `pipeline.yaml`, giao Task cho từng Skill, dừng tại G1/G2, lưu checkpoint và có thể resume. Người dùng chỉ cần cung cấp brief, duyệt outline, theo dõi và duyệt bản cuối.
+Nạp thêm `orchestrator/`. Orchestrator đọc `pipeline.yaml`, giao Task cho từng Skill, dừng tại G1/G2, lưu checkpoint và có thể resume. Trạng thái run được quản lý tất định bằng `orchestrator/scripts/state_tool.py` (init/transition/validate/next). Người dùng chỉ cần cung cấp brief, duyệt outline, theo dõi và duyệt bản cuối.
 
 ### 3. Tái sử dụng độc lập
 
 Các Skill như `drp-cartographer`, `drp-planner`, `drp-researcher`, `drp-critic`, `drp-writer`, `drp-citation-validator` dùng được ngoài DRP, miễn là cung cấp đủ Input Contract. Không gọi Skill với dữ liệu thiếu rồi kỳ vọng Skill tự suy đoán artifact nền tảng.
+
+## Chạy trên OpenCode
+
+Repository đã cấu hình sẵn cho OpenCode:
+
+- `opencode.json` đăng ký ba nguồn skill: `drp-framework/skills/stages`, `drp-framework/skills/shared` và `drp-framework/orchestrator`. Sau khi mở project, các skill xuất hiện với ID `drp-*` và `orchestrator` (tên hiển thị `drp-orchestrator`).
+- Các lệnh có sẵn trong `.opencode/commands/`: `/drp-start`, `/drp-status`, `/drp-audit`, `/drp-selftest`.
+- `AGENTS.md` được OpenCode nạp tự động làm instruction cho project.
+- Frontmatter `name`/`description` của mọi `SKILL.md` theo định dạng skill phổ thông của OpenCode; `version` chỉ là metadata, runtime không diễn giải.
+- Script đi kèm chạy qua shell tool; quyền thực thi do cấu hình permission của OpenCode quyết định.
 
 ## Quy ước artifact
 
@@ -100,6 +113,18 @@ Các Skill như `drp-cartographer`, `drp-planner`, `drp-researcher`, `drp-critic
 - `claims.jsonl` chỉ do Orchestrator ghi (merge shard + verdict + confidence).
 - Mỗi artifact có đúng một chủ sở hữu ghi tại một thời điểm (DRP-PROP-001 §6.6).
 - Human gate: G0 (brief, mặc định tắt), G1 (outline, mặc định bật), G2 (bản cuối, mặc định bật).
+
+## Kiểm thử
+
+Mỗi script có self-test độc lập, không gọi mạng và dựng fixture trong bộ nhớ:
+
+```powershell
+Get-ChildItem orchestrator, skills -Recurse -Filter *.py |
+  Where-Object { $_.DirectoryName -like '*\scripts' } |
+  ForEach-Object { python $_.FullName --self-test }
+```
+
+Kết quả gần nhất: **19/19 script pass**. Danh sách case và tiêu chí nghiệm thu của từng script nằm trong `tests/test-cases.yaml` tương ứng.
 
 ## Versioning
 
@@ -115,7 +140,7 @@ Document version của framework theo R-S7-02: MAJOR khi outline đổi, MINOR k
 
 | ID | Vấn đề gốc | Cách xử lý trong bộ Skill |
 |---|---|---|
-| DEC-01 | QG-13/QG-14 được nhắc trong changelog nhưng thiếu định nghĩa | Định nghĩa đề xuất trong `configs/quality-gates.yaml`, đánh dấu `proposed: true` chờ phê duyệt |
+| DEC-01 | QG-13/QG-14 được nhắc trong changelog nhưng thiếu định nghĩa | Đã phê duyệt: định nghĩa trong `configs/quality-gates.yaml` là gate mở rộng opt-in; script ghi `skipped` khi chưa bật |
 | DEC-02 | Preset lệch giữa bảng chính và Phụ lục B | Dùng **Phụ lục B** làm nguồn chuẩn duy nhất (theo SPEC §3.3) |
 | DEC-03 | Critic không được ghi `claims.jsonl` nhưng `pipeline.yaml` tham chiếu quyền ghi | `drp-critic` chỉ ghi `claims.review.jsonl` + `gaps.yaml`; Orchestrator là chủ sở hữu duy nhất của `claims.jsonl` |
 | DEC-04 | Contract S5A/S6A chưa chi tiết | Chuẩn hóa trong `drp-assembler` và `drp-publisher` |
@@ -127,10 +152,10 @@ Document version của framework theo R-S7-02: MAJOR khi outline đổi, MINOR k
 
 Các điểm sau được ghi nhận, không tự ý sao chép mâu thuẫn vào Skill:
 
-- `QG-13`, `QG-14` có trong lịch sử thay đổi nhưng không có trong bảng §7.
-- `SEC-08..SEC-10` được nhắc trong lịch sử thay đổi nhưng §9 chỉ có SEC-01..SEC-07. Bộ skill chỉ thực thi các quy tắc đã định nghĩa.
-- `Phụ lục H` (quy tắc đếm từ) và `Phụ lục I` được tham chiếu nhưng không có trong bản đặc tả nhận được. Khi chưa có H.1, các Skill dùng quy ước tạm thời: đếm token văn xuôi cách nhau bởi khoảng trắng, loại front matter, khối mã, citation và heading.
-- Preset của Phụ lục B không tự thỏa C-03/C-06/C-07/C-08 ở một số mức. `configs/presets.yaml` giữ bản gốc trong `upstream_appendix_b` và cung cấp bản hiệu chỉnh tối thiểu (CAL-01..CAL-04) để framework chạy được ngay mà không vi phạm ràng buộc PHẢI.
+- `QG-13`, `QG-14` có trong lịch sử thay đổi nhưng không có trong bảng §7. Framework đã định nghĩa và phê duyệt chúng dưới dạng gate mở rộng (DEC-01).
+- `SEC-08..SEC-10` được nhắc trong lịch sử thay đổi nhưng §9 chỉ có SEC-01..SEC-07. Bộ skill chỉ thực thi các quy tắc đã định nghĩa; các mã thiếu được khai báo trong `configs/security-policy.yaml` (`missing_from_spec`), không tự suy diễn.
+- `Phụ lục H` (quy tắc đếm từ) và `Phụ lục I` được tham chiếu nhưng không có trong bản đặc tả nhận được. Khi chưa có H.1, các Skill dùng quy ước tạm thời: đếm token văn xuôi cách nhau bởi khoảng trắng, loại front matter, khối mã, citation và heading; quy ước này được hiện thực giống nhau ở `run_gates`, `check_chapter`, `validate_citations`, `assemble_report`.
+- Preset của Phụ lục B không tự thỏa C-03/C-06/C-07/C-08 ở một số mức. `configs/presets.yaml` giữ bản gốc trong `upstream_appendix_b` và cung cấp bản hiệu chỉnh tối thiểu (CAL-01..CAL-04) để framework chạy được ngay mà không vi phạm ràng buộc PHẢI. Đã kiểm lại bằng `resolve_config.py`: cả 4 preset đạt C-01..C-04, C-06..C-08; C-05 chỉ cảnh báo ở quick/standard đúng như ghi chú trong file.
 
 ## Lộ trình triển khai
 

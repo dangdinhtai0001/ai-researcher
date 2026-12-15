@@ -1,0 +1,13 @@
+# Chạy: python scripts/validate_outline.py --self-test
+cases:
+  - {name: valid_outline, type: integration, expect: pass}
+  - {name: cycle_detected, type: validation, expect: fail}
+  - {name: missing_objective, type: validation, expect: fail}
+  - {name: unmapped_scope, type: validation, expect: fail}
+  - {name: section_count_range, type: validation, expect: fail}
+  - {name: missing_structural_source, type: validation, expect: fail}
+
+acceptance:
+  - "Outline chỉ chứa cấu trúc, không chứa nội dung kiến thức."
+  - "Đồ thị tiền đề phải là DAG và thứ tự section phải topo hợp lệ."
+  - "Mỗi in_scope ánh xạ tới >= 1 section."

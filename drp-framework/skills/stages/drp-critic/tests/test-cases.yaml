@@ -1,0 +1,13 @@
+# Chạy: python scripts/validate_reviews.py --self-test
+cases:
+  - {name: valid_reviews, type: integration, expect: pass}
+  - {name: missing_key_review, type: validation, expect: fail}
+  - {name: confidence_mismatch, type: validation, expect: fail}
+  - {name: unknown_claim, type: validation, expect: fail}
+  - {name: conflict_needs_two_sources, type: validation, expect: fail}
+  - {name: bad_gap_type, type: validation, expect: fail}
+
+acceptance:
+  - "Critic không sửa notes và không ghi claims.jsonl."
+  - "Confidence trong review phải khớp công thức, không gán tay."
+  - "Mâu thuẫn phải nêu cả hai nguồn."

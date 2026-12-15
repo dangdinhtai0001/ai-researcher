@@ -47,6 +47,9 @@ expected_sha256: ...
 | `orchestrator/state-machine.yaml` | Trạng thái run/task hợp lệ |
 | `schemas/artifact.schema.json` | Cấu trúc bản ghi manifest |
 | Filesystem | Đọc/ghi trong run directory |
+| `scripts/artifact_tool.py` | Init run tree, register/version/hash, write scope, checkpoint, resume, verify |
+
+**Script tất định:** dùng `python scripts/artifact_tool.py init|register|check|checkpoint|resume|verify ...` thay cho thao tác tay; script quyết định allow/deny write và phát hiện hash mismatch.
 
 # Execution Procedure
 

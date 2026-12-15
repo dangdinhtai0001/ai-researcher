@@ -58,6 +58,9 @@ round: 1
 | `drp-web-research` | Tìm nguồn xác nhận/phản bác có log và ngân sách |
 | `drp-document-parser` | Đọc nội dung nguồn tìm được |
 | `drp-artifact-manager` | Ghi `claims.review.jsonl`, `gaps.yaml` đúng scope |
+| `scripts/validate_reviews.py` | Verdict, confidence tái lập, key claim coverage, gap schema |
+
+**Script tất định:** chạy `python scripts/validate_reviews.py --claims claims.jsonl --reviews claims.review.jsonl --gaps gaps.yaml`; script quyết định confidence đúng công thức và R-S4-01/R-S4-02. LLM vẫn chịu trách nhiệm đánh giá nội dung mâu thuẫn.
 
 # Execution Procedure
 

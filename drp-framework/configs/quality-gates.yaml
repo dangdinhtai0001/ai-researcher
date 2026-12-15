@@ -1,10 +1,10 @@
 # quality-gates.yaml
-# Định nghĩa QG theo DRP-SPEC-001 §7. QG-13/QG-14 là đề xuất (DEC-01) vì §7 chỉ có QG-01..QG-12
-# trong khi lịch sử thay đổi v1.1.0 nhắc tới QG-13 (độ sâu) và QG-14 (fidelity) kèm trường evidence.
+# Định nghĩa QG theo DRP-SPEC-001 §7. QG-13/QG-14 là gate mở rộng đã phê duyệt (DEC-01):
+# §7 chỉ có QG-01..QG-12, còn QG-13 (độ sâu) và QG-14 (fidelity) được lịch sử thay đổi v1.1.0 nhắc tới.
 
 meta:
   spec_ref: "DRP-SPEC-001 §7"
-  pass_condition: "Toàn bộ QG-01..QG-12 đạt (QG-13/14 chỉ chặn khi được bật và phê duyệt)."
+  pass_condition: "Toàn bộ QG-01..QG-12 đạt; QG-13/14 là gate mở rộng, chỉ chặn khi được bật."
   status_enum: [pass, fail, error, skipped]
   evidence_required_for: [fail, error]
 
@@ -117,10 +117,9 @@ gates:
     required: true
     routing: [S5]
 
-  # ---- Đề xuất, chờ phê duyệt (DEC-01) ----
+  # ---- Gate mở rộng, đã phê duyệt, opt-in (DEC-01) ----
   - id: QG-13
     name: "Độ sâu chương"
-    proposed: true
     metric: "tỷ lệ chương có đủ thành phần bắt buộc theo depth_level"
     threshold: "100%"
     method: "script/Reviewer kiểm thành phần §3.2; mỗi vi phạm PHẢI kèm evidence (heading/vị trí)"
@@ -131,7 +130,6 @@ gates:
 
   - id: QG-14
     name: "Fidelity bằng chứng"
-    proposed: true
     metric: "tỷ lệ claim trong chương truy vết được về claims.jsonl; số câu khẳng định không nguồn trong mẫu"
     threshold: "100% claim truy vết; 0 câu không nguồn trong mẫu"
     method: "script ánh xạ claim_id + mẫu LLM; mỗi vi phạm PHẢI kèm evidence"
@@ -150,5 +148,5 @@ routing_map:
   level_fit: [S5]
 
 report_schema:
-  fields: [id, section, status, threshold, measured, evidence, routed_to, proposed]
+  fields: [id, section, status, threshold, measured, evidence, routed_to, partial]
   rule: "Không đánh dấu pass khi chưa có measured; tool lỗi => error, không phải pass."

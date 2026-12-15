@@ -52,6 +52,10 @@ content_types_allowed: [text/html, application/pdf, text/plain, application/json
 | `drp-document-parser` | Trích nội dung sau fetch |
 | `drp-source-manager` | Tier của kết quả |
 | `drp-artifact-manager` | Ghi log/cache đúng scope, run state |
+| `scripts/budget_ledger.py` | Kế toán search/fetch, circuit breaker, finalize 90% |
+| `references/logging-contract.md` | Trường log bắt buộc, retry/backoff, cache, ranh giới adapter |
+
+**Script tất định:** trước mỗi lời gọi chạy `python scripts/budget_ledger.py check --ledger ledger.json --kind search`; sau lời gọi ghi `record`. Script quyết định allowed/blocked; adapter mạng chỉ thực thi khi được phép.
 
 # Execution Procedure
 

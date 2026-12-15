@@ -1,0 +1,16 @@
+# Chạy: python scripts/assemble_report.py --self-test
+cases:
+  - {name: valid_assembly, type: integration, expect: pass}
+  - {name: chapter_content_preserved, type: integration, expect: pass}
+  - {name: outline_order, type: integration, expect: pass}
+  - {name: glossary_rendered, type: integration, expect: pass}
+  - {name: sources_rendered, type: integration, expect: pass}
+  - {name: manifest_written, type: integration, expect: pass}
+  - {name: missing_chapter, type: validation, expect: fail}
+  - {name: duplicate_chapter, type: validation, expect: fail}
+  - {name: limitation_report, type: integration, expect: pass}
+
+acceptance:
+  - "Không sửa nội dung chương đã duyệt (diff chỉ ở phần cấu trúc)."
+  - "Thứ tự chương theo outline topo, không theo thứ tự file."
+  - "Glossary và nguồn được khử trùng, mọi citation có nguồn tương ứng."

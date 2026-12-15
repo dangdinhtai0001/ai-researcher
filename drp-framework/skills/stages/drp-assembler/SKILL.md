@@ -59,6 +59,9 @@ limitation_report: qa/limitations.md
 | `drp-source-manager` | Danh mục nguồn đã khử trùng, theo tier |
 | `drp-citation-validator` | Kiểm liên kết citation nội bộ |
 | `drp-artifact-manager` | Ghi artifact tổng hợp, manifest |
+| `scripts/assemble_report.py` | Ghép chương theo outline, front matter, glossary, nguồn, manifest, hash |
+
+**Script tất định:** chạy `python scripts/assemble_report.py --run-dir research/<run_id>`; script quyết định đủ/trùng chương, thứ tự, tính toàn vẹn nội dung và ghi manifest.
 
 # Execution Procedure
 

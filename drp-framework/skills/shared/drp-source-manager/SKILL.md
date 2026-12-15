@@ -52,6 +52,9 @@ published_at: 2024-01-01
 | `drp-web-research` | Cung cấp URL, HTTP status, thời điểm fetch |
 | `drp-document-parser` | Cung cấp metadata và hash nội dung |
 | `drp-artifact-manager` | Ghi `sources.jsonl` đúng scope |
+| `scripts/normalize_sources.py` | Kiểm tất định: canonical URL, khử trùng, tier/T4, thời sự |
+
+**Script tất định:** chạy `python scripts/normalize_sources.py candidates.jsonl --out sources.jsonl` trước khi kết luận registry hợp lệ; `--self-test` kiểm chính script. LLM chỉ xử lý nguồn chưa xác định được tier và diễn giải cảnh báo.
 
 # Execution Procedure
 

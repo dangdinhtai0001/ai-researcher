@@ -1,0 +1,12 @@
+# Chạy: python scripts/check_glossary.py --self-test
+cases:
+  - {name: valid_glossary, type: integration, expect: pass}
+  - {name: duplicate_term, type: validation, expect: fail}
+  - {name: verified_without_definition, type: validation, expect: fail}
+  - {name: forward_reference, type: validation, expect: fail}
+  - {name: unknown_bold_is_warning, type: integration, expect: pass}
+
+acceptance:
+  - "Không tự sáng tác định nghĩa; mục thiếu định nghĩa chỉ được cảnh báo khi chưa verified."
+  - "Forward reference là lỗi, không phải cảnh báo."
+  - "Một khái niệm chỉ có một canonical term."

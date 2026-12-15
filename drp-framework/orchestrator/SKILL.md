@@ -80,6 +80,7 @@ Ngoài phạm vi:
 | `drp-glossary-manager` | Hợp nhất glossary |
 | `drp-artifact-manager` | Manifest, write scope, checkpoint |
 | `drp-quality-gates` | Đo QG và định tuyến |
+| `scripts/state_tool.py` | Init/transition/validate/next cho `run.state.json` theo state machine |
 
 # Execution Procedure
 

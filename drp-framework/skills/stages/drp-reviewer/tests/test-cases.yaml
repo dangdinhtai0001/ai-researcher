@@ -1,0 +1,13 @@
+# Chạy: python scripts/build_qa_report.py --self-test
+cases:
+  - {name: valid_report, type: integration, expect: pass}
+  - {name: qg12_replaces_skipped, type: integration, expect: pass}
+  - {name: gate_fail_blocks, type: validation, expect: fail}
+  - {name: rubric_low_chapter, type: validation, expect: fail}
+  - {name: pass_without_measure, type: validation, expect: fail}
+  - {name: empty_rubric, type: validation, expect: fail}
+
+acceptance:
+  - "Reviewer chỉ báo cáo, không sửa chương."
+  - "Script QG chạy trước, QG-12 chấm sau (R-S6-01)."
+  - "QG-12 phải có average >= 4.0 và không chương nào < 3."

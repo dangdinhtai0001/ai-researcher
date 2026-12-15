@@ -61,6 +61,9 @@ export_options: {toc: true, number_sections: true}
 | `drp-citation-validator` | Kiểm liên kết/citation lần cuối trước phát hành |
 | `drp-artifact-manager` | Manifest, hash, version, trạng thái run |
 | `drp-orchestrator` | Ghi nhận quyết định G2 và chuyển trạng thái |
+| `scripts/validate_export.py` | Gate, QG/limitation, định dạng, magic bytes, chương, metadata, manifest |
+
+**Script tất định:** chạy `python scripts/validate_export.py --export <file> --format md --version 1.0.0 --run-dir research/<run_id> --gate-approved`; không xuất khi script fail.
 
 # Execution Procedure
 

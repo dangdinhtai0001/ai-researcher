@@ -52,6 +52,9 @@ canonical_overrides: {term: "Process", term_vi: "Tiến trình"}
 | `drp-quality-gates` | QG-02 |
 | `drp-artifact-manager` | Ghi `glossary.yaml` |
 | `drp-assembler` | Render `98-glossary.md` |
+| `scripts/check_glossary.py` | Trùng term/alias, định nghĩa thiếu, forward reference, bold không glossary |
+
+**Script tất định:** chạy `python scripts/check_glossary.py --glossary glossary.yaml --outline outline.md --report-dir report/`; lỗi cấu trúc do script quyết định, LLM chỉ chọn canonical term và viết định nghĩa dựa trên claim.
 
 # Execution Procedure
 

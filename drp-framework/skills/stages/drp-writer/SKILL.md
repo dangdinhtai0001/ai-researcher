@@ -61,6 +61,9 @@ previous_chapter: report/S01-*.md  # để sửa tối thiểu
 | `drp-citation-validator` | Kiểm citation sau khi viết |
 | `drp-artifact-manager` | Ghi đúng write scope |
 | `configs/quality-gates.yaml` | Ngưỡng QG-03/08/09/10/11/12/13/14 |
+| `scripts/check_chapter.py` | Khuôn chương, độ dài, citation, nhãn, trích dẫn, glossary, self-check |
+
+**Script tất định:** chạy `python scripts/check_chapter.py --chapter report/S01-x.md --config config.resolved.yaml --claims claims.jsonl --glossary glossary.yaml` trước khi giao S5A; script quyết định QG-08/09/10 và các lỗi citation cấu trúc.
 
 # Execution Procedure
 

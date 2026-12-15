@@ -58,6 +58,9 @@ structural_source_hints: [url]
 | `drp-document-parser` | Trích mục lục/syllabus từ tài liệu |
 | `drp-artifact-manager` | Ghi `outline.md` đúng write scope |
 | Human gate G1 | Phê duyệt outline |
+| `scripts/validate_outline.py` | Kiểm trường bắt buộc, DAG, topo, số section, phủ in_scope |
+
+**Script tất định:** chạy `python scripts/validate_outline.py --outline outline.md --config config.resolved.yaml` trước khi trình G1; script quyết định các vi phạm R-S1-02..R-S1-05.
 
 # Execution Procedure
 

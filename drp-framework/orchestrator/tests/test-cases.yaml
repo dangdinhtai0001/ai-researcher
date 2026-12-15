@@ -1,0 +1,17 @@
+# Chạy: python scripts/state_tool.py --self-test
+cases:
+  - {name: init, type: integration, expect: pass}
+  - {name: intake_running, type: integration, expect: pass}
+  - {name: guard_required, type: validation, expect: pass}
+  - {name: gate_reached, type: integration, expect: pass}
+  - {name: gate_approved, type: integration, expect: pass}
+  - {name: publish_invariant_detected, type: validation, expect: fail}
+  - {name: validate_after_g2, type: integration, expect: pass}
+  - {name: next_s1, type: integration, expect: pass}
+  - {name: next_s2, type: integration, expect: pass}
+  - {name: persisted, type: integration, expect: pass}
+
+acceptance:
+  - "Không vào published khi G2 chưa approved."
+  - "Guard có tên phải được xác nhận rõ ràng, không mặc định true."
+  - "Stage chỉ ready khi dependency stage completed và gate liên quan approved."

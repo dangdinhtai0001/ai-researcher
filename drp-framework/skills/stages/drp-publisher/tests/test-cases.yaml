@@ -1,0 +1,15 @@
+# Chạy: python scripts/validate_export.py --self-test
+cases:
+  - {name: valid_export, type: integration, expect: pass}
+  - {name: empty_export, type: validation, expect: fail}
+  - {name: pdf_magic, type: validation, expect: fail}
+  - {name: gate_required, type: validation, expect: fail}
+  - {name: limitation_not_accepted, type: validation, expect: fail}
+  - {name: limitation_needs_document_marker, type: validation, expect: fail}
+  - {name: limitation_accepted, type: integration, expect: pass}
+  - {name: bad_version, type: validation, expect: fail}
+
+acceptance:
+  - "Không phát hành khi chưa có G2 approve."
+  - "QG fail chỉ được phát hành khi người dùng chấp nhận và có Báo cáo hạn chế ở đầu tài liệu."
+  - "Không ghi đè tệp đã phát hành; version mới cho mỗi lần xuất."

@@ -66,6 +66,9 @@ existing_shard: notes/S01.claims.jsonl   # khi resume
 | `drp-document-parser` | Trích nội dung tài liệu |
 | `drp-evidence-manager` | Schema claim và quy ước claim_id |
 | `drp-artifact-manager` | Ghi đúng write scope, checkpoint section |
+| `scripts/validate_notes.py` | Frontmatter, claim schema, quota nguồn, domain, tier, trích dẫn, ngân sách |
+
+**Script tất định:** chạy `python scripts/validate_notes.py --notes notes/S01.md --claims notes/S01.claims.jsonl --section S01 --config config.resolved.yaml` trước khi báo Task hoàn tất; script quyết định R-S3-02..R-S3-05 và OR-09.
 
 # Execution Procedure
 

@@ -60,6 +60,9 @@ prior_knowledge: [...]
 | `configs/presets.yaml` | Nguồn giá trị preset chuẩn (Phụ lục B) |
 | `schemas/brief.schema.json` | Kiểm tra cấu trúc brief |
 | `drp-orchestrator` | Nhận handoff và xử lý G0 |
+| `scripts/resolve_config.py` | Validate brief, phân giải preset/override, kiểm C-01..C-09, T_est, run_id |
+
+**Script tất định:** chạy `python scripts/resolve_config.py --brief brief.yaml --presets configs/presets.yaml --out config.resolved.yaml`. Script quyết định cấu hình hợp lệ; LLM chỉ diễn giải lỗi/cảnh báo cho người dùng.
 
 # Execution Procedure
 
