@@ -6,7 +6,7 @@ Bộ Skill chuẩn hóa cho quy trình Deep Research đa agent của DRP: biến
 
 | Tài liệu | Vai trò trong bộ Skill |
 |---|---|
-| `DRP-SPEC-001` v1.1.0 — Deep Research AI Agent Process Spec | Nguồn nghiệp vụ: pipeline S0–S7, mô hình cấu hình, quality gate, chính sách nguồn, bảo mật |
+| `DRP-SPEC-001` v1.1.0 — Deep Research AI Agent Process Spec | Nguồn nghiệp vụ: pipeline S0–S7, mô hình cấu hình, quality gate QG-01..QG-14, chính sách nguồn, bảo mật SEC-01..SEC-10, Phụ lục H/I |
 | `DRP-PROP-001` v1.0.0 — Modular Skill Framework Proposal | Nguồn kiến trúc: danh mục Skill, tiêu chuẩn Skill, mô hình điều phối, lộ trình |
 
 Nguyên tắc kiến trúc:
@@ -72,7 +72,7 @@ Mỗi Skill gồm `SKILL.md` và, khi có kiểm tra tất định, `scripts/` +
 | SH-03 | `drp-citation-validator` | Kiểm tra citation và provenance |
 | SH-04 | `drp-web-research` | Tìm kiếm/fetch chuẩn hóa: log, ngân sách, retry, cache |
 | SH-05 | `drp-document-parser` | Đọc và trích xuất tài liệu giữ provenance |
-| SH-06 | `drp-quality-gates` | Thực thi QG-01..QG-12; QG-13/QG-14 opt-in (mở rộng) |
+| SH-06 | `drp-quality-gates` | Thực thi QG-01..QG-14 (script đo subset tất định; phần ngữ nghĩa bàn giao Reviewer/Critic) |
 | SH-07 | `drp-glossary-manager` | Vòng đời thuật ngữ, hợp nhất glossary |
 | SH-08 | `drp-artifact-manager` | Artifact, phiên bản, write scope, checkpoint/resume |
 
@@ -110,7 +110,7 @@ Repository đã cấu hình sẵn cho OpenCode:
 ## Quy ước artifact
 
 - Mọi giao tiếp giữa Skill/Agent diễn ra qua tệp trong `research/<run_id>/` (D3).
-- `claims.jsonl` chỉ do Orchestrator ghi (merge shard + verdict + confidence).
+- `claims.jsonl` chỉ do Orchestrator ghi (merge shard + verdict + confidence) — sai lệch có chủ đích so với SPEC §4.5, xem mục Đồng bộ bên dưới.
 - Mỗi artifact có đúng một chủ sở hữu ghi tại một thời điểm (DRP-PROP-001 §6.6).
 - Human gate: G0 (brief, mặc định tắt), G1 (outline, mặc định bật), G2 (bản cuối, mặc định bật).
 
@@ -140,22 +140,25 @@ Document version của framework theo R-S7-02: MAJOR khi outline đổi, MINOR k
 
 | ID | Vấn đề gốc | Cách xử lý trong bộ Skill |
 |---|---|---|
-| DEC-01 | QG-13/QG-14 được nhắc trong changelog nhưng thiếu định nghĩa | Đã phê duyệt: định nghĩa trong `configs/quality-gates.yaml` là gate mở rộng opt-in; script ghi `skipped` khi chưa bật |
-| DEC-02 | Preset lệch giữa bảng chính và Phụ lục B | Dùng **Phụ lục B** làm nguồn chuẩn duy nhất (theo SPEC §3.3) |
-| DEC-03 | Critic không được ghi `claims.jsonl` nhưng `pipeline.yaml` tham chiếu quyền ghi | `drp-critic` chỉ ghi `claims.review.jsonl` + `gaps.yaml`; Orchestrator là chủ sở hữu duy nhất của `claims.jsonl` |
+| DEC-01 | QG-13/QG-14 từng thiếu định nghĩa | Đã đồng bộ với SPEC v1.1.0 §7.1: QG-13/14 là gate bắt buộc; `run_gates.py` đo mặc định (`--disable-extended` để tắt), phần ngữ nghĩa do Reviewer/Critic |
+| DEC-02 | Preset lệch giữa bảng chính và Phụ lục B | Đã đồng bộ: `configs/presets.yaml` = Phụ lục B v1.1.0 đúng 1:1 (theo §3.3) |
+| DEC-03 | Critic không được ghi `claims.jsonl` nhưng `pipeline.yaml` tham chiếu quyền ghi | Sai lệch có chủ đích: `drp-critic` ghi `claims.review.jsonl` + `gaps.yaml`; Orchestrator là chủ sở hữu duy nhất của `claims.jsonl` (SPEC §4.5 cho Critic cập nhật trực tiếp) |
 | DEC-04 | Contract S5A/S6A chưa chi tiết | Chuẩn hóa trong `drp-assembler` và `drp-publisher` |
 | DEC-05 | Resume/retry chưa có state machine chính thức | `orchestrator/state-machine.yaml` |
 | DEC-06 | S7 cần dependency impact map | Quy trình impact analysis trong `drp-revision` |
 | DEC-07 | Cách gọi Skill phụ thuộc nền tảng | Skill giữ trung lập nền tảng; adapter thuộc Execution Layer (ngoài phạm vi) |
 
-## Điểm lệch đã biết của tài liệu gốc
+## Đồng bộ với DRP-SPEC-001 v1.1.0
 
-Các điểm sau được ghi nhận, không tự ý sao chép mâu thuẫn vào Skill:
+Bộ framework được đối chiếu với bản `DRP-SPEC-001` v1.1.0 trong repository:
 
-- `QG-13`, `QG-14` có trong lịch sử thay đổi nhưng không có trong bảng §7. Framework đã định nghĩa và phê duyệt chúng dưới dạng gate mở rộng (DEC-01).
-- `SEC-08..SEC-10` được nhắc trong lịch sử thay đổi nhưng §9 chỉ có SEC-01..SEC-07. Bộ skill chỉ thực thi các quy tắc đã định nghĩa; các mã thiếu được khai báo trong `configs/security-policy.yaml` (`missing_from_spec`), không tự suy diễn.
-- `Phụ lục H` (quy tắc đếm từ) và `Phụ lục I` được tham chiếu nhưng không có trong bản đặc tả nhận được. Khi chưa có H.1, các Skill dùng quy ước tạm thời: đếm token văn xuôi cách nhau bởi khoảng trắng, loại front matter, khối mã, citation và heading; quy ước này được hiện thực giống nhau ở `run_gates`, `check_chapter`, `validate_citations`, `assemble_report`.
-- Preset của Phụ lục B không tự thỏa C-03/C-06/C-07/C-08 ở một số mức. `configs/presets.yaml` giữ bản gốc trong `upstream_appendix_b` và cung cấp bản hiệu chỉnh tối thiểu (CAL-01..CAL-04) để framework chạy được ngay mà không vi phạm ràng buộc PHẢI. Đã kiểm lại bằng `resolve_config.py`: cả 4 preset đạt C-01..C-04, C-06..C-08; C-05 chỉ cảnh báo ở quick/standard đúng như ghi chú trong file.
+- **Đã đồng bộ:** QG-13/QG-14 (§7.1), SEC-08..SEC-10 (§9), Phụ lục H (quy tắc đo) và Phụ lục I (truy vết review), preset Phụ lục B, mã ràng buộc C-01..C-08.
+- **Sai lệch có chủ đích (đã đăng ký):**
+  - `claims.jsonl` chỉ do Orchestrator ghi; Critic ghi `claims.review.jsonl`. SPEC §4.5 cho Critic cập nhật `claims.jsonl` sau merge; framework giữ một chủ sở hữu ghi để kiểm toán và tránh tranh chấp quyền ghi.
+  - QG-14 do script chỉ đo subset tất định (truy vết claim, heuristic); mẫu fidelity ≥ 20% key claim với snapshot tại locator do Critic (full) hoặc Reviewer (lite) thực hiện theo §7.1.
+  - QG-13 do script đo heuristic cấu trúc; Reviewer xác nhận ngữ nghĩa.
+  - `FW-01` (cảnh báo độ dài tối thiểu theo depth) là ngưỡng của framework, ngoài SPEC.
+- **Phần framework bổ sung ngoài SPEC (không phải sai lệch):** state machine resume/retry, schema `task`/`source`/`artifact`, impact analysis cho S7, contract S5A/S6A, adapter nền tảng.
 
 ## Lộ trình triển khai
 

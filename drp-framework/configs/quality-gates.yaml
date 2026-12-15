@@ -1,10 +1,11 @@
 # quality-gates.yaml
-# Định nghĩa QG theo DRP-SPEC-001 §7. QG-13/QG-14 là gate mở rộng đã phê duyệt (DEC-01):
-# §7 chỉ có QG-01..QG-12, còn QG-13 (độ sâu) và QG-14 (fidelity) được lịch sử thay đổi v1.1.0 nhắc tới.
+# Định nghĩa QG theo DRP-SPEC-001 v1.1.0 §7.1 (QG-01..QG-14).
+# QG-13 (tuân thủ độ sâu) và QG-14 (fidelity nguồn-claim) là gate bắt buộc;
+# script chỉ đo phần tất định, phần ngữ nghĩa do Reviewer/Critic xác nhận.
 
 meta:
   spec_ref: "DRP-SPEC-001 §7"
-  pass_condition: "Toàn bộ QG-01..QG-12 đạt; QG-13/14 là gate mở rộng, chỉ chặn khi được bật."
+  pass_condition: "Toàn bộ QG-01..QG-14 đạt; QG-13/14 phần tất định do script đo, phần ngữ nghĩa do Reviewer/Critic."
   status_enum: [pass, fail, error, skipped]
   evidence_required_for: [fail, error]
 
@@ -30,7 +31,7 @@ gates:
   - id: QG-03
     name: "Phủ trích dẫn"
     metric: "tỷ lệ đoạn chứa claim có citation; tỷ lệ key claim có citation"
-    threshold: ">= 95% đoạn chứa claim; 100% key claim"
+    threshold: "100% đoạn chứa claim; 100% key claim"
     method: "script + mẫu LLM"
     scope: chapter
     required: true
@@ -76,7 +77,7 @@ gates:
     name: "Độ dài"
     metric: "số từ mỗi chương so với [min, max]"
     threshold: "trong [min x 0.9, max x 1.1]"
-    method: "script đếm từ (quy tắc Phụ lục H.1; tạm thời: token văn xuôi, bỏ front matter, code block, citation, heading)"
+    method: "script đếm từ theo quy tắc Phụ lục H (token văn xuôi; bỏ front matter, code block, citation, heading)"
     scope: chapter
     required: true
     routing: [S5]
@@ -101,7 +102,7 @@ gates:
 
   - id: QG-11
     name: "Chất lượng tự kiểm"
-    metric: "tỷ lệ chương áp dụng đạt ngưỡng mục 7 của §6.2"
+    metric: "tỷ lệ chương áp dụng đạt ngưỡng mục 12–13 của §6.2 + ngưỡng artifact study_aids (§3.6)"
     threshold: "100%"
     method: "script + Reviewer"
     scope: chapter
@@ -117,24 +118,24 @@ gates:
     required: true
     routing: [S5]
 
-  # ---- Gate mở rộng, đã phê duyệt, opt-in (DEC-01) ----
+  # ---- QG-13/QG-14: bắt buộc theo §7.1; script đo subset tất định ----
   - id: QG-13
-    name: "Độ sâu chương"
-    metric: "tỷ lệ chương có đủ thành phần bắt buộc theo depth_level"
+    name: "Tuân thủ độ sâu"
+    metric: "tỷ lệ chương đạt ngưỡng nội dung depth của §6.2 (pitfall có claim; so sánh + điều kiện biên; bối cảnh + đối chiếu + vấn đề mở + spec/paper)"
     threshold: "100%"
-    method: "script/Reviewer kiểm thành phần §3.2; mỗi vi phạm PHẢI kèm evidence (heading/vị trí)"
+    method: "script heuristic + Reviewer xác nhận ngữ nghĩa; mỗi vi phạm PHẢI kèm evidence (heading/vị trí)"
     scope: chapter
-    required: false
+    required: true
     evidence_field: "evidence"
     routing: [S3, S5]
 
   - id: QG-14
-    name: "Fidelity bằng chứng"
-    metric: "tỷ lệ claim trong chương truy vết được về claims.jsonl; số câu khẳng định không nguồn trong mẫu"
-    threshold: "100% claim truy vết; 0 câu không nguồn trong mẫu"
-    method: "script ánh xạ claim_id + mẫu LLM; mỗi vi phạm PHẢI kèm evidence"
+    name: "Fidelity nguồn–claim"
+    metric: "mẫu >= 20% key claim (gồm 100% key claim 1 nguồn T1) đối chiếu snapshot tại locator; claim trong chương truy vết được về claims.jsonl"
+    threshold: "100% claim mẫu được nguồn ủng hộ; 0 claim không truy vết"
+    method: "Critic (full) / Reviewer qua cache (lite); script đo subset truy vết + heuristic"
     scope: chapter
-    required: false
+    required: true
     evidence_field: "evidence"
     routing: [S4, S5]
 

@@ -1,5 +1,5 @@
 pipeline:
-  spec_version: "1.0"
+  spec_version: "1.1"
   framework_version: "1.0.0"
   state_file: run.state.json
   log_file: run.log.jsonl
@@ -17,7 +17,8 @@ agents:
   publisher:    {model_tier: low,    tools: [fs_read, fs_write, export]}
   revision:     {model_tier: high,   tools: [fs_read, fs_write, run_checks]}
 
-# DRP-PROP-001 §6.6 + DEC-03: Orchestrator là chủ sở hữu duy nhất của claims.jsonl.
+# DRP-PROP-001 §6.6 + DEC-03: Orchestrator là chủ sở hữu duy nhất của claims.jsonl
+# (sai lệch có chủ đích so với DRP-SPEC-001 §4.5, nơi Critic cập nhật claims.jsonl).
 write_scopes:
   orchestrator: ["config.resolved*.yaml", "run.state.json", "run.log.jsonl", "tasks/", "claims.jsonl", "glossary.yaml", "artifact.manifest.json"]
   cartographer: ["outline.md"]
@@ -31,9 +32,9 @@ write_scopes:
   revision: ["<phạm vi được cấp trong yêu cầu revision>"]
 
 budget_pools:
-  s1_reserved: {searches: 8, fetches: 6}          # S1_POOL_SEARCH / S1_POOL_FETCH
-  section_work: {searches: "<= 80% x (max_searches - S1_POOL_SEARCH)", fetches: "<= 80% x (max_fetches - S1_POOL_FETCH)"}
-  gap_fill_reserve: {searches: ">= 20%", fetches: ">= 20%"}
+  s1_reserved: {searches: "<= 10", fetches: "<= 10"}   # hạn mức con trong 20% dự phòng (SPEC §8.1)
+  section_work: {searches: "<= 80% x max_searches", fetches: "<= 80% x max_fetches"}
+  gap_fill_reserve: {searches: "20% còn lại sau S1", fetches: "20% còn lại sau S1"}
   finalize_at_ratio: 0.90
 
 stages:
@@ -145,7 +146,7 @@ human_gates:
     default: on
     decision_schema: {decision: "approve|reject|revise", accept_limitations: boolean, comment: string}
 
-# Định tuyến QG fail theo loại lỗi (DRP-SPEC-001 §4.7, mở rộng cho QG-13/14)
+# Định tuyến QG fail theo loại lỗi (DRP-SPEC-001 §7.2)
 routing:
   missing_evidence: [S3, S4]
   missing_content: [S5]

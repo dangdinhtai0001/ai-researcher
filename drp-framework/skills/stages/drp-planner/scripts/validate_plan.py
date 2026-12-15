@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """validate_plan.py - drp-planner
 
-Kiểm plan.yaml theo R-S2-01..R-S2-04 và C-01/C-06/C-08: số câu hỏi, độ phủ loại,
+Kiểm plan.yaml theo R-S2-01..R-S2-04 và C-01/C-06/C-07: số câu hỏi, độ phủ loại,
 task id, ngân sách <= 80%, glossary seed, output contract.
 
 Chạy:
@@ -26,7 +26,17 @@ except ImportError:  # pragma: no cover
 
 TASK_RE = re.compile(r"^TASK-S03-\d{3}$")
 SECTION_RE = re.compile(r"^##\s+(S\d{2}[a-z]?)", re.MULTILINE)
-TYPES = {"definition", "mechanism", "example", "tradeoff", "pitfall"}
+TYPES = {"definition", "mechanism", "example", "tradeoff", "pitfall",
+         "history", "comparison", "open_problem"}
+MANDATORY_TYPES = {1: 2, 2: 4, 3: 5, 4: 8}
+
+
+def mandatory_types(depth: int, goal: str) -> int:
+    """Số loại câu hỏi bắt buộc theo DRP-SPEC-001 §3.2 + §3.6."""
+    count = MANDATORY_TYPES.get(max(1, min(4, depth)), 2)
+    if goal == "design" and depth == 2:
+        count = 5
+    return count
 
 
 def _err(code: str, message: str, location: str) -> dict:
@@ -79,10 +89,10 @@ def run(plan_path: Path, config_path: Path | None = None,
         if len(qids) != len(set(qids)):
             errors.append(_err("R-S2-01", "Trùng question id", loc))
         types = {q.get("type") for q in questions}
-        if len(types & TYPES) < 3:
-            errors.append(_err("R-S2-02", f"Chỉ phủ {len(types & TYPES)} loại câu hỏi (< 3)", loc))
-        if depth >= 3 and "tradeoff" not in types:
-            errors.append(_err("R-S2-02", "depth >= 3 nhưng thiếu loại tradeoff", loc))
+        required = mandatory_types(depth, params.get("goal", "understand"))
+        if len(types & TYPES) < required:
+            errors.append(_err("R-S2-02",
+                               f"Chỉ phủ {len(types & TYPES)} loại câu hỏi (< {required} loại bắt buộc)", loc))
 
         key_questions = section.get("key_questions") or []
         if not key_questions:
@@ -113,14 +123,14 @@ def run(plan_path: Path, config_path: Path | None = None,
 
     allocation = plan.get("budget_allocation") or {}
     if max_searches:
-        cap = 0.8 * (max_searches - 8)
+        cap = 0.8 * max_searches
         if total_searches > cap:
             errors.append(_err("R-S2-03", f"Tổng search {total_searches} > 80% ({cap:.1f})", "budget"))
         reserve = (allocation.get("reserve_gap_fill") or {}).get("searches")
-        if reserve is not None and reserve < (max_searches - 8) - total_searches:
-            errors.append(_err("R-S2-03", f"Reserve {reserve} < phần còn lại {(max_searches - 8) - total_searches}", "budget"))
+        if reserve is not None and reserve < max_searches - total_searches:
+            errors.append(_err("R-S2-03", f"Reserve {reserve} < phần còn lại {max_searches - total_searches}", "budget"))
     if max_fetches:
-        cap = 0.8 * (max_fetches - 6)
+        cap = 0.8 * max_fetches
         if total_fetches > cap:
             errors.append(_err("C-06", f"Tổng fetch {total_fetches} > 80% ({cap:.1f})", "budget"))
 
@@ -153,14 +163,15 @@ def _fixture(tmp: Path) -> tuple[Path, Path, Path]:
     if yaml is None:
         raise RuntimeError("PyYAML là bắt buộc")
     (tmp / "outline.md").write_text("## S01 — Alpha\n- objective: Giải thích Alpha.\n", encoding="utf-8")
-    config = {"params": {"depth_level": 2, "research_questions_per_section": [3, 5],
+    config = {"params": {"depth_level": 2, "goal": "understand",
+                         "research_questions_per_section": [4, 5],
                          "min_sources_per_claim": 2,
-                         "budget": {"max_searches": 121, "max_fetches": 106}}}
+                         "budget": {"max_searches": 160, "max_fetches": 130}}}
     (tmp / "config.resolved.yaml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
     plan = {
         "plan": {"run_id": "20261215-demo", "version": 1, "depth_level": 2,
                  "budget_allocation": {"sections_total": {"searches": 10, "fetches": 10},
-                                       "reserve_gap_fill": {"searches": 103, "fetches": 90}},
+                                       "reserve_gap_fill": {"searches": 150, "fetches": 120}},
                  "glossary_seed": [{"term": "Alpha", "term_vi": "Alpha", "short_definition": "Khái niệm A.",
                                     "introduced_in": "S01", "provisional": True}],
                  "sections": [{
@@ -169,6 +180,7 @@ def _fixture(tmp: Path) -> tuple[Path, Path, Path]:
                          {"id": "Q-S01-01", "type": "definition", "question": "Alpha là gì?"},
                          {"id": "Q-S01-02", "type": "mechanism", "question": "Alpha hoạt động thế nào?"},
                          {"id": "Q-S01-03", "type": "example", "question": "Ví dụ Alpha?"},
+                         {"id": "Q-S01-04", "type": "pitfall", "question": "Sai lầm thường gặp với Alpha?"},
                      ],
                      "key_questions": ["Q-S01-01"],
                      "constraints": {"sources_per_section_min": 4, "min_sources_per_claim": 2},
@@ -210,10 +222,10 @@ def self_test() -> int:
         config["params"]["depth_level"] = 3
         (Path(tmp) / "config.resolved.yaml").write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
         rep = run(Path(tmp) / "plan.yaml", Path(tmp) / "config.resolved.yaml", Path(tmp) / "outline.md")
-        checks.append(("tradeoff_required_depth3", any(e["code"] == "R-S2-02" for e in rep["errors"])))
+        checks.append(("mandatory_types_depth3", any(e["code"] == "R-S2-02" for e in rep["errors"])))
     with tempfile.TemporaryDirectory() as tmp:
         def overspend(d):
-            d["plan"]["sections"][0]["budget"]["searches"] = 95
+            d["plan"]["sections"][0]["budget"]["searches"] = 140
         rep = run(*_mutate(Path(tmp), overspend))
         checks.append(("budget_80pct", any(e["code"] == "R-S2-03" for e in rep["errors"])))
     with tempfile.TemporaryDirectory() as tmp:

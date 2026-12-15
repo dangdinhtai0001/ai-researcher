@@ -20,10 +20,12 @@ Mọi thay đổi của DRP Modular Skill Framework được ghi tại đây. Đ
 - SKILL.md của 18 Skill nêu script là nguồn quyết định pass/fail cho kiểm tra tất định.
 - README: SH-06 mô tả đúng QG-13/QG-14 là opt-in, không phải gate bắt buộc.
 - QG-13/QG-14 được phê duyệt: bỏ nhãn `proposed`; `--enable-proposed` đổi tên thành `--enable-extended` (alias cũ vẫn được nhận); khóa ví dụ `enabled_proposed_gates` đổi thành `enabled_extended_gates`.
+- Đồng bộ với DRP-SPEC-001 v1.1.0: preset = Phụ lục B; mã ràng buộc C-01..C-08 đúng §3.5; QG-13/QG-14 mặc định bật (`--disable-extended` để tắt); QG-03 = 100%; SEC-08..SEC-10 được đưa vào `security-policy.yaml`; bỏ khai báo `missing_from_spec`.
 
 ### Fixed
 
 - `run_gates.py`: QG-13/QG-14 ghi `skipped` khi chưa bật `--enable-extended`, khớp với Output Contract của SKILL.md; thêm self-test `extended_disabled_skipped`.
+- `resolve_config.py`/`validate_plan.py`: bỏ phần trừ pool S1 khỏi C-03/C-06; C-07 theo bộ loại câu hỏi của depth/goal; C-08 là cảnh báo novice; ngưỡng độ dài tối thiểu theo depth thành cảnh báo `FW-01` (ngoài SPEC).
 
 ## [1.0.0] - 2026-12-15
 

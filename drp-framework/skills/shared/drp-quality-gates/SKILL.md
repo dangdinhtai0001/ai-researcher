@@ -10,7 +10,7 @@ Thực thi quality gate theo định nghĩa chuẩn: đo từng chỉ số, so n
 
 # Scope
 
-Trong phạm vi: QG-01..QG-11 tự động; bàn giao QG-12 cho Reviewer; QG-13/QG-14 (gate mở rộng đã phê duyệt) nếu được bật; trạng thái `pass|fail|error|skipped`; `qa/gates.json`; routing theo loại lỗi.
+Trong phạm vi: đo các QG tất định được (QG-01/02/05/06/08/09/10 và subset QG-13/QG-14); bàn giao QG-03/04/07/11/12 cho thành phần phụ trách; QG-13/QG-14 phần ngữ nghĩa do Reviewer/Critic; trạng thái `pass|fail|error|skipped`; `qa/gates.json`; routing theo loại lỗi.
 
 Ngoài phạm vi: sửa nội dung, phê duyệt phát hành, chấm cảm tính thay rubric, thay đổi claim.
 
@@ -44,7 +44,7 @@ config: {depth_level: 3, words_per_section: [1200, 1600], learner_level: novice}
 # Optional Inputs
 
 ```yaml
-enabled_extended_gates: [QG-13, QG-14]
+extended_gates: [QG-13, QG-14]   # mặc định bật; tắt bằng --disable-extended
 previous_results: qa/gates.json
 sample_seed: 42
 ```
@@ -58,17 +58,17 @@ sample_seed: 42
 | `drp-glossary-manager` | Số đo QG-02 |
 | `drp-artifact-manager` | Ghi kết quả |
 | `drp-reviewer` | Chấm QG-12 |
-| `scripts/run_gates.py` | Đo QG-01/02/05/06/08/09/10; đánh dấu delegated cho QG cần LLM/mạng |
+| `scripts/run_gates.py` | Đo QG-01/02/05/06/08/09/10/13/14 (subset tất định); đánh dấu delegated cho QG cần LLM/mạng |
 
 **Script tất định:** chạy `python scripts/run_gates.py --run-dir research/<run_id> --out qa/gates.json`. Gate cần LLM hoặc mạng luôn là `skipped` + `delegated_to`, không bao giờ `pass`. Không hardcode ngưỡng ngoài `configs/quality-gates.yaml`.
 
 # Execution Procedure
 
 1. **Nạp định nghĩa gate** từ `quality-gates.yaml`: `{id, metric, threshold, method, scope, required}`.
-2. **Chạy QG-01..QG-11 bằng script**, mỗi chương hoặc toàn tài liệu theo `scope`.
+2. **Chạy script cho các QG đo được** (QG-01/02/05/06/08/09/10/13/14), mỗi chương hoặc toàn tài liệu theo `scope`.
 3. **QG-12:** bàn giao rubric 1–5 cho Reviewer; ghi kết quả Reviewer trả về.
-4. **QG-13 (mở rộng):** kiểm thành phần bắt buộc theo `depth_level` (§3.2), ghi `evidence` heading/vị trí.
-5. **QG-14 (mở rộng):** kiểm fidelity claim trong chương truy vết được về `claims.jsonl`; lấy mẫu câu chứa khẳng định và đối chiếu; ghi `evidence`.
+4. **QG-13:** kiểm thành phần bắt buộc theo `depth_level` (§3.2), ghi `evidence` heading/vị trí; Reviewer xác nhận ngữ nghĩa.
+5. **QG-14:** đo subset tất định (claim trong chương truy vết được về `claims.jsonl`, mẫu câu chứa khẳng định); Critic (full) hoặc Reviewer qua cache thực hiện đối chiếu fidelity >= 20% key claim với snapshot tại locator.
 6. **Gán trạng thái:** `pass` khi đo được và đạt; `fail` khi đo được và không đạt; `error` khi không đo được; `skipped` khi không áp dụng/không bật.
 7. **Không làm tròn lên.** Giá trị sát ngưỡng phải ghi chính xác.
 8. **Routing** theo bảng loại lỗi (thiếu bằng chứng → S3/S4; nội dung → S5; citation → S5/validator; cấu trúc → S5A; độ sâu → S3/S5; fidelity → S4/S5; trình độ → S5).
@@ -82,7 +82,7 @@ sample_seed: 42
   "measured_at": "2026-12-15T15:00:00Z",
   "gates": [
     {"id": "QG-03", "scope": "S04", "status": "fail", "threshold": ">=95% paragraph; 100% key", "measured": "91% paragraph", "evidence": "report/S04-x.md:88,120", "routed_to": ["S5", "drp-citation-validator"]},
-    {"id": "QG-13", "scope": "S02", "status": "skipped", "reason": "extended gate not enabled"}
+    {"id": "QG-13", "scope": "S02", "status": "skipped", "reason": "extended gates disabled (--disable-extended)"}
   ],
   "summary": {"total": 12, "pass": 9, "fail": 2, "error": 1, "skipped": 2}
 }
@@ -113,7 +113,7 @@ sample_seed: 42
 | Thiếu threshold | Lỗi cấu hình, dừng |
 | Artifact thiếu | `error` cho gate liên quan, route về stage sản sinh |
 | Số đo dao động (QG-12) | Ghi rubric + evidence, dùng trung vị nhiều lần nếu có |
-| Gate mở rộng chưa bật | `skipped`, không chặn |
+| QG-13/14 tắt bằng `--disable-extended` | `skipped`, không chặn; mặc định không tắt |
 | Sample LLM không tái lập | Ghi seed, chạy lại với cùng seed |
 
 # Examples

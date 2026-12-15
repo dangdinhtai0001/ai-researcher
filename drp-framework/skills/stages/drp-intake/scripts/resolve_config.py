@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """resolve_config.py - drp-intake
 
-Phân giải brief + preset + overrides thành config.resolved.yaml và kiểm tra C-01..C-09.
+Phân giải brief + preset + overrides thành config.resolved.yaml và kiểm tra C-01..C-08 (+ FW-01).
 Đây là nguồn quyết định tất định của S0; LLM chỉ diễn giải lỗi/cảnh báo cho người dùng.
 
 Chạy:
@@ -28,9 +28,13 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 FRAMEWORK_VERSION = "1.0.0"
-W_FLOOR = {1: 300, 2: 600, 3: 1000, 4: 1500}
-S1_POOL_SEARCH = 8
-S1_POOL_FETCH = 6
+# Ngưỡng của framework (ngoài SPEC): cảnh báo chương quá ngắn theo depth.
+WORD_FLOOR = {1: 300, 2: 600, 3: 1000, 4: 1500}
+# Hạn mức con cho S1 trong 20% dự phòng (DRP-SPEC-001 §8.1).
+S1_CAP_SEARCH = 10
+S1_CAP_FETCH = 10
+# Số loại câu hỏi bắt buộc theo depth (DRP-SPEC-001 §3.2).
+MANDATORY_TYPES = {1: 2, 2: 4, 3: 5, 4: 8}
 
 ALLOWED_KEYS = {
     "spec_version", "run_id", "topic", "goal", "learner_level", "prior_knowledge", "in_scope",
@@ -62,6 +66,14 @@ def _pair(values, fallback):
     if not isinstance(values, (list, tuple)) or len(values) != 2:
         return fallback
     return [int(values[0]), int(values[1])]
+
+
+def mandatory_types(depth: int, goal: str) -> int:
+    """Số loại câu hỏi bắt buộc theo DRP-SPEC-001 §3.2 + §3.6."""
+    count = MANDATORY_TYPES.get(max(1, min(4, depth)), 2)
+    if goal == "design" and depth == 2:
+        count = 5  # design thêm tradeoff từ depth 2
+    return count
 
 
 def resolve(brief: dict, presets_doc: dict, cli_overrides: dict | None = None,
@@ -140,21 +152,24 @@ def resolve(brief: dict, presets_doc: dict, cli_overrides: dict | None = None,
     if params["words_per_section"][0] > params["words_per_section"][1]:
         errors.append(("E-RANGE", "words_per_section min > max"))
 
+    goal = params.get("goal", "understand")
     require(params["sources_per_section_min"] >= params["min_sources_per_claim"],
             "C-01", "sources_per_section_min phải >= min_sources_per_claim")
     require(not (depth >= 3 and params["verification_rounds"] < 1),
             "C-02", "depth_level >= 3 yêu cầu verification_rounds >= 1")
-    require(ms * rq * 1.5 <= 0.8 * (max_searches - S1_POOL_SEARCH),
-            "C-03", f"{ms} section x {rq} câu hỏi x 1.5 = {ms * rq * 1.5} > 0.8 x ({max_searches} - {S1_POOL_SEARCH}); "
+    require(ms * rq * 1.5 <= 0.8 * max_searches,
+            "C-03", f"{ms} section x {rq} câu hỏi x 1.5 = {ms * rq * 1.5} > 0.8 x {max_searches}; "
                     f"tăng budget.max_searches hoặc giảm max_sections/độ rộng câu hỏi")
-    require(ms * params["sources_per_section_min"] <= 0.8 * (max_fetches - S1_POOL_FETCH),
+    require(ms * params["sources_per_section_min"] <= 0.8 * max_fetches,
             "C-06", f"{ms} section x {params['sources_per_section_min']} nguồn = {ms * params['sources_per_section_min']} "
-                    f"> 0.8 x ({max_fetches} - {S1_POOL_FETCH}); tăng budget.max_fetches hoặc giảm sources_per_section_min")
-    require(params["words_per_section"][0] >= W_FLOOR.get(depth, 0),
-            "C-07", f"words_per_section.min {params['words_per_section'][0]} < W_FLOOR[{depth}] = {W_FLOOR.get(depth)}")
-    mandatory_types = 4 if depth >= 3 else 3
-    require(rq >= mandatory_types, "C-08",
-            f"research_questions_per_section.min {rq} < {mandatory_types} loại câu hỏi bắt buộc của depth {depth}")
+                    f"> 0.8 x {max_fetches}; tăng budget.max_fetches hoặc giảm sources_per_section_min")
+    required_types = mandatory_types(depth, goal)
+    require(rq >= required_types,
+            "C-07", f"research_questions_per_section.min {rq} < {required_types} loại câu hỏi bắt buộc "
+                    f"của depth {depth} (goal={goal})")
+    if params["words_per_section"][0] < WORD_FLOOR.get(depth, 0):
+        warnings.append(("FW-01", f"words_per_section.min {params['words_per_section'][0]} < "
+                                  f"WORD_FLOOR[{depth}] = {WORD_FLOOR.get(depth)} (ngưỡng framework, ngoài SPEC)"))
 
     gates = set(params.get("human_gates") or [])
     if not params.get("in_scope") and "outline" not in gates:
@@ -164,12 +179,12 @@ def resolve(brief: dict, presets_doc: dict, cli_overrides: dict | None = None,
 
     max_parallel = int(budget.get("max_parallel", 1)) or 1
     waves = (ms + max_parallel - 1) // max_parallel
-    t_est = 15 + 0.5 * ms + waves * (8 + 3 * int(params["verification_rounds"]))
     time_limit = int(budget.get("time_limit_min", 0))
-    if time_limit < 1.25 * t_est:
-        warnings.append(("C-05", f"time_limit_min {time_limit} < 1.25 x T_est ({1.25 * t_est:.1f}); nên tăng thời gian"))
+    if time_limit < 6 * waves:
+        warnings.append(("C-05", f"time_limit_min {time_limit} < 6 x ⌈{ms}/{max_parallel}⌉ = {6 * waves}; "
+                                 f"nên tăng thời gian (ước lượng lạc quan theo SPEC)"))
     if depth >= 3 and params.get("learner_level") == "novice":
-        warnings.append(("C-09", "depth_level >= 3 với learner_level novice: nguy cơ QG-12 fail hàng loạt"))
+        warnings.append(("C-08", "depth_level >= 3 với learner_level novice: nguy cơ QG-12 fail hàng loạt"))
 
     if errors:
         return None, errors, warnings
@@ -180,20 +195,22 @@ def resolve(brief: dict, presets_doc: dict, cli_overrides: dict | None = None,
     elif not re.match(r"^\d{8}-[a-z0-9-]+$", str(run_id)):
         return None, [("E-RUNID", f"run_id không hợp lệ: {run_id}")], warnings
 
-    remaining_s = max_searches - S1_POOL_SEARCH
-    remaining_f = max_fetches - S1_POOL_FETCH
-    section_s = int(0.8 * remaining_s)
-    section_f = int(0.8 * remaining_f)
+    section_s = int(0.8 * max_searches)
+    section_f = int(0.8 * max_fetches)
+    reserve_s = max_searches - section_s
+    reserve_f = max_fetches - section_f
+    s1_s = min(S1_CAP_SEARCH, reserve_s)
+    s1_f = min(S1_CAP_FETCH, reserve_f)
     config = {
         "run_id": run_id,
-        "spec_version": str(brief.get("spec_version", "1.0")),
+        "spec_version": str(brief.get("spec_version", "1.1")),
         "framework_version": FRAMEWORK_VERSION,
         "resolved_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "params": dict(sorted(params.items())),
         "budget_pools": {
-            "s1_reserved": {"searches": S1_POOL_SEARCH, "fetches": S1_POOL_FETCH},
+            "s1_reserved": {"searches": s1_s, "fetches": s1_f},
             "section_work": {"searches": section_s, "fetches": section_f},
-            "gap_fill_reserve": {"searches": remaining_s - section_s, "fetches": remaining_f - section_f},
+            "gap_fill_reserve": {"searches": reserve_s - s1_s, "fetches": reserve_f - s1_f},
         },
         "warnings": [f"{code}: {msg}" for code, msg in warnings],
         "gates": {
@@ -213,10 +230,10 @@ def self_test() -> int:
         return 1
     presets = {
         "presets": {"standard": {
-            "depth_level": 2, "max_sections": [10, 20], "research_questions_per_section": [3, 5],
+            "depth_level": 2, "max_sections": [10, 20], "research_questions_per_section": [4, 6],
             "sources_per_section_min": 4, "verification_rounds": 1, "gap_fill_max_iterations": 1,
             "words_per_section": [600, 1000],
-            "budget": {"max_searches": 121, "max_fetches": 106, "max_parallel": 5, "time_limit_min": 60},
+            "budget": {"max_searches": 160, "max_fetches": 130, "max_parallel": 5, "time_limit_min": 90},
         }},
         "defaults": {"min_sources_per_claim": 2, "source_tiers_allowed": ["T1", "T2", "T3"],
                      "language": "vi", "style": "intuition_first", "study_aids": ["glossary", "self_check"],
@@ -244,9 +261,20 @@ def self_test() -> int:
     _, errors, _ = resolve({"topic": "X hợp lệ", "overrides": {"max_sections": [60, 60]}}, presets)
     checks.append(("c03_violation", any(code == "C-03" for code, _ in errors)))
 
-    _, errors, _ = resolve({"topic": "X hợp lệ", "overrides": {"depth_level": 2,
-                                                                "words_per_section": [100, 200]}}, presets)
-    checks.append(("c07_violation", any(code == "C-07" for code, _ in errors)))
+    _, errors, _ = resolve({"topic": "X hợp lệ", "overrides": {
+        "research_questions_per_section": [2, 3]}}, presets)
+    checks.append(("c07_question_types", any(code == "C-07" for code, _ in errors)))
+
+    _, errors, warnings = resolve({"topic": "X hợp lệ", "overrides": {
+        "words_per_section": [100, 200]}}, presets)
+    checks.append(("fw01_word_floor_warning", not errors
+                   and any(code == "FW-01" for code, _ in warnings)))
+
+    _, errors, warnings = resolve({"topic": "X hợp lệ", "overrides": {
+        "depth_level": 3, "research_questions_per_section": [5, 7],
+        "max_sections": [5, 5]}}, presets)
+    checks.append(("c08_novice_warning", not errors
+                   and any(code == "C-08" for code, _ in warnings)))
 
     _, errors, _ = resolve({"topic": "X hợp lệ", "sources_per_section_min": 1,
                             "min_sources_per_claim": 2}, presets)

@@ -87,7 +87,7 @@ Ngoài phạm vi:
 1. **S0 — Intake.** Gọi `drp-intake` với `brief.yaml` và overrides. Nhận `config.resolved.yaml`, `run_id`, `run.state.json`.
 2. **G0.** Nếu `brief` ∈ `human_gates`, dừng và trình `config.resolved.yaml`. Chỉ tiếp tục khi có quyết định `approve` hoặc `revise` hợp lệ.
 3. **Lập lịch.** Chỉ đánh dấu stage `ready` khi mọi dependency đã `completed` (OR-01). Mỗi Task có `task_id` duy nhất (OR-02), contract input/output (OR-03) và write scope (OR-05).
-4. **Kiểm tra ngân sách trước khi cấp Task** (OR-09). Search/fetch được kế toán theo pool: S1 giữ chỗ `S1_POOL_SEARCH=8` / `S1_POOL_FETCH=6`; phần section dùng tối đa 80% phần còn lại; 20% để dành gap-fill.
+4. **Kiểm tra ngân sách trước khi cấp Task** (OR-09). Search/fetch được kế toán theo pool: S3 dùng tối đa 80% `max_searches`/`max_fetches`; 20% dự phòng chia cho S1 (hạn mức con ≤ 10 searches + ≤ 10 fetches), S4-verify và gap-fill (SPEC §8.1).
 5. **S1 + G1.** Gọi `drp-cartographer`. Trình `outline.md` tại G1; `reject`/`revise` quay lại S1 chỉ với các thay đổi được yêu cầu.
 6. **S2.** Gọi `drp-planner`; nhận `plan.yaml` và tạo Task S3 theo section.
 7. **S3 song song.** Dispatch `drp-researcher` cho từng section, tối đa `budget.max_parallel`. Mỗi Task có ngân sách và write scope riêng.

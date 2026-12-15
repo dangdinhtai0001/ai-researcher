@@ -31,7 +31,7 @@ BOLD_RE = re.compile(r"\*\*([^*\n]{2,})\*\*")
 
 
 def words(text: str) -> int:
-    """Quy ước tạm thời (Phụ lục H.1 chưa có): bỏ front matter, code block, heading, citation."""
+    """Quy ước đếm từ theo DRP-SPEC-001 Phụ lục H: bỏ front matter, code block, heading, citation."""
     text = re.sub(r"\A---\s*\n.*?\n---\s*\n", "", text, flags=re.DOTALL)
     text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
     text = re.sub(r"^#{1,6}\s+.*$", " ", text, flags=re.MULTILINE)
@@ -127,8 +127,11 @@ def run(chapter_path: Path, config_path: Path | None = None,
         block = text.split("## Tự kiểm tra", 1)[1]
         block = re.split(r"^##\s+", block, 1, flags=re.MULTILINE)[0]
         items = re.findall(r"^\s*\d+[.)]\s", block, re.MULTILINE)
-        if len(items) < 3:
-            warnings.append(_warn("W-SELFCHECK", f"Chỉ có {len(items)} câu tự kiểm tra (< 3)", section))
+        min_items = 2 if params.get("preset") == "quick" else 3
+        if params.get("goal") == "exam":
+            min_items = max(min_items, 5)
+        if len(items) < min_items:
+            warnings.append(_warn("W-SELFCHECK", f"Chỉ có {len(items)} câu tự kiểm tra (< {min_items})", section))
         low = block.lower()
         if "nhớ" not in low:
             warnings.append(_warn("W-SELFCHECK", "Thiếu câu hỏi dạng nhớ (recall)", section))

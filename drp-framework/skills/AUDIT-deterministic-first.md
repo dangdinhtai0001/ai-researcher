@@ -17,7 +17,7 @@
 
 | Skill | Tất định → script | Phần còn lại cho LLM | File kèm theo |
 |---|---|---|---|
-| `drp-intake` | Khóa hợp lệ, precedence, C-01..C-09, T_est, run_id slug | Diễn giải lỗi, quyết định G0 | `scripts/resolve_config.py`, tests |
+| `drp-intake` | Khóa hợp lệ, precedence, C-01..C-08 + FW-01, run_id slug | Diễn giải lỗi, quyết định G0 | `scripts/resolve_config.py`, tests |
 | `drp-cartographer` | Trường bắt buộc, DAG, topo, số section, phủ in_scope | Chọn nguồn cấu trúc, tổng hợp outline, viết objective | `scripts/validate_outline.py`, tests |
 | `drp-planner` | Số/loại câu hỏi, task id, ngân sách 80%, glossary seed | Sinh câu hỏi, chọn key question, chọn thuật ngữ | `scripts/validate_plan.py`, tests |
 | `drp-researcher` | Claim schema, quota nguồn, domain, tier, trích dẫn, ngân sách | Tìm nguồn, đánh giá nguồn, trích claim | `scripts/validate_notes.py`, tests |
@@ -32,7 +32,7 @@
 | `drp-citation-validator` | Citation, nguồn, nhãn, trích dẫn, `as_of`, HTTP status (`--check-urls`) | Đánh giá ngữ nghĩa citation (mẫu) | `scripts/validate_citations.py`, tests |
 | `drp-web-research` | Ngân sách, retry/backoff, circuit breaker, finalize | Chọn truy vấn/chiến lược | `scripts/budget_ledger.py`, `references/logging-contract.md`, tests |
 | `drp-document-parser` | Trích HTML/MD/JSON/XML, boilerplate, hash, giới hạn | Chất lượng nội dung, PDF/OCR | `scripts/extract_text.py`, tests |
-| `drp-quality-gates` | Đo QG-01/02/05/06/08/09/10; QG-13/14 opt-in (`--enable-extended`); delegate phần còn lại | QG-12 rubric | `scripts/run_gates.py`, tests |
+| `drp-quality-gates` | Đo QG-01/02/05/06/08/09/10; QG-13/14 mặc định (`--disable-extended` để tắt); delegate phần còn lại | QG-12 rubric, QG-14 fidelity mẫu | `scripts/run_gates.py`, tests |
 | `drp-glossary-manager` | Trùng term/alias, định nghĩa thiếu, forward ref, bold lạ | Chọn canonical term, viết định nghĩa từ claim | `scripts/check_glossary.py`, tests |
 | `drp-artifact-manager` | Init tree, version/hash, write scope, checkpoint, resume, verify | Xử lý xung đột phức tạp | `scripts/artifact_tool.py`, tests |
 
@@ -61,9 +61,9 @@
 ## 5. Giới hạn đã biết
 
 - QG-04: `validate_citations.py --check-urls` kiểm HTTP thật (urllib; timeout là lỗi, không pass); self-test dùng HTTP server localhost, chạy thật cần môi trường có mạng.
-- QG-13/QG-14: gate mở rộng đã phê duyệt, opt-in (`run_gates.py --enable-extended`, alias `--enable-proposed`), gắn `partial: true`; khi chưa bật thì ghi `skipped` (không pass); phần ngữ nghĩa còn lại do Reviewer xác nhận (DEC-01).
-- Rubric QG-12 là đề xuất vận hành vì Phụ lục D.6 không có trong bản đặc tả nhận được; khung điểm ở `templates/qg12-scores.json`.
-- Đếm từ: quy ước tạm thời đã được hiện thực thống nhất ở `run_gates`, `check_chapter`, `validate_citations` và `assemble_report`; vẫn phải thay khi có H.1.
+- QG-13/QG-14: mặc định bật (`--disable-extended` để tắt), gắn `partial: true`; phần ngữ nghĩa (fidelity mẫu, độ sâu) do Reviewer/Critic xác nhận theo §7.1.
+- Rubric QG-12 chi tiết hóa các tiêu chí Phụ lục D.6 thành thang 1–5; khung điểm ở `templates/qg12-scores.json`.
+- Đếm từ: quy ước theo Phụ lục H đã được hiện thực thống nhất ở `run_gates`, `check_chapter`, `validate_citations` và `assemble_report`.
 - Orchestrator runtime: đã có `orchestrator/scripts/state_tool.py` cho trạng thái, chuyển trạng thái và ready stage; phần lập lịch và dispatch agent vẫn cần runtime thật (ngoài phạm vi `skills/`).
 
 ## 6. Truy vết DRP-PROP-001 §10.1

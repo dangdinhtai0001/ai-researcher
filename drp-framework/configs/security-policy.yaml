@@ -1,7 +1,5 @@
 # security-policy.yaml
-# Chính sách bảo mật thực thi được, theo DRP-SPEC-001 §9.
-# Lưu ý: lịch sử thay đổi nhắc SEC-08..SEC-10 nhưng §9 chỉ định nghĩa SEC-01..SEC-07.
-# Các mã thiếu được khai báo trong missing_from_spec và KHÔNG được tự suy diễn.
+# Chính sách bảo mật thực thi được, theo DRP-SPEC-001 v1.1.0 §9 (SEC-01..SEC-10).
 
 spec_ref: "DRP-SPEC-001 §9"
 enforced_by_default: true
@@ -50,7 +48,24 @@ rules:
     enforcement: "Không ghi PII vào registry/log; redact nếu vô tình có."
     violation_action: "redact_and_log"
 
-missing_from_spec: ["SEC-08", "SEC-09", "SEC-10"]
+  - id: SEC-08
+    name: "Guard tầng công cụ web_fetch (SSRF)"
+    requirement: "Chỉ http/https; chặn file://, ftp, localhost, dải IP nội bộ/loopback/link-local và metadata endpoint; phân giải DNS và kiểm IP trước khi fetch (chống rebinding); <= 5 MB/trang; chỉ nhận text/html, text/plain, application/pdf (trích văn bản), json; loại bỏ script."
+    applies_to: [drp-web-research, drp-document-parser]
+    enforcement: "Adapter web_fetch kiểm scheme, host, IP sau phân giải, content-type và kích thước trước khi đọc."
+    violation_action: "block_and_log"
+  - id: SEC-09
+    name: "Chỉ chạy mã kiểm tra cục bộ đã duyệt"
+    requirement: "run_checks và công cụ chuyển đổi chỉ chạy mã cục bộ đã duyệt trước, pin phiên bản/hash trong checks/; KHÔNG sinh mã kiểm tra từ nội dung web hay tại runtime."
+    applies_to: [drp-orchestrator, drp-reviewer, drp-quality-gates, drp-citation-validator, drp-assembler, drp-publisher]
+    enforcement: "Hash/version của script được kiểm trước khi chạy; từ chối mã không nằm trong checks/."
+    violation_action: "block"
+  - id: SEC-10
+    name: "Chính sách hop"
+    requirement: "URL tìm thấy bên trong nội dung trang chỉ được fetch nếu liên quan trực tiếp câu hỏi nghiên cứu, tối đa 1 hop từ kết quả tìm kiếm, PHẢI log trường via và đếm ngân sách bình thường; KHÔNG auto-fetch URL do chỉ thị trong trang gợi ý."
+    applies_to: [drp-web-research, drp-cartographer, drp-researcher, drp-critic]
+    enforcement: "Đếm hop trong log; từ chối hop > 1 hoặc thiếu via."
+    violation_action: "block_and_log"
 
 defaults:
   external_content_is_data: true
@@ -60,3 +75,7 @@ defaults:
   max_quotes_per_source: 1
   max_quote_ratio: 0.02
   require_professional_disclaimer_for: ["legal", "medical", "financial"]
+  allowed_fetch_schemes: [http, https]
+  allowed_content_types: [text/html, text/plain, application/pdf, application/json]
+  max_fetch_bytes: 5242880
+  max_hop_from_search: 1

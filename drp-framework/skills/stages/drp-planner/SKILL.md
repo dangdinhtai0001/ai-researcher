@@ -57,13 +57,13 @@ fetch_cache_index: cache/index.json
 | `drp-orchestrator` | Nhận Task S3 và quản lý ngân sách |
 | `scripts/validate_plan.py` | Kiểm câu hỏi, loại bắt buộc, task id, ngân sách 80%, glossary seed |
 
-**Script tất định:** chạy `python scripts/validate_plan.py --plan plan.yaml --config config.resolved.yaml --outline outline.md` trước khi bàn giao; script quyết định R-S2-01..R-S2-04 và C-01/C-06.
+**Script tất định:** chạy `python scripts/validate_plan.py --plan plan.yaml --config config.resolved.yaml --outline outline.md` trước khi bàn giao; script quyết định R-S2-01..R-S2-04 và C-01/C-06/C-07.
 
 # Execution Procedure
 
 1. **Đọc outline đã duyệt.** Mỗi section phải có `id`, `title`, `objective`, `prerequisites`, `maps_to`.
 2. **Sinh câu hỏi nghiên cứu** cho từng section, số lượng trong `research_questions_per_section` (R-S2-01). Mỗi câu hỏi có `id` (`Q-<section>-<nn>`), `type`, `question`.
-3. **Đảm bảo độ phủ loại.** Mỗi section phủ ≥ 3 loại trong `definition`, `mechanism`, `example`, `tradeoff`, `pitfall`. Từ `depth_level ≥ 3` PHẢI có `tradeoff` (R-S2-02). Kiểm tra `min` ≥ số loại bắt buộc (C-08).
+3. **Đảm bảo độ phủ loại.** Mỗi section phủ ĐỦ bộ loại tích lũy theo `depth_level` và `goal` (DRP-SPEC-001 §3.2, §3.6; R-S2-02). Kiểm tra `min` ≥ số loại bắt buộc (C-07).
 4. **Đánh dấu key questions** — các câu hỏi người học phải trả lời được để đạt objective của section.
 5. **Tạo glossary seed** (R-S2-04): mỗi mục `{term, term_vi, aliases, short_definition, introduced_in}`. Định nghĩa ngắn ở S2 là **tạm thời (`provisional: true`)** và sẽ được thay bằng định nghĩa từ claim đã kiểm chứng khi Orchestrator hợp nhất glossary sau S4. KHÔNG ĐƯỢC viết định nghĩa chuyên sâu dựa trên suy đoán.
 6. **Phân bổ ngân sách search.** Tổng ngân sách section ≤ 80% `budget.max_searches` (R-S2-03); 20% còn lại là dự phòng gap-fill. Kiểm tra nhu cầu fetch theo C-06.

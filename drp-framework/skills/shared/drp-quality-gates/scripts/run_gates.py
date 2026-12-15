@@ -5,6 +5,7 @@
 Gate cần mạng hoặc phán đoán LLM được đánh dấu 'skipped' + delegated_to, KHÔNG BAO GIỜ pass.
 
 Đo trực tiếp : QG-01, QG-02, QG-05, QG-06, QG-08, QG-09, QG-10
+               QG-13/QG-14 ở mức tất định (mặc định bật; phần ngữ nghĩa do Reviewer/Critic)
 Bàn giao     : QG-03 (mẫu LLM), QG-04 (link check), QG-07 (Reviewer), QG-11 (Reviewer), QG-12 (rubric)
 
 Chạy:
@@ -35,7 +36,7 @@ CITE_RE = re.compile(r"\[(C-S\d{2}[a-z]?-\d{3})\]")
 
 
 def words(text: str) -> int:
-    """Quy ước tạm thời (Phụ lục H.1 chưa có): bỏ front matter, code block, heading, citation."""
+    """Quy ước đếm từ theo DRP-SPEC-001 Phụ lục H: bỏ front matter, code block, heading, citation."""
     text = re.sub(r"\A---\s*\n.*?\n---\s*\n", "", text, flags=re.DOTALL)
     text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
     text = re.sub(r"^#{1,6}\s+.*$", " ", text, flags=re.MULTILINE)
@@ -107,7 +108,7 @@ def topo_violations(sections: list[dict]) -> list[str]:
     return bad
 
 
-def run(run_dir: Path, enable_extended: bool = False) -> dict:
+def run(run_dir: Path, enable_extended: bool = True) -> dict:
     gates: list[dict] = []
 
     def add(gid, scope, status, threshold, measured, evidence="", routed_to=None,
@@ -254,21 +255,21 @@ def run(run_dir: Path, enable_extended: bool = False) -> dict:
                 qg14_failures.append(f"{cid}: không truy vết được trong claims.jsonl")
         failed_sections = {item.split(":")[0] for item in qg13_failures}
         add("QG-13", "chapter", "fail" if qg13_failures else "pass",
-            "100% thành phần bắt buộc theo depth_level (mở rộng)",
+            "100% thành phần bắt buộc theo depth_level",
             f"{len(chapters) - len(failed_sections)}/{len(chapters)} chương đạt cấu trúc",
             "; ".join(qg13_failures), ["S3", "S5"] if qg13_failures else [],
             reason="Heuristic cấu trúc; Reviewer xác nhận ngữ nghĩa",
             partial=True)
         add("QG-14", "chapter", "fail" if qg14_failures else "pass",
-            "100% claim trong chương truy vết được (mở rộng)",
+            "100% citation truy vết được (subset; fidelity mẫu do Critic/Reviewer)",
             f"{len(qg14_failures)} citation không truy vết", "; ".join(qg14_failures),
             ["S4", "S5"] if qg14_failures else [],
             reason="Phần mẫu câu không nguồn cần LLM", partial=True)
     else:
         add("QG-13", "chapter", "skipped", "100% thành phần bắt buộc theo depth_level (mở rộng)",
-            "chưa đo", reason="extended gate not enabled", partial=True)
+            "chưa đo", reason="extended gates disabled (--disable-extended)", partial=True)
         add("QG-14", "chapter", "skipped", "100% claim trong chương truy vết được (mở rộng)",
-            "chưa đo", reason="extended gate not enabled", partial=True)
+            "chưa đo", reason="extended gates disabled (--disable-extended)", partial=True)
 
     # Các gate bàn giao
     add("QG-03", "chapter", "skipped", ">= 95% đoạn có citation; 100% key",
@@ -429,7 +430,7 @@ def self_test() -> int:
         checks.append(("word_count_detected", any(g["id"] == "QG-08" and g["status"] == "fail" for g in rep["gates"])))
 
     with tempfile.TemporaryDirectory() as tmp:
-        rep = run(_make_run(Path(tmp)))
+        rep = run(_make_run(Path(tmp)), enable_extended=False)
         checks.append(("extended_disabled_skipped",
                        all(any(g["id"] == qg and g["status"] == "skipped" for g in rep["gates"])
                            for qg in ("QG-13", "QG-14"))))
@@ -463,8 +464,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Đo quality gate tất định cho DRP run")
     parser.add_argument("--run-dir")
     parser.add_argument("--out", help="qa/gates.json")
-    parser.add_argument("--enable-extended", "--enable-proposed", dest="enable_extended",
-                        action="store_true", help="Bật QG-13/QG-14 (gate mở rộng); --enable-proposed là alias cũ")
+    extended = parser.add_mutually_exclusive_group()
+    extended.add_argument("--enable-extended", "--enable-proposed", dest="enable_extended",
+                          action="store_true", help="Bật QG-13/QG-14 (mặc định; alias cũ vẫn được nhận)")
+    extended.add_argument("--disable-extended", dest="enable_extended",
+                          action="store_false", help="Tắt QG-13/QG-14 cho lần chạy nhanh")
+    parser.set_defaults(enable_extended=True)
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args(argv)
 

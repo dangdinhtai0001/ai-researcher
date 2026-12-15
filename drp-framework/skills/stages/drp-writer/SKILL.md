@@ -89,7 +89,7 @@ previous_chapter: report/S01-*.md  # để sửa tối thiểu
 4. **Ground mọi claim** (R-S5-02): mỗi đoạn chứa claim phải có citation trỏ tới `claim_id` trong `claims.jsonl`. Không dùng kiến thức nền của mô hình làm claim mới.
 5. **Thuật ngữ** (R-S5-03, R-S5-04): dùng đúng glossary; in đậm lần đầu phải có mục glossary; không dùng thuật ngữ chưa được giới thiệu ở chương tiền đề hoặc chương hiện tại; nếu buộc nhắc trước, dẫn "xem chương Sxx".
 6. **Nhãn chưa xác minh** (§5.3): key claim còn `unverified` phải trình bày kèm nhãn **"chưa xác minh"** và lý do; không trình bày như sự thật đã xác nhận.
-7. **Độ dài** (R-S5-05): nằm trong `words_per_section` ±10% (QG-08). Đếm từ theo Phụ lục H.1 khi có; nếu chưa có, dùng quy ước tạm thời: token văn xuôi cách nhau bởi khoảng trắng, loại front matter, khối mã, citation và heading.
+7. **Độ dài** (R-S5-05): nằm trong `words_per_section` ±10% (QG-08). Đếm từ theo Phụ lục H: token văn xuôi cách nhau bởi khoảng trắng, loại front matter, khối mã, citation và heading.
 8. **Chia nhỏ khi notes quá lớn** (R-S5-06): nếu notes > 30.000 token, chia chương thành tiểu mục và viết từng tiểu mục.
 9. **Study aids** (nếu bật): glossary contribution, self-check, flashcards, exercises, reading path → ghi `report/aids/<section_id>-<aid>.md`.
 10. **Tự kiểm trước khi ghi.** Đối chiếu QG-03/08/09/10/11 và gắn citation đầy đủ; nếu thiếu claim cho một objective, báo gap thay vì tự viết.

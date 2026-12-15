@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://drp.local/schemas/brief.schema.json",
   "title": "DRP Brief",
-  "description": "brief.yaml theo DRP-SPEC-001 §3.1 và Phụ lục A. Ràng buộc chéo (C-01..C-09, trùng in_scope/out_of_scope, khóa trùng top-level/overrides) được drp-intake kiểm tra vì JSON Schema không biểu diễn đủ.",
+  "description": "brief.yaml theo DRP-SPEC-001 §3.1 và Phụ lục A. Ràng buộc chéo (C-01..C-08, trùng in_scope/out_of_scope, khóa trùng top-level/overrides) được drp-intake kiểm tra vì JSON Schema không biểu diễn đủ.",
   "type": "object",
   "required": ["topic"],
   "additionalProperties": false,

@@ -10,7 +10,7 @@ version: 1.0.0
 
 # Scope
 
-Trong phạm vi: chạy/đọc kết quả script QG-01..QG-11; chấm QG-12 (và QG-13/QG-14 nếu được bật); đánh giá độ phủ nội dung, citation, nhất quán, phù hợp người học; phân loại lỗi; đề xuất routing; xác định vòng revision tối đa 2.
+Trong phạm vi: chạy/đọc kết quả script QG-01..QG-14 (subset tất định); chấm QG-12; xác nhận QG-13/QG-14 phần ngữ nghĩa; đánh giá độ phủ nội dung, citation, nhất quán, phù hợp người học; phân loại lỗi; đề xuất routing; xác định vòng revision tối đa 2.
 
 Ngoài phạm vi: sửa chương, viết lại nội dung, thay đổi claim/nguồn, phê duyệt thay người dùng tại G2.
 
@@ -38,7 +38,7 @@ outline: outline.md
 glossary: glossary.yaml
 sources: sources.jsonl
 thresholds: configs/quality-gates.yaml
-script_results: qa/gates.json    # QG-01..QG-11 chạy trước
+script_results: qa/gates.json    # QG-01..QG-14 (subset tất định) chạy trước
 config: {depth_level: 3, learner_level: novice, words_per_section: [1200, 1600]}
 ```
 
@@ -47,7 +47,7 @@ config: {depth_level: 3, learner_level: novice, words_per_section: [1200, 1600]}
 ```yaml
 previous_qa: qa/report.json
 revision_round: 1
-enabled_extended_gates: [QG-13, QG-14]
+extended_gates: [QG-13, QG-14]   # mặc định bật
 ```
 
 # Dependencies
@@ -66,16 +66,16 @@ enabled_extended_gates: [QG-13, QG-14]
 
 # Execution Procedure
 
-1. **Chạy script trước** (R-S6-01): QG-01..QG-11 từ `drp-quality-gates`. Không chấm LLM khi script chưa xong.
+1. **Chạy script trước** (R-S6-01): QG-01..QG-14 (subset tất định) từ `drp-quality-gates`. Không chấm LLM khi script chưa xong.
 2. **Chấm QG-12** theo rubric 1–5 cho từng chương:
    - Thuật ngữ được giải thích trước khi dùng.
    - Bước suy luận không nhảy cóc.
    - Ví dụ vừa sức với `learner_level`.
    - Trực giác và cơ chế khớp nhau.
    Điều kiện đạt: trung bình ≥ 4.0 và không chương nào < 3.
-3. **Chấm QG-13/QG-14** nếu được bật (gate mở rộng, DEC-01):
+3. **Xác nhận QG-13/QG-14** (mặc định bật):
    - QG-13 độ sâu: chương có đủ thành phần bắt buộc theo `depth_level` (§3.2), kèm `evidence` vị trí.
-   - QG-14 fidelity: mọi claim trình bày trong chương truy vết được về `claims.jsonl`; 0 claim không nguồn; kèm `evidence`.
+   - QG-14 fidelity: mọi claim trình bày trong chương truy vết được về `claims.jsonl`; đối chiếu mẫu >= 20% key claim (gồm 100% key claim 1 nguồn T1) với snapshot tại locator; 0 claim không nguồn; kèm `evidence`.
 4. **Tổng hợp `qa/report.json`** theo từng QG, từng chương: `id`, `status` (`pass|fail|error|skipped`), `threshold`, `measured`, `evidence`, `routed_to`.
 5. **Phân loại lỗi và định tuyến:**
 
@@ -143,7 +143,7 @@ enabled_extended_gates: [QG-13, QG-14]
 | QG-12 dao động giữa các lần chấm | Ghi rõ rubric/evidence; dùng trung vị nhiều lần chấm nếu có; không làm tròn lên |
 | Hết 2 vòng revision | Dừng G2, trình danh sách fail kèm Báo cáo hạn chế |
 | Người dùng reject tại G2 | Route lại theo loại lỗi được nêu, không chạy lại toàn bộ |
-| QG-13/14 chưa bật | Đánh dấu `skipped`, không chặn phát hành |
+| QG-13/14 script chỉ đo subset | Reviewer/Critic xác nhận ngữ nghĩa trước khi kết luận pass |
 
 # Examples
 

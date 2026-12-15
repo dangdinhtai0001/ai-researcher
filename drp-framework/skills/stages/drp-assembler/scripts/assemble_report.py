@@ -32,7 +32,7 @@ DISCLAIMER_TOPICS = ("pháp lý", "y tế", "tài chính", "legal", "medical", "
 
 
 def words(text: str) -> int:
-    """Quy ước tạm thời (Phụ lục H.1 chưa có): bỏ front matter, code block, heading, citation."""
+    """Quy ước đếm từ theo DRP-SPEC-001 Phụ lục H: bỏ front matter, code block, heading, citation."""
     text = re.sub(r"\A---\s*\n.*?\n---\s*\n", "", text, flags=re.DOTALL)
     text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
     text = re.sub(r"^#{1,6}\s+.*$", " ", text, flags=re.MULTILINE)

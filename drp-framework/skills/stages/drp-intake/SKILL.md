@@ -14,8 +14,8 @@ Trong phạm vi:
 
 - Đọc `brief.yaml`, áp dụng `overrides` từ lệnh gọi.
 - Phân giải cấu hình theo thứ tự: mặc định (§3.1) → preset (Phụ lục B) → khóa trong brief → override khi gọi lệnh.
-- Kiểm tra ràng buộc PHẢI (C-01, C-02, C-03, C-04, C-06, C-07, C-08) và cảnh báo (C-05, C-09).
-- Tính `T_est` và so sánh với `budget.time_limit_min`.
+- Kiểm tra ràng buộc PHẢI (C-01..C-04, C-06, C-07) và cảnh báo (C-05, C-08, FW-01).
+- So sánh `budget.time_limit_min` với ước lượng thời gian tối thiểu theo C-05.
 - Tạo `run_id`, cây thư mục run, `run.state.json`, `run.log.jsonl`.
 - Dừng tại G0 nếu `brief` ∈ `human_gates`.
 
@@ -44,7 +44,7 @@ presets: configs/presets.yaml
 # Optional Inputs
 
 ```yaml
-cli_overrides: {depth_level: 3, budget: {max_searches: 300}}
+cli_overrides: {depth_level: 3, research_questions_per_section: [5, 6], budget: {max_searches: 300}}
 human_gates: [brief, outline, final]
 seed_sources: [https://...]
 in_scope: [...]
@@ -60,7 +60,7 @@ prior_knowledge: [...]
 | `configs/presets.yaml` | Nguồn giá trị preset chuẩn (Phụ lục B) |
 | `schemas/brief.schema.json` | Kiểm tra cấu trúc brief |
 | `drp-orchestrator` | Nhận handoff và xử lý G0 |
-| `scripts/resolve_config.py` | Validate brief, phân giải preset/override, kiểm C-01..C-09, T_est, run_id |
+| `scripts/resolve_config.py` | Validate brief, phân giải preset/override, kiểm C-01..C-08 + FW-01, run_id |
 
 **Script tất định:** chạy `python scripts/resolve_config.py --brief brief.yaml --presets configs/presets.yaml --out config.resolved.yaml`. Script quyết định cấu hình hợp lệ; LLM chỉ diễn giải lỗi/cảnh báo cho người dùng.
 
@@ -78,22 +78,17 @@ prior_knowledge: [...]
    |---|---|---|---|
    | C-01 | `sources_per_section_min` ≥ `min_sources_per_claim` | PHẢI | Từ chối |
    | C-02 | `depth_level` ≥ 3 ⇒ `verification_rounds` ≥ 1 | PHẢI | Từ chối |
-   | C-03 | `max_sections.max` × `research_questions_per_section.min` × 1.5 ≤ 0.8 × (`max_searches` − 8) | PHẢI | Từ chối, gợi ý tăng ngân sách hoặc giảm độ rộng |
+   | C-03 | `max_sections.max` × `research_questions_per_section.min` × 1.5 ≤ 0.8 × `max_searches` | PHẢI | Từ chối, gợi ý tăng ngân sách hoặc giảm độ rộng |
    | C-04 | `in_scope` rỗng ⇒ `outline` ∈ `human_gates` | PHẢI | Tự bật G1 + cảnh báo |
-   | C-05 | `time_limit_min` ≥ 1.25 × `T_est` | NÊN | Cảnh báo |
-   | C-06 | `max_sections.max` × `sources_per_section_min` ≤ 0.8 × (`max_fetches` − 6) | PHẢI | Từ chối, gợi ý tăng fetch hoặc giảm nguồn/section |
-   | C-07 | `words_per_section.min` ≥ `W_FLOOR[depth_level]` | PHẢI | Từ chối |
-   | C-08 | `research_questions_per_section.min` ≥ số loại câu hỏi bắt buộc của `depth_level` | PHẢI | Từ chối |
-   | C-09 | `depth_level` ≥ 3 ∧ `learner_level` = `novice` | NÊN | Cảnh báo |
+   | C-05 | `time_limit_min` ≥ 6 × ⌈`max_sections.max` / `max_parallel`⌉ | NÊN | Cảnh báo |
+   | C-06 | `max_sections.max` × `sources_per_section_min` ≤ 0.8 × `max_fetches` | PHẢI | Từ chối, gợi ý tăng fetch hoặc giảm nguồn/section |
+   | C-07 | `research_questions_per_section.min` ≥ số loại câu hỏi bắt buộc theo `depth_level` và `goal` (§3.2, §3.6) | PHẢI | Từ chối |
+   | C-08 | `depth_level` ≥ 3 ∧ `learner_level` = `novice` | NÊN | Cảnh báo |
+   | FW-01 | `words_per_section.min` ≥ `WORD_FLOOR[depth_level]` | NÊN | Cảnh báo (ngưỡng của framework, ngoài SPEC) |
 
-   Hằng số: `S1_POOL_SEARCH=8`, `S1_POOL_FETCH=6`, `W_FLOOR={1:300, 2:600, 3:1000, 4:1500}`.
+   Hằng số: `S1_CAP_SEARCH=10`, `S1_CAP_FETCH=10` (hạn mức con trong 20% dự phòng), `WORD_FLOOR={1:300, 2:600, 3:1000, 4:1500}`.
 
-5. **Ước lượng thời gian.**
-   ```text
-   waves = ceil(max_sections.max / budget.max_parallel)
-   T_est = 15 + 0.5 × max_sections.max + waves × (8 + 3 × verification_rounds)
-   ```
-   So sánh `time_limit_min` với `1.25 × T_est` và ghi cảnh báo nếu thiếu.
+5. **Ước lượng thời gian.** `waves = ⌈max_sections.max / budget.max_parallel⌉`; cảnh báo nếu `time_limit_min < 6 × waves` (C-05, ước lượng lạc quan theo SPEC §3.5).
 6. **Sinh `run_id`.** Nếu `run_id: auto`, dùng `<yyyymmdd>-<slug>` từ topic (R-S0-02). Slug chỉ gồm chữ thường, số, dấu gạch.
 7. **Khởi tạo run.** Tạo cây thư mục theo DRP-SPEC-001 §2.4; ghi `run.state.json` (run_id, status, stage hiện tại, config hash, phiên bản Skill, budget pools) và `run.log.jsonl` (sự kiện intake, warnings).
 8. **G0.** Nếu `human_gates` chứa `brief`, dừng và trình `config.resolved.yaml` để duyệt (R-S0-03). Chỉ tiếp tục khi có quyết định `approve` hoặc `revise`.
@@ -129,9 +124,9 @@ params:
   human_gates: [outline, final]
   budget: {max_searches: 450, max_fetches: 480, max_parallel: 8, time_limit_min: 180}
 budget_pools:
-  s1_reserved: {searches: 8, fetches: 6}
-  section_work: {searches: 353, fetches: 379}
-  gap_fill_reserve: {searches: 89, fetches: 95}
+  s1_reserved: {searches: 10, fetches: 10}
+  section_work: {searches: 360, fetches: 384}
+  gap_fill_reserve: {searches: 80, fetches: 86}
 warnings: []
 gates: {G0: off, G1: on, G2: on}
 ```
@@ -144,7 +139,7 @@ gates: {G0: off, G1: on, G2: on}
 # Quality Criteria
 
 - Brief hợp lệ theo Phụ lục A; không có khóa lạ.
-- C-01..C-04, C-06..C-08 đạt; C-05, C-09 (nếu vi phạm) đã ghi cảnh báo vào log.
+- C-01..C-04, C-06, C-07 đạt; C-05, C-08, FW-01 (nếu có) đã ghi cảnh báo vào log.
 - Phân giải cấu hình tất định: cùng đầu vào cho cùng `config.resolved.yaml`.
 - Không tham số nào của người dùng bị bỏ mất mà không báo.
 - Cây thư mục run đầy đủ; `run.state.json` và log khởi tạo hợp lệ.
@@ -180,6 +175,6 @@ gates: {G0: off, G1: on, G2: on}
 
 ```yaml
 error: DRP-S0-C03
-message: "C-03 vi phạm: 30 section × 5 câu hỏi × 1.5 = 225 > 0.8 × (120 − 8) = 89.6"
-suggestion: "Tăng budget.max_searches lên tối thiểu 290 hoặc giảm max_sections.max xuống 10"
+message: "C-03 vi phạm: 30 section × 5 câu hỏi × 1.5 = 225 > 0.8 × 120 = 96"
+suggestion: "Tăng budget.max_searches lên tối thiểu 282 hoặc giảm max_sections.max xuống 10"
 ```

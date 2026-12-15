@@ -2,7 +2,7 @@
 cases:
   - {name: valid_plan, type: integration, expect: pass}
   - {name: question_count, type: validation, expect: fail}
-  - {name: tradeoff_required_depth3, type: validation, expect: fail}
+  - {name: mandatory_types_depth3, type: validation, expect: fail}
   - {name: budget_80pct, type: validation, expect: fail}
   - {name: task_id_format, type: validation, expect: fail}
   - {name: glossary_section, type: validation, expect: fail}

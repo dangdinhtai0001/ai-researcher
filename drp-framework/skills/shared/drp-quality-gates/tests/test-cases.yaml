@@ -13,4 +13,5 @@ cases:
 acceptance:
   - "Không gate nào được đánh dấu pass khi chưa có số đo."
   - "QG cần LLM/mạng luôn là skipped + delegated_to, không tự pass."
+  - "QG-13/QG-14 chạy mặc định; chỉ skipped khi dùng --disable-extended."
   - "Ngưỡng lấy từ config, không hardcode trong logic đo."
