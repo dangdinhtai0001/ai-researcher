@@ -1,0 +1,158 @@
+gaps:
+- id: G-S04-101
+  section: S04
+  type: low_confidence
+  detail: 'C-S04-017 confidence 0.6 < 0.8: đã có nguồn xác nhận (LWN 1100271, docs.kernel.org
+    VMAP_STACK) nhưng cần bổ sung nguồn T1/T2 cho số liệu 4KB/8KB stack và cơ chế
+    guard page.'
+  iteration: 1
+  status: open
+- id: G-S13-101
+  section: S13
+  type: low_confidence
+  detail: 'C-S13-003 confidence 0.7 < 0.8: đã có nguồn chuẩn (WG21 N2338, Boehm) xác
+    nhận data race là UB; cần thêm nguồn T1/T2 cho hệ quả tối ưu hóa để nâng confidence.'
+  iteration: 1
+  status: open
+- id: G-S13-102
+  section: S13
+  type: low_confidence
+  detail: 'C-S13-009 confidence 0.6 < 0.8: cppreference xác nhận RMW là một thao tác
+    nguyên tử duy nhất; cần thêm nguồn T1/T2 về lost update và các lệnh RMW phần cứng
+    (fetch_add, xchg, cmpxchg).'
+  iteration: 1
+  status: open
+- id: G-S14-101
+  section: S14
+  type: low_confidence
+  detail: 'C-S14-007 confidence 0.6 < 0.8: OpenCSF và mutex-design xác nhận quy tắc
+    spin vs sleep theo độ dài critical section; cần bổ sung nguồn T1/T2 để đạt ngưỡng.'
+  iteration: 1
+  status: open
+- id: G-S14-102
+  section: S14
+  type: low_confidence
+  detail: 'C-S14-017 confidence 0.6 < 0.8: đánh đổi spinlock/mutex được xác nhận;
+    cần nguồn T1/T2 làm rõ thêm phạm vi preemption khi giữ spinlock (user space vs
+    kernel non-RT vs PREEMPT_RT).'
+  iteration: 1
+  status: open
+- id: G-S18-101
+  section: S18
+  type: low_confidence
+  detail: C-S18-001 đã được xác nhận bằng nguồn T3 (davekilian.com, Microsoft Learn)
+    nhưng confidence 0.7 < 0.8; cần thêm nguồn T1/T2 độc lập (man page, OSTEP, bài
+    báo) về định nghĩa lock convoy.
+  iteration: 1
+  status: open
+- id: G-S18-102
+  section: S18
+  type: low_confidence
+  detail: C-S18-007 đã được xác nhận bằng nguồn T3 cho cơ chế tự nuôi của convoy (slow
+    path + thread mới bị hút vào) nhưng confidence 0.7 < 0.8; cần nguồn T1/T2 định
+    lượng hoặc mô tả cơ chế từ tài liệu scheduler/lock.
+  iteration: 1
+  status: open
+- id: G-S18-103
+  section: S18
+  type: low_confidence
+  detail: C-S18-018 chỉ có 2 nguồn T3 xác nhận luật của System R (không chờ khóa,
+    không I/O, không page fault khi giữ high-traffic lock); confidence 0.6 < 0.8,
+    cần thêm nguồn T1/T2.
+  iteration: 1
+  status: open
+- id: G-S18-104
+  section: S18
+  type: low_confidence
+  detail: C-S18-023 khớp chi tiết lịch sử (IBM RJ 2516, Blasgen et al. 1977/1979,
+    Jim Gray, System R cấp khóa ngẫu nhiên) nhưng chỉ dựa trên 2 nguồn T3; confidence
+    0.6 < 0.8, cần nguồn T1/T2 cho phần lịch sử.
+  iteration: 1
+  status: open
+- id: G-S24-101
+  section: S24
+  type: low_confidence
+  detail: C-S24-001 đã được xác nhận bởi 2 nguồn T3 về layout malloc_chunk; confidence
+    0.6 < 0.8, cần đối chiếu trực tiếp glibc malloc.c hoặc MallocInternals (T1/T2).
+  iteration: 1
+  status: open
+- id: G-S24-102
+  section: S24
+  type: low_confidence
+  detail: C-S24-002 đã được xác nhận bởi 2 nguồn T3 về 3 bit cờ và MALLOC_ALIGNMENT
+    16 byte trên x86-64; confidence 0.6 < 0.8, cần nguồn T1/T2 (glibc source hoặc
+    tài liệu chính thức).
+  iteration: 1
+  status: open
+- id: G-S24-103
+  section: S24
+  type: low_confidence
+  detail: C-S24-004 đã được xác nhận bởi 2 nguồn T3 về 64 tcache bin, 7 chunk/bin,
+    LIFO và thứ tự ưu tiên; confidence 0.6 < 0.8, cần nguồn T1/T2.
+  iteration: 1
+  status: open
+- id: G-S24-104
+  section: S24
+  type: low_confidence
+  detail: C-S24-008 đã được xác nhận bởi 2 nguồn T3 về metadata nằm xen vùng người
+    dùng và rủi ro overflow; confidence 0.6 < 0.8, cần thêm nguồn T1/T2 về khai thác
+    heap.
+  iteration: 1
+  status: open
+- id: G-S24-105
+  section: S24
+  type: low_confidence
+  detail: C-S24-026 đã được xác nhận bởi 2 nguồn T3 (how2heap, 0x434b.dev) về tcache
+    poisoning và yêu cầu heap leak từ 2.32; confidence 0.6 < 0.8, cần nguồn T1/T2
+    (commit safe-linking, bài của Checkpoint).
+  iteration: 1
+  status: open
+- id: G-S24-106
+  section: S24
+  type: low_confidence
+  detail: C-S24-027 đã được xác nhận bởi 3 nguồn T3 về key từ 2.29 và tcache_dup 2.26-2.28;
+    confidence 0.6 < 0.8, cần nguồn T1/T2 (commit bcdaad21 của glibc).
+  iteration: 1
+  status: open
+- id: G-S24-107
+  section: S24
+  type: low_confidence
+  detail: C-S24-046 đã được xác nhận bởi 2 nguồn T3 (how2heap có glibc_2.43; 0x434b.dev
+    2022 nêu kỹ thuật còn dùng ở 2.34); confidence 0.6 < 0.8, cần nguồn T1/T2 cập
+    nhật về hiện trạng khai thác heap.
+  iteration: 1
+  status: open
+- id: G-S26-101
+  section: S26
+  type: low_confidence
+  detail: 'C-S26-005: chuỗi COW fault (page fault, cấp trang, copy, cập nhật PTE,
+    TLB) được fork(2) và kernel-internals xác nhận nhưng chỉ có 1 nguồn độc lập (best_weight
+    0.5), confidence 0.5 < 0.8; cần thêm nguồn T1/T2 độc lập (docs.kernel.org, OSTEP,
+    bài báo).'
+  iteration: 1
+  status: open
+- id: G-S26-102
+  section: S26
+  type: low_confidence
+  detail: 'C-S26-014: nhân đôi bộ nhớ vật lý do chạm trang COW và khả năng OOM killer
+    thay vì fork trả lỗi được overcommit-accounting xác nhận gián tiếp nhưng chỉ 1
+    nguồn độc lập, confidence 0.5 < 0.8; cần nguồn T1/T2 độc lập về OOM khi COW storm.'
+  iteration: 1
+  status: open
+- id: G-S30-101
+  section: S30
+  type: low_confidence
+  detail: 'C-S30-006: select/poll stateless, copy toàn bộ fd list và quét theo số
+    fd được select(2)/epoll(7) xác nhận nhưng confidence 0.7 < 0.8 (best_weight 0.5);
+    cần thêm nguồn T1/T2 về chi phí O(n) mỗi lời gọi.'
+  iteration: 1
+  status: open
+- id: G-S36-101
+  section: S36
+  type: low_confidence
+  detail: 'C-S36-013: chọn công cụ theo thời điểm (sanitizer/Valgrind lúc exit vs
+    memleak/heaptrack cho process đang chạy) và sampling -s có thể bỏ sót allocation
+    được memleak(8) và heaptrack attach xác nhận nhưng confidence 0.6 < 0.8; cần thêm
+    nguồn T1/T2.'
+  iteration: 1
+  status: open

@@ -1,0 +1,16 @@
+# brief.yaml — DRP run 20261216-thread-process-memory-io
+# Mô tả gốc của người dùng (224 ký tự, vượt giới hạn topic 200):
+#   "Hiểu khái quát thread, process, RAM/disk; dễ gặp rò rỉ tài nguyên hoặc nghẽn khi tải tăng.
+#    Nắm rõ CPU scheduling, context switch, virtual memory, I/O blocking vs. non-blocking,
+#    quản lý bộ nhớ và vòng đời tài nguyên chặt chẽ."
+# Topic dưới đây giữ nguyên toàn bộ chủ đề được liệt kê, chỉ rút gọn phần diễn đạt.
+spec_version: "1.1"
+run_id: 20261216-thread-process-memory-io
+topic: "Thread, process, RAM/disk, CPU scheduling, context switch, virtual memory, I/O blocking vs non-blocking, quản lý bộ nhớ và vòng đời tài nguyên (rò rỉ, nghẽn khi tải tăng)"
+goal: understand
+output_profile: report
+learner_level: intermediate
+preset: expert
+language: vi
+citation_style: numeric
+human_gates: [final]

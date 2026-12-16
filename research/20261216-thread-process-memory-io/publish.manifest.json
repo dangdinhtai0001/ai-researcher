@@ -1,0 +1,35 @@
+{
+  "format": "md",
+  "version": "1.0.0",
+  "path": "exports/20261216-thread-process-memory-io/thread-process-memory-io-v1.0.0.md",
+  "sha256": "679506d5ab41c83b394c842613c4415896fea32f917783d531b2d748c21b11a3",
+  "size_bytes": 1084737,
+  "exported_at": "2026-12-16T07:58:47+00:00",
+  "gate": {
+    "G2": "approved",
+    "accepted_limitations": false
+  },
+  "limitation": false,
+  "source_hashes": {
+    "report/full.md": "679506d5ab41c83b394c842613c4415896fea32f917783d531b2d748c21b11a3",
+    "claims.jsonl": "117d7926bdee0be16a30b674c6782b57aeefa32bcf7c9bc0f92e8154aec9d942"
+  },
+  "run_id": "20261216-thread-process-memory-io",
+  "published_at": "2026-12-16T07:59:19Z",
+  "title": "Thread, process, RAM/disk, CPU scheduling, context switch, virtual memory, I/O blocking vs non-blocking, quản lý bộ nhớ và vòng đời tài nguyên (rò rỉ, nghẽn khi tải tăng)",
+  "language": "vi",
+  "author": "DRP",
+  "formats": [
+    {
+      "format": "md",
+      "path": "exports/20261216-thread-process-memory-io/thread-process-memory-io-v1.0.0.md",
+      "sha256": "679506d5ab41c83b394c842613c4415896fea32f917783d531b2d748c21b11a3"
+    }
+  ],
+  "qg_summary": {
+    "total": 14,
+    "pass": 13,
+    "fail": 0,
+    "skipped": 1
+  }
+}

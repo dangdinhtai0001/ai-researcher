@@ -1,0 +1,894 @@
+glossary:
+- term: Process
+  term_vi: Tiến trình
+  aliases:
+  - process
+  introduced_in: S01
+  chapters_using: []
+  definition: Nếu cha không wait(), con đã kết thúc vẫn là zombie, chiếm một slot
+    trong kernel process table; bảng này đầy thì không tạo được process mới nữa.
+  source_claim_ids:
+  - C-S01-018
+  status: verified
+- term: Thread
+  term_vi: Luồng
+  aliases:
+  - thread
+  - luồng
+  introduced_in: S01
+  chapters_using: []
+  definition: FreeBSD cung cấp POSIX threads với implementation 1:1 (libthr); tài
+    liệu mô tả thread là nhiều flow of control trong một process, có pthread_create/join/cancel
+    và các primitive đồng bộ chuẩn POSIX.
+  source_claim_ids:
+  - C-S01-027
+  status: verified
+- term: fork
+  term_vi: Tạo tiến trình con
+  aliases:
+  - fork(2)
+  introduced_in: S02
+  chapters_using: []
+  definition: fork xuất hiện từ Version 1 AT&T Unix; vfork xuất hiện trong 3.0BSD,
+    từng đồng nghĩa fork trong 4.4BSD rồi được NetBSD đưa lại; trên Linux nó là system
+    call độc lập từ khoảng 2.2.0-pre9.
+  source_claim_ids:
+  - C-S02-030
+  status: verified
+- term: exec
+  term_vi: Thay thế ảnh tiến trình
+  aliases:
+  - execve
+  introduced_in: S02
+  chapters_using: []
+  definition: 'Không có lựa chọn tối ưu phổ quát: fork+exec khi cần toàn quyền cấu
+    hình; posix_spawn/vfork khi cần spawn nhanh và đơn giản; io_uring_spawn hoặc spawn
+    template khi hiệu năng khởi tạo là ưu tiên.'
+  source_claim_ids:
+  - C-S02-024
+  status: verified
+- term: Zombie process
+  term_vi: Tiến trình zombie
+  aliases:
+  - zombie
+  - defunct
+  introduced_in: S02
+  chapters_using: []
+  definition: Khi con kết thúc mà chưa được wait, kernel giữ lại thông tin tối thiểu
+    (PID, termination status, resource usage) trong process table; đó chính là zombie.
+  source_claim_ids:
+  - C-S02-009
+  status: verified
+- term: Thread join/detach
+  term_vi: Chờ/tách luồng
+  aliases:
+  - pthread_join
+  - pthread_detach
+  introduced_in: S03
+  chapters_using: []
+  definition: Khi cancellation được thực thi, cleanup handler chạy theo thứ tự ngược,
+    rồi TSD destructor chạy, rồi thread kết thúc; pthread_join sau đó nhận PTHREAD_CANCELED
+    và là cách duy nhất để biết cancellation đã hoàn tất.
+  source_claim_ids:
+  - C-S03-015
+  status: verified
+- term: Process control block (PCB)
+  term_vi: Khối điều khiển tiến trình
+  aliases:
+  - PCB
+  introduced_in: S04
+  chapters_using: []
+  definition: PCB (process control block) là cấu trúc dữ liệu kernel biểu diễn một
+    process, chứa trạng thái, program counter, thanh ghi CPU, thông tin lập lịch,
+    quản lý bộ nhớ, trạng thái I/O và thông tin kế toán; trong Linux PCB chính là
+    struct task_struct.
+  source_claim_ids:
+  - C-S04-001
+  status: verified
+- term: task_struct
+  term_vi: Cấu trúc tác vụ Linux
+  aliases:
+  - task_struct
+  introduced_in: S04
+  chapters_using: []
+  definition: 'Linux dùng task_struct cho cả process lẫn thread: mỗi thread có một
+    task_struct, process là thread group với group_leader và tgid, và getpid() trả
+    về tgid.'
+  source_claim_ids:
+  - C-S04-003
+  status: verified
+- term: Context switch
+  term_vi: Chuyển ngữ cảnh
+  aliases:
+  - switch ngữ cảnh
+  introduced_in: S05
+  chapters_using: []
+  definition: Việc cho phép tắt PTI theo từng process và việc đo chính xác chi phí
+    context switch vẫn là vấn đề mở, vì số đo bị lẫn hiệu ứng cache/TLB và phụ thuộc
+    cấu hình máy.
+  source_claim_ids:
+  - C-S05-018
+  status: verified
+- term: Cache locality
+  term_vi: Tính cục bộ cache
+  aliases:
+  - locality
+  introduced_in: S06
+  chapters_using: []
+  definition: 'Tạo quá nhiều thread runnable là sai lầm: mỗi switch tuy chỉ tốn cỡ
+    1–2 µs nhưng số lượng lớn cộng dồn sẽ ăn hết thông lượng và làm mất cache locality.'
+  source_claim_ids:
+  - C-S05-012
+  status: verified
+- term: Turnaround time
+  term_vi: Thời gian hoàn tất
+  aliases:
+  - thời gian quay vòng
+  introduced_in: S07
+  chapters_using: []
+  definition: Turnaround time của một job là thời điểm job hoàn tất trừ thời điểm
+    job đến hệ thống; nó đo toàn bộ thời gian job lưu lại trong hệ thống, gồm cả thời
+    gian chờ trong ready queue lẫn thời gian thực sự chạy trên CPU.
+  source_claim_ids:
+  - C-S07-001
+  status: verified
+- term: Response time
+  term_vi: Thời gian đáp ứng
+  aliases:
+  - độ trễ phản hồi
+  introduced_in: S07
+  chapters_using: []
+  definition: 'Linux dùng chính thức khái niệm response time ở mức man page: với luồng
+    ưu tiên cao bị chặn chờ I/O, response time là độ trễ trước khi nó được lập lịch
+    lại và driver có thể giảm độ trễ này bằng cơ chế slow-interrupt.'
+  source_claim_ids:
+  - C-S07-003
+  status: verified
+- term: Round robin
+  term_vi: Luân phiên
+  aliases:
+  - RR
+  introduced_in: S08
+  chapters_using: []
+  definition: Trên Linux, quantum của SCHED_RR mặc định là 100 ms và chỉnh được qua
+    /proc/sys/kernel/sched_rr_timeslice_ms từ Linux 3.9.
+  source_claim_ids:
+  - C-S08-015
+  status: verified
+- term: Shortest job first
+  term_vi: Ngắn nhất trước
+  aliases:
+  - SJF
+  introduced_in: S08
+  chapters_using: []
+  definition: Với 3 job cùng chạy 5 s, RR quantum 1 s cho response trung bình 1 s
+    so với 5 s của SJF; đổi lại turnaround trung bình của RR là 14 s, rất tệ so với
+    SJF.
+  source_claim_ids:
+  - C-S08-010
+  status: verified
+- term: Multi-level feedback queue
+  term_vi: Hàng đợi đa mức phản hồi
+  aliases:
+  - MLFQ
+  introduced_in: S09
+  chapters_using: []
+  definition: Allotment là lượng thời gian một job được chạy tại một mức ưu tiên trước
+    khi bị giảm mức; trong mlfq.py allotment tính bằng số time slice (mặc định 1 time
+    slice, quantum mặc định 10 ms cho mỗi hàng đợi).
+  source_claim_ids:
+  - C-S09-003
+  status: verified
+- term: Completely fair scheduler
+  term_vi: Lập lịch công bằng hoàn toàn
+  aliases:
+  - CFS
+  introduced_in: S10
+  chapters_using: []
+  definition: 'Đánh đổi cốt lõi: CFS cho fairness chắc chắn nhưng độ trễ cho task
+    vừa thức dậy kém; EEVDF cải thiện latency nhờ deadline và preemption nhưng là
+    thay đổi lớn, phức tạp, cần nhiều vòng sửa và từng gây regression.'
+  source_claim_ids:
+  - C-S10-010
+  status: verified
+- term: EEVDF
+  term_vi: Lập lịch công bằng earliest eligible virtual deadline
+  aliases:
+  - EEVDF
+  introduced_in: S10
+  chapters_using: []
+  definition: 'Đánh đổi cốt lõi: CFS cho fairness chắc chắn nhưng độ trễ cho task
+    vừa thức dậy kém; EEVDF cải thiện latency nhờ deadline và preemption nhưng là
+    thay đổi lớn, phức tạp, cần nhiều vòng sửa và từng gây regression.'
+  source_claim_ids:
+  - C-S10-010
+  status: verified
+- term: vruntime
+  term_vi: Thời gian ảo
+  aliases:
+  - virtual runtime
+  introduced_in: S10
+  chapters_using: []
+  definition: 'EEVDF (Earliest Eligible Virtual Deadline First) là thuật toán chia
+    sẻ tài nguyên theo tỉ lệ: mỗi task có virtual runtime, lag là chênh lệch giữa
+    CPU đáng được hưởng và CPU đã nhận; task chỉ eligible khi lag >= 0 và scheduler
+    chọn task có virtual deadline sớm nhất trong số eligible.'
+  source_claim_ids:
+  - C-S10-002
+  status: verified
+- term: CPU affinity
+  term_vi: Ghim CPU
+  aliases:
+  - affinity
+  introduced_in: S11
+  chapters_using: []
+  definition: 'CPU affinity là thuộc tính per-thread: mặt nạ CPU xác định tập CPU
+    mà thread được phép chạy, có thể đặt riêng cho từng thread trong thread group,
+    kế thừa qua fork và giữ nguyên qua execve.'
+  source_claim_ids:
+  - C-S11-001
+  status: verified
+- term: NUMA
+  term_vi: Truy cập bộ nhớ không đồng nhất
+  aliases:
+  - NUMA
+  introduced_in: S11
+  chapters_using: []
+  definition: NUMA là kiến trúc đa xử lý chia bộ nhớ thành nhiều memory node; thời
+    gian truy cập phụ thuộc vị trí CPU truy cập so với node bị truy cập, và mỗi CPU
+    thường có node cục bộ nhanh hơn node từ xa (khác SMP truy cập đồng đều).
+  source_claim_ids:
+  - C-S11-002
+  status: verified
+- term: Priority inversion
+  term_vi: Đảo ngược độ ưu tiên
+  aliases:
+  - priority inversion
+  introduced_in: S12
+  chapters_using: []
+  definition: 'Starvation và priority inversion thường bị nhầm: starvation là tiến
+    trình sẵn sàng nhưng không bao giờ được chọn, còn inversion là tiến trình bị chặn
+    trên tài nguyên do tiến trình ưu tiên thấp giữ; aging chữa starvation, còn inheritance
+    hoặc ceiling chữa inversion.'
+  source_claim_ids:
+  - C-S12-016
+  status: verified
+- term: Starvation
+  term_vi: Đói tài nguyên
+  aliases:
+  - starvation
+  introduced_in: S12
+  chapters_using: []
+  definition: Aging chống starvation bằng cách tăng dần ưu tiên của tiến trình chờ
+    lâu; đánh đổi là thời gian đáp ứng trung bình của tác vụ ưu tiên cao xấu đi và
+    cần chọn tốc độ aging cùng trần ưu tiên hợp lý.
+  source_claim_ids:
+  - C-S12-004
+  status: verified
+- term: Race condition
+  term_vi: Điều kiện tranh chấp
+  aliases:
+  - race condition
+  introduced_in: S13
+  chapters_using: []
+  definition: Nhiều thread cho lợi ích về responsiveness, chia sẻ tài nguyên mặc định,
+    economy (tạo thread và chuyển ngữ cảnh giữa thread nhanh hơn process) và khả năng
+    co giãn trên máy nhiều CPU; đổi lại là nguy cơ race condition và yêu cầu đồng
+    bộ.
+  source_claim_ids:
+  - C-S01-014
+  status: verified
+- term: Critical section
+  term_vi: Vùng tới hạn
+  aliases:
+  - critical section
+  introduced_in: S13
+  chapters_using: []
+  definition: Mutual exclusion mới chỉ là điều kiện an toàn (safety); một lời giải
+    đầy đủ cho bài toán critical section còn phải thỏa progress (không ai ngoài critical
+    section được chặn thread khác vào) và bounded waiting (không starvation) - hai
+    điều kiện liveness.
+  source_claim_ids:
+  - C-S13-005
+  status: verified
+- term: Mutex
+  term_vi: Khóa tương hỗ
+  aliases:
+  - mutex
+  introduced_in: S14
+  chapters_using: []
+  definition: RT-mutex của Linux hỗ trợ priority inheritance và là nền cho PI-futex
+    (thuộc tính PTHREAD_PRIO_INHERIT của pthread mutex).
+  source_claim_ids:
+  - C-S14-031
+  status: verified
+- term: Spinlock
+  term_vi: Khóa quay vòng
+  aliases:
+  - spinlock
+  introduced_in: S14
+  chapters_using: []
+  definition: 'Spinlock là khóa mà bên chờ không ngủ mà quay vòng thử lại: pthread_spin_lock
+    lặp kiểm tra khóa tới khi lấy được, còn pthread_spin_trylock trả EBUSY ngay thay
+    vì quay.'
+  source_claim_ids:
+  - C-S14-002
+  status: verified
+- term: Futex
+  term_vi: Fast userspace mutex
+  aliases:
+  - futex
+  introduced_in: S14
+  chapters_using: []
+  definition: RT-mutex của Linux hỗ trợ priority inheritance và là nền cho PI-futex
+    (thuộc tính PTHREAD_PRIO_INHERIT của pthread mutex).
+  source_claim_ids:
+  - C-S14-031
+  status: verified
+- term: Condition variable
+  term_vi: Biến điều kiện
+  aliases:
+  - condvar
+  introduced_in: S15
+  chapters_using: []
+  definition: Linux userspace cung cấp condition variable gắn mutex, POSIX semaphore
+    và pthread rwlock; riêng chính sách ưu tiên reader/writer của rwlock là phần mở
+    rộng non-portable của glibc.
+  source_claim_ids:
+  - C-S15-032
+  status: verified
+- term: Semaphore
+  term_vi: Semaphore
+  aliases:
+  - semaphore
+  introduced_in: S15
+  chapters_using: []
+  definition: Linux userspace cung cấp condition variable gắn mutex, POSIX semaphore
+    và pthread rwlock; riêng chính sách ưu tiên reader/writer của rwlock là phần mở
+    rộng non-portable của glibc.
+  source_claim_ids:
+  - C-S15-032
+  status: verified
+- term: Deadlock
+  term_vi: Bế tắc
+  aliases:
+  - deadlock
+  introduced_in: S16
+  chapters_using: []
+  definition: 'Heuristic đơn giản (mọi thread đều đang chờ tài nguyên) chỉ là gợi
+    ý deadlock, không chứng minh: có thể có timeout, signal được hẹn, hoặc tài nguyên
+    được tiến trình khác nhả ra.'
+  source_claim_ids:
+  - C-S16-006
+  status: verified
+- term: Compare-and-swap
+  term_vi: So sánh và hoán đổi
+  aliases:
+  - CAS
+  introduced_in: S17
+  chapters_using: []
+  definition: Code lock-free đúng trên x86 có thể sai trên ARM/PowerPC vì x86 ngăn
+    hầu hết reordering nên bug bị ẩn; ví dụ CAS relaxed làm mutex vẫn đúng trên amd64/i386
+    vì ở đó CAS được cài đặt với semantics seq_cst dù spec nói relaxed.
+  source_claim_ids:
+  - C-S17-024
+  status: verified
+- term: Memory ordering
+  term_vi: Thứ tự bộ nhớ
+  aliases:
+  - memory model
+  introduced_in: S17
+  chapters_using: []
+  definition: Compiler optimization có thể làm gãy memory model dù code dùng READ_ONCE/WRITE_ONCE;
+    LKMM thừa nhận giới hạn này nên đây vẫn là vấn đề chưa được giải quyết trọn vẹn
+    khi thiết kế kernel code.
+  source_claim_ids:
+  - C-S17-038
+  status: verified
+- term: False sharing
+  term_vi: Chia sẻ giả
+  aliases:
+  - false sharing
+  introduced_in: S18
+  chapters_using: []
+  definition: 'Trong kernel, false sharing vẫn là vấn đề mở: cơ chế randomization
+    cấu trúc dữ liệu làm ngẫu nhiên hóa cả việc chia sẻ cache line giữa các thành
+    viên, nên tối ưu layout có thể bị vô hiệu.'
+  source_claim_ids:
+  - C-S18-035
+  status: verified
+- term: Thundering herd
+  term_vi: Hiệu ứng bầy đàn
+  aliases:
+  - thundering herd
+  introduced_in: S18
+  chapters_using: []
+  definition: Thundering herd là khi một sự kiện đánh thức nhiều waiter cùng lúc dù
+    chỉ một thread có thể tiến bộ; số còn lại tranh mutex, thất bại rồi ngủ lại, tốn
+    wakeup và context switch vô ích.
+  source_claim_ids:
+  - C-S18-002
+  status: verified
+- term: Virtual address
+  term_vi: Địa chỉ ảo
+  aliases:
+  - địa chỉ ảo
+  introduced_in: S19
+  chapters_using: []
+  definition: Không gian địa chỉ ảo của một tiến trình là tập hợp các địa chỉ bộ nhớ
+    ảo mà tiến trình có thể dùng; mỗi tiến trình có không gian riêng và chỉ chia sẻ
+    được khi ánh xạ chung được thiết lập.
+  source_claim_ids:
+  - C-S19-001
+  status: verified
+- term: Memory management unit
+  term_vi: Đơn vị quản lý bộ nhớ
+  aliases:
+  - MMU
+  introduced_in: S19
+  chapters_using: []
+  definition: 'MMU là phần cứng trong CPU hiện thực không gian địa chỉ ảo: nó dịch
+    từng địa chỉ ảo sang địa chỉ vật lý theo bảng trang do hệ điều hành dựng, và TLB
+    cache các phép dịch đã dùng để giảm chi phí.'
+  source_claim_ids:
+  - C-S19-002
+  status: verified
+- term: Page table
+  term_vi: Bảng trang
+  aliases:
+  - page table
+  introduced_in: S20
+  chapters_using: []
+  definition: 'Page table nhiều cấp là một cây thưa: chỉ những nhánh chứa ánh xạ hợp
+    lệ mới được cấp phát, nhờ đó các lỗ hổng lớn trong không gian địa chỉ không tiêu
+    tốn bộ nhớ page table như một mảng phẳng.'
+  source_claim_ids:
+  - C-S20-002
+  status: verified
+- term: TLB
+  term_vi: Bộ đệm dịch địa chỉ
+  aliases:
+  - TLB
+  introduced_in: S20
+  chapters_using: []
+  definition: TLB không theo kịp dung lượng RAM, nên tối ưu sử dụng TLB và giảm chi
+    phí page walk vẫn là hướng nghiên cứu mở; multi-size THP (mTHP) và folio là công
+    việc đang tiếp diễn trong kernel Linux.
+  source_claim_ids:
+  - C-S20-029
+  status: verified
+- term: Page fault
+  term_vi: Lỗi trang
+  aliases:
+  - page fault
+  introduced_in: S21
+  chapters_using: []
+  definition: Thrashing là trạng thái hệ dành phần lớn thời gian cho page fault và
+    chuyển trang thay vì làm việc hữu ích; nó xảy ra khi tổng working set của các
+    process vượt quá bộ nhớ vật lý.
+  source_claim_ids:
+  - C-S21-004
+  status: verified
+- term: Thrashing
+  term_vi: Nghiến bộ nhớ
+  aliases:
+  - thrashing
+  introduced_in: S21
+  chapters_using: []
+  definition: Thrashing là trạng thái hệ dành phần lớn thời gian cho page fault và
+    chuyển trang thay vì làm việc hữu ích; nó xảy ra khi tổng working set của các
+    process vượt quá bộ nhớ vật lý.
+  source_claim_ids:
+  - C-S21-004
+  status: verified
+- term: Resident set size
+  term_vi: Kích thước tập thường trú
+  aliases:
+  - RSS
+  introduced_in: S22
+  chapters_using: []
+  definition: 'Sai lầm phổ biến: coi RSS/statm là số đo chính xác; chúng được cập
+    nhật bất đồng bộ để tăng khả mở rộng nên có thể lệch, muốn chính xác phải quét
+    smaps hoặc smaps_rollup (chậm hơn).'
+  source_claim_ids:
+  - C-S22-018
+  status: verified
+- term: Proportional set size
+  term_vi: Kích thước tập tỉ lệ
+  aliases:
+  - PSS
+  introduced_in: S22
+  chapters_using: []
+  definition: 'Sai lầm phổ biến: cộng RSS của các tiến trình để quyết định dung lượng
+    RAM cần thiết; vì trang chia sẻ bị đếm nhiều lần nên cách này thổi phồng nhu cầu,
+    và PSS là chỉ số phù hợp hơn.'
+  source_claim_ids:
+  - C-S22-017
+  status: verified
+- term: OOM killer
+  term_vi: Bộ hủy do hết bộ nhớ
+  aliases:
+  - OOM killer
+  introduced_in: S22
+  chapters_using: []
+  definition: 'Đánh đổi memory.high so với memory.max: memory.high chỉ throttle và
+    ép reclaim mạnh chứ không gọi OOM killer, còn memory.max là giới hạn cứng và khi
+    không giảm được mức dùng thì OOM killer được gọi trong cgroup.'
+  source_claim_ids:
+  - C-S22-016
+  status: verified
+- term: Allocator
+  term_vi: Bộ cấp phát
+  aliases:
+  - allocator
+  introduced_in: S23
+  chapters_using: []
+  definition: 'Slab là đơn vị quản lý của kernel slab allocator: các object cùng kích
+    thước được cấp từ một kmem_cache đã tạo bằng kmem_cache_create, và slab allocator
+    cũng là hạ tầng bên dưới kmalloc.'
+  source_claim_ids:
+  - C-S23-003
+  status: verified
+- term: Fragmentation
+  term_vi: Phân mảnh
+  aliases:
+  - fragmentation
+  introduced_in: S23
+  chapters_using: []
+  definition: Fragmentation là trạng thái bộ nhớ trống bị chia thành nhiều khối nhỏ,
+    không liền nhau, khiến cấp phát thất bại dù tổng bộ nhớ trống còn đủ, vì không
+    khối đơn lẻ nào đủ lớn.
+  source_claim_ids:
+  - C-S23-004
+  status: verified
+- term: Tcache
+  term_vi: Bộ đệm khối nhanh theo luồng
+  aliases:
+  - tcache
+  introduced_in: S24
+  chapters_using: []
+  definition: 'Cache theo luồng là đánh đổi tốc độ lấy bộ nhớ: tcache bin của glibc
+    được ưu tiên trước mọi bin, còn tài liệu jemalloc nói tcache tăng memory use và
+    fragmentation vì object bị giữ trong cache luồng.'
+  source_claim_ids:
+  - C-S24-019
+  status: verified
+- term: jemalloc
+  term_vi: jemalloc
+  aliases:
+  - jemalloc
+  introduced_in: S24
+  chapters_using: []
+  definition: jemalloc là malloc đồng thời hướng tới khả năng mở rộng trên máy nhiều
+    CPU; FreeBSD libc dùng nó làm allocator mặc định và thiết kế được mô tả trong
+    bài BSDCan 2006 của Jason Evans.
+  source_claim_ids:
+  - C-S24-036
+  status: verified
+- term: Page cache
+  term_vi: Bộ đệm trang
+  aliases:
+  - page cache
+  introduced_in: S25
+  chapters_using: []
+  definition: Page cache là nơi kernel giữ nội dung file trong bộ nhớ; các thao tác
+    read, write và mmap thông thường đều đi qua page cache, trừ khi dùng O_DIRECT.
+  source_claim_ids:
+  - C-S25-002
+  status: verified
+- term: fsync
+  term_vi: Đồng bộ xuống đĩa
+  aliases:
+  - fsync
+  introduced_in: S25
+  chapters_using: []
+  definition: Bỏ qua fsync trước khi rename hoặc truncate WAL có thể làm mất dữ liệu
+    đã được coi là commit; pattern an toàn là ghi file tạm, fsync file tạm, rename,
+    rồi fsync thư mục.
+  source_claim_ids:
+  - C-S25-020
+  status: verified
+- term: Copy-on-write
+  term_vi: Sao chép khi ghi
+  aliases:
+  - CoW
+  introduced_in: S26
+  chapters_using: []
+  definition: Nếu đặt vm.overcommit_memory=2 (không overcommit), process lớn có thể
+    không fork được dù child sẽ exec ngay, vì kernel phải dự phòng bộ nhớ cho các
+    bản sao COW tiềm năng; chế độ 0 mặc định là heuristic.
+  source_claim_ids:
+  - C-S26-012
+  status: verified
+- term: Huge page
+  term_vi: Trang lớn
+  aliases:
+  - huge page
+  - THP
+  introduced_in: S27
+  chapters_using: []
+  definition: 'Pitfall: cấp huge page muộn khi hệ thống đã phân mảnh dễ thất bại;
+    cấp lúc boot (hugepages=N / hugepagesz=) là phương pháp đáng tin nhất, và huge
+    page đã cấp thì không bị swap out dưới áp lực bộ nhớ.'
+  source_claim_ids:
+  - C-S27-018
+  status: verified
+- term: Guard page
+  term_vi: Trang bảo vệ
+  aliases:
+  - guard page
+  introduced_in: S28
+  chapters_using: []
+  definition: Một khung stack lớn (alloca/VLA) có thể nhảy qua nhiều trang mà không
+    chạm từng trang, vượt qua guard page và ghi vào vùng khác; đây là cơ chế của lớp
+    tấn công Stack Clash.
+  source_claim_ids:
+  - C-S28-008
+  status: verified
+- term: Blocking I/O
+  term_vi: I/O chặn
+  aliases:
+  - blocking I/O
+  introduced_in: S29
+  chapters_using: []
+  definition: 'Blocking I/O là chế độ mặc định trên Unix: khi gọi read/write/connect
+    mà thao tác chưa thể hoàn tất, thread bị đưa vào trạng thái ngủ cho đến khi có
+    dữ liệu, thao tác xong hoặc lỗi.'
+  source_claim_ids:
+  - C-S29-001
+  status: verified
+- term: Non-blocking I/O
+  term_vi: I/O không chặn
+  aliases:
+  - non-blocking I/O
+  introduced_in: S29
+  chapters_using: []
+  definition: 'Non-blocking I/O là chế độ mà syscall trả về ngay: nếu thao tác sẽ
+    phải chờ, nó trả -1 với errno EAGAIN/EWOULDBLOCK thay vì block thread; chế độ
+    bật bằng O_NONBLOCK qua open() hoặc fcntl(F_SETFL).'
+  source_claim_ids:
+  - C-S29-002
+  status: verified
+- term: EAGAIN
+  term_vi: Lỗi thử lại
+  aliases:
+  - EAGAIN
+  - EWOULDBLOCK
+  introduced_in: S29
+  chapters_using: []
+  definition: EAGAIN nghĩa là thao tác chưa tiến triển vì điều kiện chưa thỏa, không
+    phải lỗi kết thúc; với edge-triggered phải đọc/ghi đến EAGAIN mới dừng.
+  source_claim_ids:
+  - C-S29-006
+  status: verified
+- term: epoll
+  term_vi: epoll
+  aliases:
+  - epoll
+  introduced_in: S30
+  chapters_using: []
+  definition: 'Tính portable: select có mặt trên mọi hệ hỗ trợ socket (POSIX); poll
+    ngày nay phổ biến nhưng từng kém portable hơn select; kqueue có trên FreeBSD,
+    NetBSD, OpenBSD, DragonFly BSD và macOS; epoll là đặc thù Linux.'
+  source_claim_ids:
+  - C-S30-027
+  status: verified
+- term: io_uring
+  term_vi: io_uring
+  aliases:
+  - io_uring
+  introduced_in: S31
+  chapters_using: []
+  definition: 'Linux cung cấp ba đường AIO khác nhau: POSIX AIO (glibc, user-space),
+    native AIO (io_submit) và io_uring (ring-based completion); io_uring là Linux-specific.'
+  source_claim_ids:
+  - C-S31-028
+  status: verified
+- term: Zero-copy
+  term_vi: Không sao chép
+  aliases:
+  - zero-copy
+  introduced_in: S31
+  chapters_using: []
+  definition: io_uring zero-copy Rx hiện vẫn phải cấu hình NIC thủ công (header/data
+    split, flow steering, RSS) và chunk size bị giới hạn bởi hardware/kernel support,
+    nên khả dụng và hạ tầng zero-copy vẫn là vấn đề mở.
+  source_claim_ids:
+  - C-S31-029
+  status: verified
+- term: Direct I/O
+  term_vi: I/O trực tiếp
+  aliases:
+  - O_DIRECT
+  introduced_in: S32
+  chapters_using: []
+  definition: 'Sai lầm: nghĩ O_DIRECT là đã bền vững. O_DIRECT chỉ tránh page cache;
+    dữ liệu vẫn có thể nằm trong cache của thiết bị, nên vẫn cần fsync() để đảm bảo
+    durability.'
+  source_claim_ids:
+  - C-S32-022
+  status: verified
+- term: Durability
+  term_vi: Độ bền vững
+  aliases:
+  - durability
+  introduced_in: S32
+  chapters_using: []
+  definition: 'Sai lầm: nghĩ O_DIRECT là đã bền vững. O_DIRECT chỉ tránh page cache;
+    dữ liệu vẫn có thể nằm trong cache của thiết bị, nên vẫn cần fsync() để đảm bảo
+    durability.'
+  source_claim_ids:
+  - C-S32-022
+  status: verified
+- term: IOPS
+  term_vi: Số thao tác I/O mỗi giây
+  aliases:
+  - IOPS
+  introduced_in: S33
+  chapters_using: []
+  definition: 'Tiến hoá Linux: block layer đơn queue thiết kế cho HDD vài trăm IOPS
+    -> NVMe driver vào mainline Linux 3.3 (2012) -> blk-mq hợp nhất 3.13 (2014) ->
+    blk-mq-sched 4.11, thêm BFQ và Kyber 4.12; writeback throttling có từ 4.10.'
+  source_claim_ids:
+  - C-S33-024
+  status: verified
+- term: Queue depth
+  term_vi: Độ sâu hàng đợi
+  aliases:
+  - queue depth
+  introduced_in: S33
+  chapters_using: []
+  definition: 'Queue depth là số I/O giữ đồng thời ''in flight'': trong blk-mq mỗi
+    hardware queue có queue_depth tag (số request tối đa được cấp phát), còn phía
+    ứng dụng fio điều khiển bằng tham số iodepth (mặc định 1).'
+  source_claim_ids:
+  - C-S33-003
+  status: verified
+- term: Backpressure
+  term_vi: Áp lực ngược
+  aliases:
+  - backpressure
+  introduced_in: S34
+  chapters_using: []
+  definition: 'Backpressure là chuỗi phản hồi khi phía nhận hoặc đường truyền chậm
+    hơn phía gửi: TCP quảng bá receive window nhỏ dần khi receive buffer đầy, send()
+    trên socket non-blocking trả EAGAIN khi send buffer đầy, và listen backlog đầy
+    thì kernel bỏ SYN hoặc ACK khiến client phải chờ và gửi lại.'
+  source_claim_ids:
+  - C-S34-002
+  status: verified
+- term: C10K
+  term_vi: Bài toán C10K
+  aliases:
+  - C10K
+  introduced_in: S34
+  chapters_using: []
+  definition: C10K là bài toán làm một server phục vụ 10.000 kết nối đồng thời, tên
+    lấy từ bài viết của Dan Kegel năm 1999; các khái niệm con gồm giới hạn file descriptor
+    và thread, accept queue/backlog, non-blocking I/O với readiness notification (select,
+    poll, /dev/poll, kqueue, epoll) và asynchronous I/O với completion notification.
+  source_claim_ids:
+  - C-S34-003
+  status: verified
+- term: RAII
+  term_vi: Quản lý tài nguyên theo phạm vi
+  aliases:
+  - RAII
+  introduced_in: S35
+  chapters_using: []
+  definition: COM khuyến nghị smart pointer thay AddRef/Release thủ công vì đếm tay
+    dễ lỗi; shared_ptr tự động hóa việc đếm cho resource dùng chung, còn RAII một
+    owner (unique_ptr) là lựa chọn khi không cần chia sẻ quyền sở hữu.
+  source_claim_ids:
+  - C-S35-014
+  status: verified
+- term: Reference counting
+  term_vi: Đếm tham chiếu
+  aliases:
+  - refcount
+  introduced_in: S35
+  chapters_using: []
+  definition: 'Thu gom chu trình trong hệ refcount vẫn là chủ đề nghiên cứu: cycle
+    collection được Bacon–Rajan công bố năm 2001, Python vẫn phải dùng gc bổ sung,
+    còn Rust không tự động thu chu trình.'
+  source_claim_ids:
+  - C-S35-026
+  status: verified
+- term: Memory leak
+  term_vi: Rò rỉ bộ nhớ
+  aliases:
+  - memory leak
+  introduced_in: S36
+  chapters_using: []
+  definition: Rò rỉ bộ nhớ là khối đã cấp phát vẫn còn nhưng không còn con trỏ nào
+    trỏ tới, nên chương trình không thể giải phóng nó; Memcheck gọi các khối này là
+    definitely lost và các khối chỉ được trỏ từ khối đã mất là indirectly lost.
+  source_claim_ids:
+  - C-S36-001
+  status: verified
+- term: File descriptor leak
+  term_vi: Rò rỉ file descriptor
+  aliases:
+  - fd leak
+  introduced_in: S36
+  chapters_using: []
+  definition: Rò rỉ file descriptor là việc giữ fd đang mở (từ open, socket, pipe,
+    dup…) mà không gọi close(); fd là chỉ mục trong bảng fd của process, và close()
+    giải phóng chỉ mục đó cùng tài nguyên của open file description khi không còn
+    tham chiếu nào.
+  source_claim_ids:
+  - C-S36-002
+  status: verified
+- term: Bounded queue
+  term_vi: Hàng đợi hữu hạn
+  aliases:
+  - bounded queue
+  introduced_in: S37
+  chapters_using: []
+  definition: 'Bounded queue (hàng đợi hữu hạn) là hàng đợi có sức chứa tối đa; thao
+    tác chèn chặn khi đầy và thao tác lấy chặn khi rỗng, với bốn dạng API: ném ngoại
+    lệ, trả giá trị đặc biệt, chặn, hoặc chờ có timeout.'
+  source_claim_ids:
+  - C-S37-002
+  status: verified
+- term: Little's law
+  term_vi: Định luật Little
+  aliases:
+  - Little's law
+  introduced_in: S38
+  chapters_using: []
+  definition: 'Little''s law: L = λW, trong đó L là số item trung bình trong hệ, λ
+    là tốc độ đến trung bình, W là thời gian trung bình một item ở trong hệ; luật
+    này chỉ cần hệ ổn định ở long-run, không cần giả định về phân bố arrival/service
+    hay thứ tự phục vụ.'
+  source_claim_ids:
+  - C-S38-002
+  status: verified
+- term: Utilization
+  term_vi: Hệ số sử dụng
+  aliases:
+  - utilization
+  introduced_in: S38
+  chapters_using: []
+  definition: Ở dịch vụ phân tán quy mô lớn, thách thức là giữ tail latency ngắn khi
+    hệ mở rộng; các kỹ thuật tail-tolerant cho phép đẩy utilization cao hơn mà không
+    kéo dài tail.
+  source_claim_ids:
+  - C-S38-030
+  status: verified
+- term: eBPF
+  term_vi: eBPF
+  aliases:
+  - eBPF
+  introduced_in: S39
+  chapters_using: []
+  definition: eBPF verifier có thể từ chối nhầm chương trình hợp lệ do phân tích quá
+    thận trọng hoặc complexity limit; đây là điểm yếu đã biết khiến việc phát triển
+    tracing program khó khăn.
+  source_claim_ids:
+  - C-S39-017
+  status: verified
+- term: Flame graph
+  term_vi: Đồ thị ngọn lửa
+  aliases:
+  - flame graph
+  introduced_in: S39
+  chapters_using: []
+  definition: 'Flame graph là visualization của tập stack trace đã sample: mỗi box
+    là một frame, trục y là stack depth, trục x là population mẫu sắp xếp alphabet
+    (không phải thời gian), độ rộng box tỉ lệ số lần frame xuất hiện trong mẫu.'
+  source_claim_ids:
+  - C-S39-005
+  status: verified
+- term: Root cause
+  term_vi: Nguyên nhân gốc
+  aliases:
+  - root cause
+  introduced_in: S40
+  chapters_using: []
+  definition: Khi nhiều tài nguyên cùng cạn, các kịch bản exhaustion nuôi lẫn nhau
+    và tạo triệu chứng phụ trông như nguyên nhân gốc, nên chẩn đoán đầy đủ ngay trong
+    lúc sự cố vẫn là vấn đề khó.
+  source_claim_ids:
+  - C-S40-036
+  status: verified

@@ -1,0 +1,142 @@
+{
+  "tool": "validate_citations",
+  "skill": "drp-citation-validator",
+  "status": "pass",
+  "checked": {
+    "chapters": 40,
+    "citations": 2683,
+    "valid_citations": 2683,
+    "missing_claim": 0,
+    "missing_source_registry": 0,
+    "missing_source_index": 0,
+    "unverified_unlabeled": 0,
+    "quote_violations": 0,
+    "uncited_key_claims": 0,
+    "urls_checked": 0,
+    "urls_ok": 0
+  },
+  "url_checks": "not_run",
+  "errors": [],
+  "warnings": [
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-002 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para3"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-002 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para12"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para12"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para13"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-019 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para16"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para17"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para20"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para22"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-002 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para24"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para24"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para26"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para30"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para32"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para34"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para34"
+    },
+    {
+      "code": "QG03_SEMANTIC",
+      "message": "Độ phủ citation ngữ nghĩa cần mẫu LLM; script chỉ kiểm cấu trúc",
+      "location": "run"
+    }
+  ]
+}

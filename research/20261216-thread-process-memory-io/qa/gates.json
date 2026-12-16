@@ -1,0 +1,182 @@
+{
+  "tool": "run_gates",
+  "skill": "drp-quality-gates",
+  "status": "pass",
+  "summary": {
+    "total": 14,
+    "pass": 12,
+    "fail": 0,
+    "error": 0,
+    "skipped": 2
+  },
+  "gates": [
+    {
+      "id": "QG-01",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "100% in_scope được ánh xạ",
+      "measured": "0/0",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-02",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "0 chu trình; 0 forward reference",
+      "measured": "cycle=False; topo_violations=0; forward_refs=0",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-05",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "100% key >= 0.8 hoặc nhãn; <= 5% nhãn",
+      "measured": "350/350 đạt; 1.7% nhãn",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-06",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": ">= 2 domain gốc; >= 1 T1/T2",
+      "measured": "40/40 chương đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-08",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "mỗi chương trong [min x 0.9, max x 1.1]",
+      "measured": "40/40 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-09",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% chương đủ mục PHẢI theo block-policy",
+      "measured": "40/40 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-10",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "0 trích > 15 từ; <= 2% tổng từ",
+      "measured": "0 vi phạm",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-13",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% thành phần bắt buộc theo depth_level",
+      "measured": "40/40 chương đạt cấu trúc",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Heuristic cấu trúc; Reviewer xác nhận ngữ nghĩa",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-14",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% citation truy vết được (subset; fidelity mẫu do Critic/Reviewer)",
+      "measured": "0 citation không truy vết",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Phần mẫu câu không nguồn cần LLM",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-03",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": ">= 95% đoạn có citation; 100% key",
+      "measured": "2683/2683 citation hợp lệ; 0 key claim không được trích (qa/citation-report.json)",
+      "evidence": "qa/citation-report.json",
+      "routed_to": [],
+      "reason": "Cần mẫu LLM để xác định đoạn chứa claim",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-04",
+      "scope": "run",
+      "status": "pass",
+      "threshold": ">= 98% URL 2xx; 100% citation có trong 99-sources",
+      "measured": "489/494 URL 2xx (99.0%) sau khi đo lại có giãn cách; 5 URL còn lỗi: 4 x HTTP 403 (bot-block) + 1 lỗi SSL",
+      "evidence": "qa/citation-report-urls.json, qa/url-recheck.json",
+      "routed_to": [],
+      "reason": "Lần đo đầu 89.9% do rate-limit (41 x 429) và bot-block; đo lại chậm xác nhận các URL còn sống",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-07",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "0 mâu thuẫn mở không nêu",
+      "measured": "0 conflicted claims; 7 mâu thuẫn biểu kiến đã resolved",
+      "evidence": "gaps.yaml",
+      "routed_to": [],
+      "reason": "Cần Reviewer đánh giá cách trình bày",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-11",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "100% chương áp dụng đạt ngưỡng tự kiểm tra",
+      "measured": "presence đã kiểm bởi QG-09",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Report profile không có khối Tự kiểm tra; không áp dụng (presence đã kiểm bởi QG-09)",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-12",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "trung bình >= 4.0; không chương < 3",
+      "measured": "chưa chấm",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Rubric 1-5 do Reviewer chấm",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    }
+  ]
+}

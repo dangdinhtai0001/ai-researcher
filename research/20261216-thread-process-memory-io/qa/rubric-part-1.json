@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "S01": {
+      "scores": {"terminology": 4, "reasoning": 4, "examples": 4, "intuition": 4, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: CFS và futex xuất hiện trước khi được giải thích (đoạn LinuxThreads/NPTL và đoạn CFS mô hình hóa CPU lý tưởng). Kinh tế: khối Cơ chế chi tiết lặp lại đúng ba câu hỏi đã trả lời trong Phân tích. Ví dụ: không có số đo tạo/switch thread–process, chương tự ghi nhận. Chung: Tóm tắt điều hành của báo cáo chỉ bám S40 nên không nêu luận điểm mà các nhánh S01–S10 trả lời."
+    },
+    "S02": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 4, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: RSS, VMA, MMU chưa được mở rộng (mục Chi phí sinh process, mục Lịch sử). Kinh tế: khối Cơ chế tóm tắt lại fork/exec/wait đã phân tích. Mạnh: chuỗi fork–exec–exit–wait trả lời trực tiếp câu hỏi tài nguyên nào còn lại; các số spawn đều kèm điều kiện đo."
+    },
+    "S03": {
+      "scores": {"terminology": 4, "reasoning": 4, "examples": 4, "intuition": 4, "coherence": 4, "economy": 4},
+      "notes": "Thứ tự khối khác các chương khác: Cơ chế chi tiết đứng trước Phân tích chi tiết, và phần sau nhắc lại join/detach/stack/cancel nên mạch đọc bị lặp. TSD không được mở rộng. Trace worker là ví dụ giả định, chưa có số đo."
+    },
+    "S04": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 4, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: slab, pahole, CSpace/VSpace không được giải thích. Mạnh: kích thước task_struct 7168 byte và phép kiểm 16KB × 1 triệu thread = 16GB là bằng chứng định lượng kiểm được; mọi con số chưa xác minh đều được gắn nhãn."
+    },
+    "S05": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 4, "intuition": 4, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: PTI/KPTI, PCID, lmbench/hbench chưa mở rộng. Mạch: khối Cơ chế chi tiết đặt cuối chương, sau cả Điều chỉnh nhận thức. Số đo hiện đại 1,2–1,5µs chỉ từ một nguồn T3 và đã được cảnh báo."
+    },
+    "S06": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 4, "coherence": 4, "economy": 3},
+      "notes": "Kinh tế 3: Cơ chế chi tiết (working set, baseline) được triển khai lại gần nguyên vẹn ở Phân tích chi tiết; hai khối còn đảo thứ tự so với template. vDSO, SMT không mở rộng. Mạnh: mọi con số đều kèm định nghĩa đo và cảnh báo ngoại suy."
+    },
+    "S07": {
+      "scores": {"terminology": 4, "reasoning": 4, "examples": 5, "intuition": 4, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: SRTF, EEVDF, util_min/util_max chưa mở rộng. Ví dụ lag A/B/C trùng với S10 và được nêu lại ở đó. Đánh đổi quantum lặp ở cả Cơ chế, Phân tích và Điểm nghẽn."
+    },
+    "S08": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 4, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: STCF/SRTF, Gantt chưa mở rộng. Khối Cơ chế cuối chương chỉ tóm tắt lại ba chính sách. Mạnh: bốn chính sách được so trên cùng khuôn định nghĩa–workload–số liệu–cái giá, có bound (n−1)q kiểm được."
+    },
+    "S09": {
+      "scores": {"terminology": 4, "reasoning": 4, "examples": 5, "intuition": 5, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: ts_dptbl và sched_ext chỉ được giải thích thoáng. Toàn bộ trace mlfq.py chưa xác minh (một nguồn T3). Mạnh: mỗi luật được đọc như một giả thuyết, và ở đâu giả thuyết bị phá thì cơ chế bảo vệ tương ứng xuất hiện."
+    },
+    "S10": {
+      "scores": {"terminology": 4, "reasoning": 4, "examples": 5, "intuition": 5, "coherence": 4, "economy": 4},
+      "notes": "Thuật ngữ: RSDL không mở rộng. Kinh tế: khối Cơ chế lặp vruntime/lag/weight rồi Phân tích giải thích lại; ví dụ lag A/B/C đã xuất hiện ở S07. Mạnh: ví dụ lag có phép tính kiểm được và phản chứng nếu A chạy tiếp."
+    }
+  }
+}

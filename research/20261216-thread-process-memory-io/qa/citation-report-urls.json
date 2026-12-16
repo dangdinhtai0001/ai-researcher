@@ -1,0 +1,3359 @@
+{
+  "tool": "validate_citations",
+  "skill": "drp-citation-validator",
+  "status": "fail",
+  "checked": {
+    "chapters": 40,
+    "citations": 2683,
+    "valid_citations": 2683,
+    "missing_claim": 0,
+    "missing_source_registry": 0,
+    "missing_source_index": 0,
+    "unverified_unlabeled": 0,
+    "quote_violations": 0,
+    "uncited_key_claims": 0,
+    "urls_checked": 494,
+    "urls_ok": 444
+  },
+  "url_checks": [
+    {
+      "url": "http://larch-www.lcs.mit.edu:8001/~corbato/sjcc62/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "http://people.eecs.berkeley.edu/~brewer/cs262/systemr.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "http://www.kegel.com/c10k.html",
+      "method": "HEAD",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://0x434b.dev/overview-of-glibc-heap-exploitation-techniques/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://access.redhat.com/security/vulnerabilities/DirtyCow",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://apps.kde.org/heaptrack/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://ariadne.space/2021/06/05/actually-bsd-kqueue-is-a.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://arxiv.org/abs/1612.00445",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://arxiv.org/abs/1902.04738",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://arxiv.org/abs/1911.06859",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://arxiv.org/html/1511.06035v3",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://arxiv.org/html/2410.00026",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://beej.us/guide/bgnet/html/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://blog.acolyer.org/2019/07/01/the-convoy-phenomenon",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://blog.cloudflare.com/the-sad-state-of-linux-socket-balancing",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://blog.tsunanet.net/2010/11/how-long-does-it-take-to-make-context.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cacm.acm.org/research/the-tail-at-scale/",
+      "method": "HEAD",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://clang.llvm.org/docs/AddressSanitizer.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://clang.llvm.org/docs/LeakSanitizer.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cljdoc.org/d/io.vinarytree/libdictenstein-clojure/4.0.0-rc.5/doc/io-uring-vs-mmap-benchmark-results",
+      "method": "HEAD",
+      "status": 404,
+      "ok": false
+    },
+    {
+      "url": "https://comcomponent.com/en/blog/windows-cache-manager-writefile-disk",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cs162.org/static/lectures/10.pdf",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cs162.org/static/lectures/11.pdf",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cs341.cs.illinois.edu/coursebook/Deadlock",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cseweb.ucsd.edu/classes/sp17/cse120-a/applications/ln/lecture13.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cseweb.ucsd.edu/classes/sp17/cse120-a/applications/ln/lecture8.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://curation.cs.manchester.ac.uk/digital60/www.digital60.org/birth/manchestercomputers/museandatlas/features.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cwe.mitre.org/data/definitions/415.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://cwe.mitre.org/data/definitions/416.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://danluu.com/fsyncgate/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://davekilian.com/lock-convoys.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://denninginstitute.com/pjd/PUBS/Workingsets.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html",
+      "method": "HEAD",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://developer.ibm.com/tutorials/l-completely-fair-scheduler",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://developers.redhat.com/articles/2023/04/12/why-you-should-use-iouring-network-io",
+      "method": "HEAD",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://developers.redhat.com/blog/2013/08/15/c-cpp11-parallelism",
+      "method": "HEAD",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://developers.redhat.com/blog/2017/03/02/malloc-internals-and-you",
+      "method": "HEAD",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://doc.rust-lang.org/book/ch15-04-rc.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://doc.rust-lang.org/book/ch15-06-reference-cycles.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs-archive.freebsd.org/doc/11.4-RELEASE/usr/local/share/doc/freebsd/handbook/configtuning-kernel-limits.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs-archive.freebsd.org/doc/12.1-RELEASE/usr/local/share/doc/freebsd/en_US.ISO8859-1/books/design-44bsd/overview-memory-management.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.cilium.io/en/latest/reference-guides/bpf/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.freebsd.org/en/articles/vm-design/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.freebsd.org/en/books/arch-handbook/locking",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.freebsd.org/en/books/arch-handbook/smp/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.freebsd.org/en/books/arch-handbook/vm",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.freebsd.org/en/books/arch-handbook/vm/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.freebsd.org/en/books/handbook/disks/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.freebsd.org/en/books/handbook/dtrace/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/accounting/psi.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/lockup-watchdogs.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/mm/concepts.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/mm/multigen_lru.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/mm/numa_memory_policy.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/mm/transhuge.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/perf-security.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/sysctl/kernel.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/admin-guide/sysrq.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/arch/x86/pti.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/core-api/memory-allocation.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/core-api/real-time/theory.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/dev-tools/lkmm/docs/explanation.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/kernel-hacking/false-sharing.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/kernel-hacking/locking.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/locking/futex-requeue-pi.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/locking/lockdep-design.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/locking/mutex-design.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/locking/rt-mutex.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/mm/overcommit-accounting.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/mm/page_cache.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/mm/page_tables.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/mm/vmalloced-kernel-stacks.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/networking/iou-zcrx.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/networking/ip-sysctl.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/next/x86/pti.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-bwc.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-capacity.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-deadline.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-design-CFS.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-domains.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-eevdf.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-nice-design.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-rt-group.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.kernel.org/scheduler/sched-stats.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.oracle.com/cd/E19683-01/806-6867/sync-30/index.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.oracle.com/en/operating-systems/solaris/oracle-solaris/11.4/prog-interfaces/time-sharing-class.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/deadlock.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/forkjoin.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/starvelive.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.python.org/3/c-api/refcounting.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.python.org/3/library/gc.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://docs.sel4.systems/Tutorials/threads.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://dteather.com/blogs/false-sharing",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://easontechtalk.com/linux-buffer-vs-cache",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://ebpf.io/what-is-ebpf/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://education.trustopen.org/CAT-01/DIS-0101/SUB-0101-01/COMP3150/module-2/unit-5/lesson-4.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://eklitzke.org/blocking-io-nonblocking-io-and-epoll",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://eli.thegreenplace.net/2018/measuring-context-switching-and-memory-overheads-for-linux-threads",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://eli.thegreenplace.net/2018/measuring-context-switching-and-memory-overheads-for-linux-threads/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://en.cppreference.com/cpp/language/multithread",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://en.cppreference.com/w/cpp/atomic/atomic",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://en.cppreference.com/w/cpp/atomic/memory_order",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://en.cppreference.com/w/cpp/language/raii",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://en.cppreference.com/w/cpp/thread/stop_token",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://en.cppreference.com/w/cpp/thread/thread/~thread",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://eunomia.dev/tutorials/16-memleak/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://ferd.ca/queues-don-t-fix-overload.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://fio.readthedocs.io/en/latest/fio_doc.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://fog.misty.com/perry/os/Chapters/08-cpu-sched-mlfq/notes_1.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://fog.misty.com/perry/os/Chapters/08-cpu-sched-mlfq/notes_3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://fog.misty.com/perry/os/Chapters/08-cpu-sched-mlfq/notes_4.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://free5gc.org/blog/20250305/20250305",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc/_005f_005fatomic-Builtins.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://gee.cs.oswego.edu/dl/html/malloc.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://github.com/brendangregg/FlameGraph",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/cpu-sched-mlfq/README.md",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://github.com/shellphish/how2heap",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://github.com/torvalds/linux/commit/1be7107fbe18eed3e319a6c3e83c78254b693acb",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://go.dev/blog/defer-panic-and-recover",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://gurdal.com/en/blog/history-of-operating-systems-1-the-pre-unix-era",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://hboehm.info/c++mm/why_undef.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://hongyu.nl/queuing",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://idea.popcount.org/2016-11-01-a-brief-history-of-select2/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://idea.popcount.org/2017-01-06-select-is-fundamentally-broken/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://idea.popcount.org/2017-02-20-epoll-is-fundamentally-broken-12/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://idea.popcount.org/2017-03-20-epoll-is-fundamentally-broken-22/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://intranautic.dev/posts/glibc-ptmalloc-internals",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://ir0nstone.gitbook.io/notes/binexp/heap/tcache-keys",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://jemalloc.net/jemalloc.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/arch/x86/page-tables",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/io/page-cache-writeback",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/mm/cow",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/mm/fork",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/mm/overcommit",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/mm/swapping",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/sched/context-switch",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/sched/pi-mutexes/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/sched/scheduler-evolution/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel-internals.org/tracing/perf-events",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://kernel.org/doc/gorman/html/understand/understand013.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.arm.com/learning-paths/servers-and-cloud-computing/false-sharing-arm-spe/how-to-1",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/archive/blogs/markrussinovich/pushing-the-limits-of-windows-handles",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/archive/blogs/sloh/lock-convoys-and-how-to-recognize-them",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/resetstkoflw",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cpp/cpp/object-lifetime-and-resource-management-modern-cpp",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/cpp/standard-library/shared-ptr-class",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/dotnet/standard/collections/thread-safe/blockingcollection-overview",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/introduction-to-the-page-file",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/using-umdh-to-find-a-user-mode-memory-leak",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/application-verifier-tests-within-application-verifier",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/eprocess",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/introduction-to-thread-objects",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-flushviewoffile",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessa",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createthread",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitonaddress",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsock2/nf-winsock2-wsapoll",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/com/rules-for-managing-reference-counts",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/lockless-programming",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/etw/about-event-tracing",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-buffering",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-caching",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/i-o-completion-ports",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/synchronous-and-asynchronous-i-o",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/http/http-server-api-overview",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/heap-functions",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/large-page-support",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/low-fragmentation-heap",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/memory-limits-for-windows-releases",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/memory-protection",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/virtual-address-space",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/memory/working-set",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/context-switches",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/creating-threads",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/multiple-processors",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/numa-support",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/priority-boosts",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/priority-inversion",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/process-working-set",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/processes-and-threads",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/scheduling-priorities",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/thread-pools",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/thread-stack-size",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sync/condition-variables",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sync/critical-section-objects",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sync/mutex-objects",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sync/semaphore-objects",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sync/synchronization-and-multiprocessor-issues",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/sync/synchronization-and-overlapped-input-and-output",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://link.springer.com/chapter/10.1007/978-1-4842-5574-2_19",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://linux-kernel-labs.github.io/refs/heads/master/lectures/processes.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://linux-kernel-labs.github.io/refs/pull/273/merge/lectures/processes.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://lmbench.sourceforge.net/man/lat_ctx.8.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://lwn.net/Articles/1027096",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://lwn.net/Articles/1060967",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://lwn.net/Articles/1062286/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://lwn.net/Articles/1062825/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://lwn.net/Articles/1064861",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://lwn.net/Articles/10710/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/10747/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/1076018",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/1100271",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/230501",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/253361/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/317814",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/360699/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/379748",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/423584",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/457667",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/457667/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/523065",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/552904/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/606925",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/676737",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/717293/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/725832/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/726580/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/727703/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/735275/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/741878",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/752063/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/752093",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/752621",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/759781/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/776703/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/816854",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/865092/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/86859",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/887842/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/894859/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/895870/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/908268",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/925371",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/925371/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/934114/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/969062",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/969062/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/974826",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://lwn.net/Articles/998783/",
+      "method": "HEAD",
+      "status": 429,
+      "ok": false
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?format=html&query=atomic&sektion=9",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?format=html&query=fsync&sektion=2",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?fstat(1)",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?malloc(3)",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?manpath=FreeBSD&query=sched_ule&sektion=4",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=_umtx_op&sektion=2",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=aio",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=condvar&sektion=9&format=html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=cpuset&sektion=1",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=fork&sektion=2",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=fork&sektion=2&format=html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=getrusage&sektion=2&format=ascii",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=jemalloc&sektion=3",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=kqueue&sektion=2",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=libthr&sektion=3",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=mi_switch&sektion=9&format=html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=open&sektion=2",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=pthread&sektion=3",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=pthread_create&sektion=3",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=refcount&sektion=9",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=rtprio&sektion=2",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=rwlock&sektion=9&format=html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=sched_ule&sektion=4",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=setsockopt&sektion=2&format=html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=tuning&sektion=7",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.freebsd.org/cgi/man.cgi?query=witness&sektion=4",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.openbsd.org/kqueue.2",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.openbsd.org/malloc",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.openbsd.org/malloc.3",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man.openbsd.org/pthread_attr_setstacksize.3",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man1/nice.1.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man1/perf-lock.1.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man1/perf-stat.1.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man1/ps.1.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/_exit.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/accept.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/clone.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/close.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/epoll_wait.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/execve.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/fcntl.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/fork.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/futex.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/getpriority.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/getrlimit.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/getrusage.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/gettid.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/io_uring_enter.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/io_uring_setup.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/listen.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/madvise.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/mbind.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/membarrier.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/mlock.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/mmap.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/msync.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/open.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/perf_event_open.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/pidfd_open.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/poll.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/read.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sched_rr_get_interval.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sched_setaffinity.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sched_setattr.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sched_setscheduler.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sched_yield.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/select.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/select_tut.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sendfile.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/set_mempolicy.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sigaltstack.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/splice.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/sync.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/vfork.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/wait.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/write.2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/exit.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/malloc.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/malloc_trim.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/mallopt.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/posix_spawn.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_attr_setdetachstate.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_attr_setguardsize.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_attr_setstacksize.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_cancel.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_cond_broadcast.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_cond_wait.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_create.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_detach.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_exit.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_join.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_destroy.3p.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_init.3p.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_rwlock_rdlock.3p.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_rwlockattr_setkind_np.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_setcancelstate.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_spin_lock.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man3/sem_wait.3.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc.5.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_smaps.5.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_statm.5.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man5/proc_pid_status.5.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/aio.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/cgroups.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/cpuset.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/epoll.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/futex.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/io_uring.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/numa.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/pipe.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/sched.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/sem_overview.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/socket.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/tcp.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/vdso.7.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man8/vmstat.8.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://manpages.debian.org/trixie/linux-perf/perf-sched.1.en.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://matklad.github.io/2020/01/04/mutexes-are-faster-than-spinlocks.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://mechanical-sympathy.blogspot.com/2012/05/apply-back-pressure-when-overloaded.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://mercemay.com/articles/memory-systems/memory-modeling/happens-before-and-data-races",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://milianw.de/blog/heaptrack-attaching-to-running-process",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://nathanpetersen.com/2019/02/17/optimizing-for-workloads-linux-spinlocks-vs-mutexes",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://netbsd.org/docs/kernel/vfork.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://nginx.org/en/docs/ngx_core_module.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://notes.elimelt.com/systems/operating-systems/memory/tlb",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://notes.elimelt.com/systems/scheduling/0-foundations/queueing-theory",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2480.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://opencsf.org/Books/csf/html/Locks.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pages.cs.wisc.edu/~bart/537/lecturenotes/s21.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/Citations/mars.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pekopeko11.sakura.ne.jp/unix_v6/xv6-book/en/Scheduling.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://people.cs.umass.edu/~emery/hoard/hoard-documentation.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://people.csail.mit.edu/rinard/teaching/osnotes/h10.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://people.csail.mit.edu/rinard/teaching/osnotes/h6.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://people.ece.ubc.ca/~os161/class-site/mesa-semantics.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://preshing.com/20120515/memory-reordering-caught-in-the-act",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://preshing.com/20120612/an-introduction-to-lock-free-programming",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://preshing.com/20120913/acquire-and-release-semantics",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://preshing.com/20121019/this-is-why-they-call-it-a-weakly-ordered-cpu",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://ptolemy.eecs.berkeley.edu/publications/papers/06/problemwithThreads/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pubs.opengroup.org/onlinepubs/7908799/xsh/pthread_mutexattr_setprotocol.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pubs.opengroup.org/onlinepubs/9699919799/functions/pthread_create.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/functions/read.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/fsync.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://quant67.com/post/os/11-task-struct/task-struct.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/freebsd/freebsd-src/main/sys/sys/proc.h",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/iovisor/bcc/master/tools/memleak_example.txt",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mit-pdos/xv6-riscv/riscv/kernel/proc.h",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://research.checkpoint.com/2020/safe-linking-eliminating-a-20-year-old-malloc-exploit-primitive/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://research.google/pubs/the-tail-at-scale/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://research.swtch.com/hwmm",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://sercankulcu.github.io/files/c/Week_41_Concurrency_and_Memory_Model.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://source.android.com/docs/security/test/memory-safety/arm-mte",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://sourceware.org/glibc/manual/latest/html_node/The-GNU-Allocator.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://sourceware.org/pipermail/glibc-cvs/2018q4/066000.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://sourceware.org/pipermail/glibc-cvs/2020q1/069221.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://static.usenix.org/events/osdi02/tech/full_papers/navarro/navarro_html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://sudoexplain.dev/posts/unbounded-thread-pool-queue/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://team-pj-lab.github.io/CISS/en/algorithms/reference-counting/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://tortel.li/post/malloc-internals-chunks",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://travisdowns.github.io/blog/2020/07/06/concurrency-costs.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://tsoo-math.github.io/ucl/intro-queues.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://valgrind.org/docs/manual/mc-manual.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://web.stanford.edu/~ouster/cs111-spring24/lectures/paging",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://wiki.postgresql.org/wiki/Fsync_Errors",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://wrocpp.github.io/posts/measuring-false-sharing-cost",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.allaboutlean.com/kingman-formula",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.baeldung.com/linux/pcb",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.brendangregg.com/USEmethod/use-linux.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.brendangregg.com/flamegraphs.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.brendangregg.com/perf.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.csustan.edu/~john/Classes/CS3750/Notes/Chap06/06_SynchronizationTools.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/4_Threads.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_short_version.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.cs.virginia.edu/~cr4bd/3130/S2023/readings/deadlock.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.deep-kondah.com/glibc-heap-internals",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.ece.villanova.edu/~rperry/os/Chapters/08-cpu-sched-mlfq/all-notes.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.evanjones.ca/tcp-performance.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.freebsd.org/status/report-2022-04-2022-06/superpages",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kegel.com/c10k.html",
+      "method": "HEAD",
+      "status": 403,
+      "ok": false
+    },
+    {
+      "url": "https://www.kernel.org/doc/gorman/html/understand/understand006.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/RCU/whatisRCU.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/accounting/psi.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/concepts.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/hugetlbpage.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/numa_memory_policy.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/mm/transhuge.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/numastat.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/sysctl/vm.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/block/blk-mq.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/core-api/cleanup.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/core-api/kref.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/core-api/refcount-vs-atomic.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/core-api/wrappers/memory-barriers.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/dev-tools/kmemleak.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/filesystems/proc.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/filesystems/vfs.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/kernel-hacking/locking.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/locking/locktypes.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/locking/mutex-design.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/locking/pi-futex.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/locking/rt-mutex.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/locking/spinlocks.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/mm/overcommit-accounting.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/networking/ip-sysctl.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/scheduler/sched-design-CFS.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/scheduler/sched-eevdf.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.kernel.org/doc/html/latest/scheduler/sched-ext.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.linuxjournal.com/article/3814",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.mehdi.cz/blog/how-a-stack-overflow-is-detected-guard-pages-and-signals",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/research/publication/a-fork-in-the-road/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2007/n2338.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.reactive-streams.org/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8289.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8290.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.seltzer.com/assets/publications/Operating-System-Benchmarking-in-the-Wake-of-Lmbench.htm",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.serpentine.com/threads-faq/the-history-of-threads/",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.sigarch.org/a-vision-of-persistence",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.stroustrup.com/bs_faq2.html#finally",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.thomas-krenn.com/de/wiki/Solid-State_Drive",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.thomas-krenn.com/en/wiki/Measuring_I/O_performance",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.thomas-krenn.com/en/wiki/NVMe_basics",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.usenix.org/conference/atc20/presentation/zhu-weixi",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.usenix.org/conference/atc21/presentation/bjorling",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.usenix.org/conference/atc24/presentation/hildenbrand",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.usenix.org/conference/osdi-94/lottery-scheduling-flexible-proportional-share-resource-management",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://www.usenix.org/legacy/publications/library/proceedings/bos94/bonwick.html",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://xphract.dev/posts/quantifying-context-switch-cost",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://zatrazz.github.io/Launching-Process",
+      "method": "HEAD",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://zte.magtechjournal.com/EN/10.12142/ZTECOM.202402009",
+      "method": "HEAD",
+      "status": null,
+      "ok": false,
+      "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)>"
+    }
+  ],
+  "errors": [
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "http://www.kegel.com/c10k.html trả HTTP 403",
+      "location": "http://www.kegel.com/c10k.html"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://cacm.acm.org/research/the-tail-at-scale/ trả HTTP 403",
+      "location": "https://cacm.acm.org/research/the-tail-at-scale/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://cljdoc.org/d/io.vinarytree/libdictenstein-clojure/4.0.0-rc.5/doc/io-uring-vs-mmap-benchmark-results trả HTTP 404",
+      "location": "https://cljdoc.org/d/io.vinarytree/libdictenstein-clojure/4.0.0-rc.5/doc/io-uring-vs-mmap-benchmark-results"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html trả HTTP 403",
+      "location": "https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://developers.redhat.com/articles/2023/04/12/why-you-should-use-iouring-network-io trả HTTP 403",
+      "location": "https://developers.redhat.com/articles/2023/04/12/why-you-should-use-iouring-network-io"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://developers.redhat.com/blog/2013/08/15/c-cpp11-parallelism trả HTTP 403",
+      "location": "https://developers.redhat.com/blog/2013/08/15/c-cpp11-parallelism"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://developers.redhat.com/blog/2017/03/02/malloc-internals-and-you trả HTTP 403",
+      "location": "https://developers.redhat.com/blog/2017/03/02/malloc-internals-and-you"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/10710/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/10710/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/10747/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/10747/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/1076018 trả HTTP 429",
+      "location": "https://lwn.net/Articles/1076018"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/1100271 trả HTTP 429",
+      "location": "https://lwn.net/Articles/1100271"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/230501 trả HTTP 429",
+      "location": "https://lwn.net/Articles/230501"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/253361/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/253361/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/317814 trả HTTP 429",
+      "location": "https://lwn.net/Articles/317814"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/360699/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/360699/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/379748 trả HTTP 429",
+      "location": "https://lwn.net/Articles/379748"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/423584 trả HTTP 429",
+      "location": "https://lwn.net/Articles/423584"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/457667 trả HTTP 429",
+      "location": "https://lwn.net/Articles/457667"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/457667/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/457667/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/523065 trả HTTP 429",
+      "location": "https://lwn.net/Articles/523065"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/552904/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/552904/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/606925 trả HTTP 429",
+      "location": "https://lwn.net/Articles/606925"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/676737 trả HTTP 429",
+      "location": "https://lwn.net/Articles/676737"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/717293/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/717293/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/725832/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/725832/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/726580/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/726580/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/727703/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/727703/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/735275/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/735275/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/741878 trả HTTP 429",
+      "location": "https://lwn.net/Articles/741878"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/752063/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/752063/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/752093 trả HTTP 429",
+      "location": "https://lwn.net/Articles/752093"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/752621 trả HTTP 429",
+      "location": "https://lwn.net/Articles/752621"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/759781/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/759781/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/776703/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/776703/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/816854 trả HTTP 429",
+      "location": "https://lwn.net/Articles/816854"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/865092/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/865092/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/86859 trả HTTP 429",
+      "location": "https://lwn.net/Articles/86859"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/887842/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/887842/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/894859/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/894859/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/895870/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/895870/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/908268 trả HTTP 429",
+      "location": "https://lwn.net/Articles/908268"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/925371 trả HTTP 429",
+      "location": "https://lwn.net/Articles/925371"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/925371/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/925371/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/934114/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/934114/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/969062 trả HTTP 429",
+      "location": "https://lwn.net/Articles/969062"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/969062/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/969062/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/974826 trả HTTP 429",
+      "location": "https://lwn.net/Articles/974826"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://lwn.net/Articles/998783/ trả HTTP 429",
+      "location": "https://lwn.net/Articles/998783/"
+    },
+    {
+      "code": "URL_UNREACHABLE",
+      "message": "https://www.kegel.com/c10k.html trả HTTP 403",
+      "location": "https://www.kegel.com/c10k.html"
+    },
+    {
+      "code": "URL_UNKNOWN",
+      "message": "Không kiểm được https://zte.magtechjournal.com/EN/10.12142/ZTECOM.202402009: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)>",
+      "location": "https://zte.magtechjournal.com/EN/10.12142/ZTECOM.202402009"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-002 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para3"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-002 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para12"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para12"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para13"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-019 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para16"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para17"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para20"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para22"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-002 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para24"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para24"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para26"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para29"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-013 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para30"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para32"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-005 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para34"
+    },
+    {
+      "code": "AS_OF_MISSING",
+      "message": "C-S12-016 có dấu hiệu phụ thuộc phiên bản nhưng as_of null",
+      "location": "S12-realtime-priority.md:para34"
+    },
+    {
+      "code": "QG03_SEMANTIC",
+      "message": "Độ phủ citation ngữ nghĩa cần mẫu LLM; script chỉ kiểm cấu trúc",
+      "location": "run"
+    }
+  ]
+}

@@ -1,0 +1,2477 @@
+plan:
+  run_id: 20261216-thread-process-memory-io
+  version: 1
+  depth_level: 4
+  budget_allocation:
+    sections_total:
+      searches: 800
+      fetches: 800
+    reserve_gap_fill:
+      searches: 200
+      fetches: 200
+  glossary_seed:
+  - term: Process
+    term_vi: Tiến trình
+    aliases:
+    - process
+    introduced_in: S01
+  - term: Thread
+    term_vi: Luồng
+    aliases:
+    - thread
+    - luồng
+    introduced_in: S01
+  - term: fork
+    term_vi: Tạo tiến trình con
+    aliases:
+    - fork(2)
+    introduced_in: S02
+  - term: exec
+    term_vi: Thay thế ảnh tiến trình
+    aliases:
+    - execve
+    introduced_in: S02
+  - term: Zombie process
+    term_vi: Tiến trình zombie
+    aliases:
+    - zombie
+    - defunct
+    introduced_in: S02
+  - term: Thread join/detach
+    term_vi: Chờ/tách luồng
+    aliases:
+    - pthread_join
+    - pthread_detach
+    introduced_in: S03
+  - term: Process control block (PCB)
+    term_vi: Khối điều khiển tiến trình
+    aliases:
+    - PCB
+    introduced_in: S04
+  - term: task_struct
+    term_vi: Cấu trúc tác vụ Linux
+    aliases:
+    - task_struct
+    introduced_in: S04
+  - term: Context switch
+    term_vi: Chuyển ngữ cảnh
+    aliases:
+    - switch ngữ cảnh
+    introduced_in: S05
+  - term: Cache locality
+    term_vi: Tính cục bộ cache
+    aliases:
+    - locality
+    introduced_in: S06
+  - term: Turnaround time
+    term_vi: Thời gian hoàn tất
+    aliases:
+    - thời gian quay vòng
+    introduced_in: S07
+  - term: Response time
+    term_vi: Thời gian đáp ứng
+    aliases:
+    - độ trễ phản hồi
+    introduced_in: S07
+  - term: Round robin
+    term_vi: Luân phiên
+    aliases:
+    - RR
+    introduced_in: S08
+  - term: Shortest job first
+    term_vi: Ngắn nhất trước
+    aliases:
+    - SJF
+    introduced_in: S08
+  - term: Multi-level feedback queue
+    term_vi: Hàng đợi đa mức phản hồi
+    aliases:
+    - MLFQ
+    introduced_in: S09
+  - term: Completely fair scheduler
+    term_vi: Lập lịch công bằng hoàn toàn
+    aliases:
+    - CFS
+    introduced_in: S10
+  - term: EEVDF
+    term_vi: Lập lịch công bằng earliest eligible virtual deadline
+    aliases:
+    - EEVDF
+    introduced_in: S10
+  - term: vruntime
+    term_vi: Thời gian ảo
+    aliases:
+    - virtual runtime
+    introduced_in: S10
+  - term: CPU affinity
+    term_vi: Ghim CPU
+    aliases:
+    - affinity
+    introduced_in: S11
+  - term: NUMA
+    term_vi: Truy cập bộ nhớ không đồng nhất
+    aliases:
+    - NUMA
+    introduced_in: S11
+  - term: Priority inversion
+    term_vi: Đảo ngược độ ưu tiên
+    aliases:
+    - priority inversion
+    introduced_in: S12
+  - term: Starvation
+    term_vi: Đói tài nguyên
+    aliases:
+    - starvation
+    introduced_in: S12
+  - term: Race condition
+    term_vi: Điều kiện tranh chấp
+    aliases:
+    - race condition
+    introduced_in: S13
+  - term: Critical section
+    term_vi: Vùng tới hạn
+    aliases:
+    - critical section
+    introduced_in: S13
+  - term: Mutex
+    term_vi: Khóa tương hỗ
+    aliases:
+    - mutex
+    introduced_in: S14
+  - term: Spinlock
+    term_vi: Khóa quay vòng
+    aliases:
+    - spinlock
+    introduced_in: S14
+  - term: Futex
+    term_vi: Fast userspace mutex
+    aliases:
+    - futex
+    introduced_in: S14
+  - term: Condition variable
+    term_vi: Biến điều kiện
+    aliases:
+    - condvar
+    introduced_in: S15
+  - term: Semaphore
+    term_vi: Semaphore
+    aliases:
+    - semaphore
+    introduced_in: S15
+  - term: Deadlock
+    term_vi: Bế tắc
+    aliases:
+    - deadlock
+    introduced_in: S16
+  - term: Compare-and-swap
+    term_vi: So sánh và hoán đổi
+    aliases:
+    - CAS
+    introduced_in: S17
+  - term: Memory ordering
+    term_vi: Thứ tự bộ nhớ
+    aliases:
+    - memory model
+    introduced_in: S17
+  - term: False sharing
+    term_vi: Chia sẻ giả
+    aliases:
+    - false sharing
+    introduced_in: S18
+  - term: Thundering herd
+    term_vi: Hiệu ứng bầy đàn
+    aliases:
+    - thundering herd
+    introduced_in: S18
+  - term: Virtual address
+    term_vi: Địa chỉ ảo
+    aliases:
+    - địa chỉ ảo
+    introduced_in: S19
+  - term: Memory management unit
+    term_vi: Đơn vị quản lý bộ nhớ
+    aliases:
+    - MMU
+    introduced_in: S19
+  - term: Page table
+    term_vi: Bảng trang
+    aliases:
+    - page table
+    introduced_in: S20
+  - term: TLB
+    term_vi: Bộ đệm dịch địa chỉ
+    aliases:
+    - TLB
+    introduced_in: S20
+  - term: Page fault
+    term_vi: Lỗi trang
+    aliases:
+    - page fault
+    introduced_in: S21
+  - term: Thrashing
+    term_vi: Nghiến bộ nhớ
+    aliases:
+    - thrashing
+    introduced_in: S21
+  - term: Resident set size
+    term_vi: Kích thước tập thường trú
+    aliases:
+    - RSS
+    introduced_in: S22
+  - term: Proportional set size
+    term_vi: Kích thước tập tỉ lệ
+    aliases:
+    - PSS
+    introduced_in: S22
+  - term: OOM killer
+    term_vi: Bộ hủy do hết bộ nhớ
+    aliases:
+    - OOM killer
+    introduced_in: S22
+  - term: Allocator
+    term_vi: Bộ cấp phát
+    aliases:
+    - allocator
+    introduced_in: S23
+  - term: Fragmentation
+    term_vi: Phân mảnh
+    aliases:
+    - fragmentation
+    introduced_in: S23
+  - term: Tcache
+    term_vi: Bộ đệm khối nhanh theo luồng
+    aliases:
+    - tcache
+    introduced_in: S24
+  - term: jemalloc
+    term_vi: jemalloc
+    aliases:
+    - jemalloc
+    introduced_in: S24
+  - term: Page cache
+    term_vi: Bộ đệm trang
+    aliases:
+    - page cache
+    introduced_in: S25
+  - term: fsync
+    term_vi: Đồng bộ xuống đĩa
+    aliases:
+    - fsync
+    introduced_in: S25
+  - term: Copy-on-write
+    term_vi: Sao chép khi ghi
+    aliases:
+    - CoW
+    introduced_in: S26
+  - term: Huge page
+    term_vi: Trang lớn
+    aliases:
+    - huge page
+    - THP
+    introduced_in: S27
+  - term: Guard page
+    term_vi: Trang bảo vệ
+    aliases:
+    - guard page
+    introduced_in: S28
+  - term: Blocking I/O
+    term_vi: I/O chặn
+    aliases:
+    - blocking I/O
+    introduced_in: S29
+  - term: Non-blocking I/O
+    term_vi: I/O không chặn
+    aliases:
+    - non-blocking I/O
+    introduced_in: S29
+  - term: EAGAIN
+    term_vi: Lỗi thử lại
+    aliases:
+    - EAGAIN
+    - EWOULDBLOCK
+    introduced_in: S29
+  - term: epoll
+    term_vi: epoll
+    aliases:
+    - epoll
+    introduced_in: S30
+  - term: io_uring
+    term_vi: io_uring
+    aliases:
+    - io_uring
+    introduced_in: S31
+  - term: Zero-copy
+    term_vi: Không sao chép
+    aliases:
+    - zero-copy
+    introduced_in: S31
+  - term: Direct I/O
+    term_vi: I/O trực tiếp
+    aliases:
+    - O_DIRECT
+    introduced_in: S32
+  - term: Durability
+    term_vi: Độ bền vững
+    aliases:
+    - durability
+    introduced_in: S32
+  - term: IOPS
+    term_vi: Số thao tác I/O mỗi giây
+    aliases:
+    - IOPS
+    introduced_in: S33
+  - term: Queue depth
+    term_vi: Độ sâu hàng đợi
+    aliases:
+    - queue depth
+    introduced_in: S33
+  - term: Backpressure
+    term_vi: Áp lực ngược
+    aliases:
+    - backpressure
+    introduced_in: S34
+  - term: C10K
+    term_vi: Bài toán C10K
+    aliases:
+    - C10K
+    introduced_in: S34
+  - term: RAII
+    term_vi: Quản lý tài nguyên theo phạm vi
+    aliases:
+    - RAII
+    introduced_in: S35
+  - term: Reference counting
+    term_vi: Đếm tham chiếu
+    aliases:
+    - refcount
+    introduced_in: S35
+  - term: Memory leak
+    term_vi: Rò rỉ bộ nhớ
+    aliases:
+    - memory leak
+    introduced_in: S36
+  - term: File descriptor leak
+    term_vi: Rò rỉ file descriptor
+    aliases:
+    - fd leak
+    introduced_in: S36
+  - term: Bounded queue
+    term_vi: Hàng đợi hữu hạn
+    aliases:
+    - bounded queue
+    introduced_in: S37
+  - term: Little's law
+    term_vi: Định luật Little
+    aliases:
+    - Little's law
+    introduced_in: S38
+  - term: Utilization
+    term_vi: Hệ số sử dụng
+    aliases:
+    - utilization
+    introduced_in: S38
+  - term: eBPF
+    term_vi: eBPF
+    aliases:
+    - eBPF
+    introduced_in: S39
+  - term: Flame graph
+    term_vi: Đồ thị ngọn lửa
+    aliases:
+    - flame graph
+    introduced_in: S39
+  - term: Root cause
+    term_vi: Nguyên nhân gốc
+    aliases:
+    - root cause
+    introduced_in: S40
+  sections:
+  - section_id: S01
+    task_id: TASK-S03-001
+    questions:
+    - id: Q-S01-01
+      type: definition
+      question: 'Định nghĩa chính xác của process và thread: mô hình thực thi cốt
+        lõi là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S01-02
+      type: mechanism
+      question: Điều gì thực sự được chia sẻ giữa các thread trong cùng một process?
+    - id: Q-S01-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa process và thread:
+        mô hình thực thi cốt lõi?'
+    - id: Q-S01-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của process và thread: mô hình thực thi cốt lõi
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S01-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với process và thread: mô hình thực
+        thi cốt lõi là gì và hậu quả ra sao?'
+    - id: Q-S01-06
+      type: history
+      question: 'Process và thread: mô hình thực thi cốt lõi đã tiến hóa thế nào từ
+        hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S01-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý process và thread: mô hình thực thi cốt
+        lõi khác nhau ở điểm nào?'
+    - id: Q-S01-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong process và thread: mô hình thực thi cốt lõi vẫn
+        còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S01-01
+    - Q-S01-02
+    - Q-S01-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S01.md
+      claims_path: notes/S01.claims.jsonl
+  - section_id: S02
+    task_id: TASK-S03-002
+    questions:
+    - id: Q-S02-01
+      type: definition
+      question: 'Định nghĩa chính xác của vòng đời process: fork, exec, wait, exit
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S02-02
+      type: mechanism
+      question: Điều gì khiến một process đã kết thúc vẫn chiếm tài nguyên?
+    - id: Q-S02-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa vòng đời process:
+        fork, exec, wait, exit?'
+    - id: Q-S02-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của vòng đời process: fork, exec, wait, exit là
+        gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S02-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với vòng đời process: fork, exec, wait,
+        exit là gì và hậu quả ra sao?'
+    - id: Q-S02-06
+      type: history
+      question: 'Vòng đời process: fork, exec, wait, exit đã tiến hóa thế nào từ hệ
+        điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S02-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý vòng đời process: fork, exec, wait, exit
+        khác nhau ở điểm nào?'
+    - id: Q-S02-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong vòng đời process: fork, exec, wait, exit vẫn
+        còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S02-01
+    - Q-S02-02
+    - Q-S02-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S02.md
+      claims_path: notes/S02.claims.jsonl
+  - section_id: S03
+    task_id: TASK-S03-003
+    questions:
+    - id: Q-S03-01
+      type: definition
+      question: 'Định nghĩa chính xác của vòng đời thread: create, join, detach, cancel
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S03-02
+      type: mechanism
+      question: Tài nguyên của một thread được giải phóng khi nào?
+    - id: Q-S03-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa vòng đời thread:
+        create, join, detach, cancel?'
+    - id: Q-S03-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của vòng đời thread: create, join, detach, cancel
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S03-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với vòng đời thread: create, join,
+        detach, cancel là gì và hậu quả ra sao?'
+    - id: Q-S03-06
+      type: history
+      question: 'Vòng đời thread: create, join, detach, cancel đã tiến hóa thế nào
+        từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S03-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý vòng đời thread: create, join, detach,
+        cancel khác nhau ở điểm nào?'
+    - id: Q-S03-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong vòng đời thread: create, join, detach, cancel
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S03-01
+    - Q-S03-02
+    - Q-S03-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S03.md
+      claims_path: notes/S03.claims.jsonl
+  - section_id: S04
+    task_id: TASK-S03-004
+    questions:
+    - id: Q-S04-01
+      type: definition
+      question: 'Định nghĩa chính xác của cấu trúc dữ liệu kernel: pcb, tcb, task_struct
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S04-02
+      type: mechanism
+      question: Kernel lưu trạng thái gì cho mỗi thực thể thực thi?
+    - id: Q-S04-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa cấu trúc dữ liệu
+        kernel: pcb, tcb, task_struct?'
+    - id: Q-S04-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của cấu trúc dữ liệu kernel: pcb, tcb, task_struct
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S04-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với cấu trúc dữ liệu kernel: pcb, tcb,
+        task_struct là gì và hậu quả ra sao?'
+    - id: Q-S04-06
+      type: history
+      question: 'Cấu trúc dữ liệu kernel: PCB, TCB, task_struct đã tiến hóa thế nào
+        từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S04-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý cấu trúc dữ liệu kernel: pcb, tcb, task_struct
+        khác nhau ở điểm nào?'
+    - id: Q-S04-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong cấu trúc dữ liệu kernel: pcb, tcb, task_struct
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S04-01
+    - Q-S04-02
+    - Q-S04-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S04.md
+      claims_path: notes/S04.claims.jsonl
+  - section_id: S05
+    task_id: TASK-S03-005
+    questions:
+    - id: Q-S05-01
+      type: definition
+      question: 'Định nghĩa chính xác của context switch: cơ chế chuyển đổi ngữ cảnh
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S05-02
+      type: mechanism
+      question: Khi nào kernel được phép chuyển ngữ cảnh và nó phải bảo toàn những
+        gì?
+    - id: Q-S05-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa context switch:
+        cơ chế chuyển đổi ngữ cảnh?'
+    - id: Q-S05-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của context switch: cơ chế chuyển đổi ngữ cảnh là
+        gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S05-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với context switch: cơ chế chuyển đổi
+        ngữ cảnh là gì và hậu quả ra sao?'
+    - id: Q-S05-06
+      type: history
+      question: 'Context switch: cơ chế chuyển đổi ngữ cảnh đã tiến hóa thế nào từ
+        hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S05-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý context switch: cơ chế chuyển đổi ngữ
+        cảnh khác nhau ở điểm nào?'
+    - id: Q-S05-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong context switch: cơ chế chuyển đổi ngữ cảnh vẫn
+        còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S05-01
+    - Q-S05-02
+    - Q-S05-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S05.md
+      claims_path: notes/S05.claims.jsonl
+  - section_id: S06
+    task_id: TASK-S03-006
+    questions:
+    - id: Q-S06-01
+      type: definition
+      question: Định nghĩa chính xác của đo chi phí context switch là gì và nó gồm
+        những khái niệm con nào?
+    - id: Q-S06-02
+      type: mechanism
+      question: Làm sao tách chi phí chuyển ngữ cảnh thuần túy khỏi hiệu ứng làm nóng
+        lại cache?
+    - id: Q-S06-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa đo chi phí context
+        switch?
+    - id: Q-S06-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của đo chi phí context switch là gì và khi nào nên
+        chọn bên này thay bên kia?
+    - id: Q-S06-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với đo chi phí context switch là gì
+        và hậu quả ra sao?
+    - id: Q-S06-06
+      type: history
+      question: Đo chi phí context switch đã tiến hóa thế nào từ hệ điều hành đầu
+        tiên đến Linux hiện đại?
+    - id: Q-S06-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý đo chi phí context switch khác nhau ở
+        điểm nào?
+    - id: Q-S06-08
+      type: open_problem
+      question: Vấn đề mở nào trong đo chi phí context switch vẫn còn được tranh luận
+        trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S06-01
+    - Q-S06-02
+    - Q-S06-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S06.md
+      claims_path: notes/S06.claims.jsonl
+  - section_id: S07
+    task_id: TASK-S03-007
+    questions:
+    - id: Q-S07-01
+      type: definition
+      question: 'Định nghĩa chính xác của các chỉ số lập lịch: turnaround, response,
+        fairness là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S07-02
+      type: mechanism
+      question: Vì sao không thể tối ưu đồng thời mọi chỉ số lập lịch?
+    - id: Q-S07-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa các chỉ số lập lịch:
+        turnaround, response, fairness?'
+    - id: Q-S07-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của các chỉ số lập lịch: turnaround, response, fairness
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S07-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với các chỉ số lập lịch: turnaround,
+        response, fairness là gì và hậu quả ra sao?'
+    - id: Q-S07-06
+      type: history
+      question: 'Các chỉ số lập lịch: turnaround, response, fairness đã tiến hóa thế
+        nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S07-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý các chỉ số lập lịch: turnaround, response,
+        fairness khác nhau ở điểm nào?'
+    - id: Q-S07-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong các chỉ số lập lịch: turnaround, response, fairness
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S07-01
+    - Q-S07-02
+    - Q-S07-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S07.md
+      claims_path: notes/S07.claims.jsonl
+  - section_id: S08
+    task_id: TASK-S03-008
+    questions:
+    - id: Q-S08-01
+      type: definition
+      question: 'Định nghĩa chính xác của chính sách lập lịch cổ điển: fcfs, sjf,
+        rr, priority là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S08-02
+      type: mechanism
+      question: Chính sách nào phù hợp với workload nào và cái giá phải trả là gì?
+    - id: Q-S08-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa chính sách lập lịch
+        cổ điển: fcfs, sjf, rr, priority?'
+    - id: Q-S08-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của chính sách lập lịch cổ điển: fcfs, sjf, rr,
+        priority là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S08-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với chính sách lập lịch cổ điển: fcfs,
+        sjf, rr, priority là gì và hậu quả ra sao?'
+    - id: Q-S08-06
+      type: history
+      question: 'Chính sách lập lịch cổ điển: FCFS, SJF, RR, priority đã tiến hóa
+        thế nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S08-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý chính sách lập lịch cổ điển: fcfs, sjf,
+        rr, priority khác nhau ở điểm nào?'
+    - id: Q-S08-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong chính sách lập lịch cổ điển: fcfs, sjf, rr, priority
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S08-01
+    - Q-S08-02
+    - Q-S08-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S08.md
+      claims_path: notes/S08.claims.jsonl
+  - section_id: S09
+    task_id: TASK-S03-009
+    questions:
+    - id: Q-S09-01
+      type: definition
+      question: 'Định nghĩa chính xác của mlfq: đa mức phản hồi là gì và nó gồm những
+        khái niệm con nào?'
+    - id: Q-S09-02
+      type: mechanism
+      question: Làm sao scheduler học được hành vi của job mà không cần biết trước?
+    - id: Q-S09-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa mlfq: đa mức phản
+        hồi?'
+    - id: Q-S09-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của mlfq: đa mức phản hồi là gì và khi nào nên chọn
+        bên này thay bên kia?'
+    - id: Q-S09-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với mlfq: đa mức phản hồi là gì và
+        hậu quả ra sao?'
+    - id: Q-S09-06
+      type: history
+      question: 'MLFQ: đa mức phản hồi đã tiến hóa thế nào từ hệ điều hành đầu tiên
+        đến Linux hiện đại?'
+    - id: Q-S09-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý mlfq: đa mức phản hồi khác nhau ở điểm
+        nào?'
+    - id: Q-S09-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong mlfq: đa mức phản hồi vẫn còn được tranh luận
+        trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S09-01
+    - Q-S09-02
+    - Q-S09-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S09.md
+      claims_path: notes/S09.claims.jsonl
+  - section_id: S10
+    task_id: TASK-S03-010
+    questions:
+    - id: Q-S10-01
+      type: definition
+      question: 'Định nghĩa chính xác của lập lịch trên linux: cfs và eevdf là gì
+        và nó gồm những khái niệm con nào?'
+    - id: Q-S10-02
+      type: mechanism
+      question: Làm sao scheduler công bằng mà vẫn đáp ứng độ trễ cho tác vụ tương
+        tác?
+    - id: Q-S10-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa lập lịch trên linux:
+        cfs và eevdf?'
+    - id: Q-S10-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của lập lịch trên linux: cfs và eevdf là gì và khi
+        nào nên chọn bên này thay bên kia?'
+    - id: Q-S10-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với lập lịch trên linux: cfs và eevdf
+        là gì và hậu quả ra sao?'
+    - id: Q-S10-06
+      type: history
+      question: 'Lập lịch trên Linux: CFS và EEVDF đã tiến hóa thế nào từ hệ điều
+        hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S10-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý lập lịch trên linux: cfs và eevdf khác
+        nhau ở điểm nào?'
+    - id: Q-S10-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong lập lịch trên linux: cfs và eevdf vẫn còn được
+        tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S10-01
+    - Q-S10-02
+    - Q-S10-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S10.md
+      claims_path: notes/S10.claims.jsonl
+  - section_id: S11
+    task_id: TASK-S03-011
+    questions:
+    - id: Q-S11-01
+      type: definition
+      question: 'Định nghĩa chính xác của lập lịch đa nhân: load balancing, affinity,
+        numa là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S11-02
+      type: mechanism
+      question: Làm sao giữ các nhân bận đều mà không phá hỏng locality?
+    - id: Q-S11-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa lập lịch đa nhân:
+        load balancing, affinity, numa?'
+    - id: Q-S11-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của lập lịch đa nhân: load balancing, affinity,
+        numa là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S11-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với lập lịch đa nhân: load balancing,
+        affinity, numa là gì và hậu quả ra sao?'
+    - id: Q-S11-06
+      type: history
+      question: 'Lập lịch đa nhân: load balancing, affinity, NUMA đã tiến hóa thế
+        nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S11-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý lập lịch đa nhân: load balancing, affinity,
+        numa khác nhau ở điểm nào?'
+    - id: Q-S11-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong lập lịch đa nhân: load balancing, affinity, numa
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S11-01
+    - Q-S11-02
+    - Q-S11-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S11.md
+      claims_path: notes/S11.claims.jsonl
+  - section_id: S12
+    task_id: TASK-S03-012
+    questions:
+    - id: Q-S12-01
+      type: definition
+      question: Định nghĩa chính xác của lập lịch thời gian thực, priority inversion,
+        starvation là gì và nó gồm những khái niệm con nào?
+    - id: Q-S12-02
+      type: mechanism
+      question: Vì sao tác vụ ưu tiên cao có thể bị chặn bởi tác vụ ưu tiên thấp?
+    - id: Q-S12-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa lập lịch thời gian
+        thực, priority inversion, starvation?
+    - id: Q-S12-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của lập lịch thời gian thực, priority inversion,
+        starvation là gì và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S12-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với lập lịch thời gian thực, priority
+        inversion, starvation là gì và hậu quả ra sao?
+    - id: Q-S12-06
+      type: history
+      question: Lập lịch thời gian thực, priority inversion, starvation đã tiến hóa
+        thế nào từ hệ điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S12-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý lập lịch thời gian thực, priority inversion,
+        starvation khác nhau ở điểm nào?
+    - id: Q-S12-08
+      type: open_problem
+      question: Vấn đề mở nào trong lập lịch thời gian thực, priority inversion, starvation
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S12-01
+    - Q-S12-02
+    - Q-S12-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S12.md
+      claims_path: notes/S12.claims.jsonl
+  - section_id: S13
+    task_id: TASK-S03-013
+    questions:
+    - id: Q-S13-01
+      type: definition
+      question: Định nghĩa chính xác của race condition, critical section, atomicity
+        là gì và nó gồm những khái niệm con nào?
+    - id: Q-S13-02
+      type: mechanism
+      question: Vì sao một dòng lệnh C có thể không phải một thao tác nguyên tử?
+    - id: Q-S13-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa race condition, critical
+        section, atomicity?
+    - id: Q-S13-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của race condition, critical section, atomicity là
+        gì và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S13-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với race condition, critical section,
+        atomicity là gì và hậu quả ra sao?
+    - id: Q-S13-06
+      type: history
+      question: Race condition, critical section, atomicity đã tiến hóa thế nào từ
+        hệ điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S13-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý race condition, critical section, atomicity
+        khác nhau ở điểm nào?
+    - id: Q-S13-08
+      type: open_problem
+      question: Vấn đề mở nào trong race condition, critical section, atomicity vẫn
+        còn được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S13-01
+    - Q-S13-02
+    - Q-S13-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S13.md
+      claims_path: notes/S13.claims.jsonl
+  - section_id: S14
+    task_id: TASK-S03-014
+    questions:
+    - id: Q-S14-01
+      type: definition
+      question: Định nghĩa chính xác của mutex, spinlock, futex là gì và nó gồm những
+        khái niệm con nào?
+    - id: Q-S14-02
+      type: mechanism
+      question: Khi nào nên quay vòng chờ khóa thay vì ngủ?
+    - id: Q-S14-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa mutex, spinlock,
+        futex?
+    - id: Q-S14-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của mutex, spinlock, futex là gì và khi nào nên chọn
+        bên này thay bên kia?
+    - id: Q-S14-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với mutex, spinlock, futex là gì và
+        hậu quả ra sao?
+    - id: Q-S14-06
+      type: history
+      question: Mutex, spinlock, futex đã tiến hóa thế nào từ hệ điều hành đầu tiên
+        đến Linux hiện đại?
+    - id: Q-S14-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý mutex, spinlock, futex khác nhau ở điểm
+        nào?
+    - id: Q-S14-08
+      type: open_problem
+      question: Vấn đề mở nào trong mutex, spinlock, futex vẫn còn được tranh luận
+        trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S14-01
+    - Q-S14-02
+    - Q-S14-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S14.md
+      claims_path: notes/S14.claims.jsonl
+  - section_id: S15
+    task_id: TASK-S03-015
+    questions:
+    - id: Q-S15-01
+      type: definition
+      question: Định nghĩa chính xác của condition variable, semaphore, monitor, rw
+        lock là gì và nó gồm những khái niệm con nào?
+    - id: Q-S15-02
+      type: mechanism
+      question: Công cụ đồng bộ nào diễn đạt bài toán của bạn rõ ràng nhất?
+    - id: Q-S15-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa condition variable,
+        semaphore, monitor, rw lock?
+    - id: Q-S15-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của condition variable, semaphore, monitor, rw lock
+        là gì và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S15-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với condition variable, semaphore, monitor,
+        rw lock là gì và hậu quả ra sao?
+    - id: Q-S15-06
+      type: history
+      question: Condition variable, semaphore, monitor, RW lock đã tiến hóa thế nào
+        từ hệ điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S15-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý condition variable, semaphore, monitor,
+        rw lock khác nhau ở điểm nào?
+    - id: Q-S15-08
+      type: open_problem
+      question: Vấn đề mở nào trong condition variable, semaphore, monitor, rw lock
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S15-01
+    - Q-S15-02
+    - Q-S15-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S15.md
+      claims_path: notes/S15.claims.jsonl
+  - section_id: S16
+    task_id: TASK-S03-016
+    questions:
+    - id: Q-S16-01
+      type: definition
+      question: Định nghĩa chính xác của deadlock, livelock, starvation là gì và nó
+        gồm những khái niệm con nào?
+    - id: Q-S16-02
+      type: mechanism
+      question: Làm sao phân biệt một hệ treo do deadlock với một hệ vẫn chạy nhưng
+        không tiến triển?
+    - id: Q-S16-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa deadlock, livelock,
+        starvation?
+    - id: Q-S16-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của deadlock, livelock, starvation là gì và khi nào
+        nên chọn bên này thay bên kia?
+    - id: Q-S16-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với deadlock, livelock, starvation là
+        gì và hậu quả ra sao?
+    - id: Q-S16-06
+      type: history
+      question: Deadlock, livelock, starvation đã tiến hóa thế nào từ hệ điều hành
+        đầu tiên đến Linux hiện đại?
+    - id: Q-S16-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý deadlock, livelock, starvation khác nhau
+        ở điểm nào?
+    - id: Q-S16-08
+      type: open_problem
+      question: Vấn đề mở nào trong deadlock, livelock, starvation vẫn còn được tranh
+        luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S16-01
+    - Q-S16-02
+    - Q-S16-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S16.md
+      claims_path: notes/S16.claims.jsonl
+  - section_id: S17
+    task_id: TASK-S03-017
+    questions:
+    - id: Q-S17-01
+      type: definition
+      question: Định nghĩa chính xác của atomics, memory model, lock-free cơ bản là
+        gì và nó gồm những khái niệm con nào?
+    - id: Q-S17-02
+      type: mechanism
+      question: Vì sao compiler và CPU có thể đảo thứ tự hai thao tác bộ nhớ?
+    - id: Q-S17-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa atomics, memory model,
+        lock-free cơ bản?
+    - id: Q-S17-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của atomics, memory model, lock-free cơ bản là gì
+        và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S17-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với atomics, memory model, lock-free
+        cơ bản là gì và hậu quả ra sao?
+    - id: Q-S17-06
+      type: history
+      question: Atomics, memory model, lock-free cơ bản đã tiến hóa thế nào từ hệ
+        điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S17-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý atomics, memory model, lock-free cơ bản
+        khác nhau ở điểm nào?
+    - id: Q-S17-08
+      type: open_problem
+      question: Vấn đề mở nào trong atomics, memory model, lock-free cơ bản vẫn còn
+        được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S17-01
+    - Q-S17-02
+    - Q-S17-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S17.md
+      claims_path: notes/S17.claims.jsonl
+  - section_id: S18
+    task_id: TASK-S03-018
+    questions:
+    - id: Q-S18-01
+      type: definition
+      question: 'Định nghĩa chính xác của tranh chấp khóa: convoy, thundering herd,
+        false sharing là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S18-02
+      type: mechanism
+      question: Vì sao thêm thread lại làm hệ chậm đi khi khóa trở thành điểm hội
+        tụ?
+    - id: Q-S18-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa tranh chấp khóa:
+        convoy, thundering herd, false sharing?'
+    - id: Q-S18-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của tranh chấp khóa: convoy, thundering herd, false
+        sharing là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S18-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với tranh chấp khóa: convoy, thundering
+        herd, false sharing là gì và hậu quả ra sao?'
+    - id: Q-S18-06
+      type: history
+      question: 'Tranh chấp khóa: convoy, thundering herd, false sharing đã tiến hóa
+        thế nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S18-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý tranh chấp khóa: convoy, thundering herd,
+        false sharing khác nhau ở điểm nào?'
+    - id: Q-S18-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong tranh chấp khóa: convoy, thundering herd, false
+        sharing vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S18-01
+    - Q-S18-02
+    - Q-S18-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S18.md
+      claims_path: notes/S18.claims.jsonl
+  - section_id: S19
+    task_id: TASK-S03-019
+    questions:
+    - id: Q-S19-01
+      type: definition
+      question: Định nghĩa chính xác của không gian địa chỉ ảo và mmu là gì và nó
+        gồm những khái niệm con nào?
+    - id: Q-S19-02
+      type: mechanism
+      question: Vì sao chương trình không cần biết mình nằm ở đâu trong RAM?
+    - id: Q-S19-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa không gian địa chỉ
+        ảo và mmu?
+    - id: Q-S19-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của không gian địa chỉ ảo và mmu là gì và khi nào
+        nên chọn bên này thay bên kia?
+    - id: Q-S19-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với không gian địa chỉ ảo và mmu là
+        gì và hậu quả ra sao?
+    - id: Q-S19-06
+      type: history
+      question: Không gian địa chỉ ảo và MMU đã tiến hóa thế nào từ hệ điều hành đầu
+        tiên đến Linux hiện đại?
+    - id: Q-S19-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý không gian địa chỉ ảo và mmu khác nhau
+        ở điểm nào?
+    - id: Q-S19-08
+      type: open_problem
+      question: Vấn đề mở nào trong không gian địa chỉ ảo và mmu vẫn còn được tranh
+        luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S19-01
+    - Q-S19-02
+    - Q-S19-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S19.md
+      claims_path: notes/S19.claims.jsonl
+  - section_id: S20
+    task_id: TASK-S03-020
+    questions:
+    - id: Q-S20-01
+      type: definition
+      question: Định nghĩa chính xác của paging, page table nhiều cấp, tlb là gì và
+        nó gồm những khái niệm con nào?
+    - id: Q-S20-02
+      type: mechanism
+      question: Vì sao dịch địa chỉ không làm chậm mọi truy cập bộ nhớ?
+    - id: Q-S20-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa paging, page table
+        nhiều cấp, tlb?
+    - id: Q-S20-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của paging, page table nhiều cấp, tlb là gì và khi
+        nào nên chọn bên này thay bên kia?
+    - id: Q-S20-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với paging, page table nhiều cấp, tlb
+        là gì và hậu quả ra sao?
+    - id: Q-S20-06
+      type: history
+      question: Paging, page table nhiều cấp, TLB đã tiến hóa thế nào từ hệ điều hành
+        đầu tiên đến Linux hiện đại?
+    - id: Q-S20-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý paging, page table nhiều cấp, tlb khác
+        nhau ở điểm nào?
+    - id: Q-S20-08
+      type: open_problem
+      question: Vấn đề mở nào trong paging, page table nhiều cấp, tlb vẫn còn được
+        tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S20-01
+    - Q-S20-02
+    - Q-S20-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S20.md
+      claims_path: notes/S20.claims.jsonl
+  - section_id: S21
+    task_id: TASK-S03-021
+    questions:
+    - id: Q-S21-01
+      type: definition
+      question: Định nghĩa chính xác của page fault, demand paging, swap, thrashing
+        là gì và nó gồm những khái niệm con nào?
+    - id: Q-S21-02
+      type: mechanism
+      question: Điều gì xảy ra khi working set lớn hơn bộ nhớ vật lý?
+    - id: Q-S21-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa page fault, demand
+        paging, swap, thrashing?
+    - id: Q-S21-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của page fault, demand paging, swap, thrashing là
+        gì và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S21-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với page fault, demand paging, swap,
+        thrashing là gì và hậu quả ra sao?
+    - id: Q-S21-06
+      type: history
+      question: Page fault, demand paging, swap, thrashing đã tiến hóa thế nào từ
+        hệ điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S21-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý page fault, demand paging, swap, thrashing
+        khác nhau ở điểm nào?
+    - id: Q-S21-08
+      type: open_problem
+      question: Vấn đề mở nào trong page fault, demand paging, swap, thrashing vẫn
+        còn được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S21-01
+    - Q-S21-02
+    - Q-S21-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S21.md
+      claims_path: notes/S21.claims.jsonl
+  - section_id: S22
+    task_id: TASK-S03-022
+    questions:
+    - id: Q-S22-01
+      type: definition
+      question: Định nghĩa chính xác của working set, rss/pss/uss, memory pressure,
+        oom là gì và nó gồm những khái niệm con nào?
+    - id: Q-S22-02
+      type: mechanism
+      question: Vì sao tổng RSS của các process thường lớn hơn RAM thực tế?
+    - id: Q-S22-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa working set, rss/pss/uss,
+        memory pressure, oom?
+    - id: Q-S22-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của working set, rss/pss/uss, memory pressure, oom
+        là gì và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S22-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với working set, rss/pss/uss, memory
+        pressure, oom là gì và hậu quả ra sao?
+    - id: Q-S22-06
+      type: history
+      question: Working set, RSS/PSS/USS, memory pressure, OOM đã tiến hóa thế nào
+        từ hệ điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S22-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý working set, rss/pss/uss, memory pressure,
+        oom khác nhau ở điểm nào?
+    - id: Q-S22-08
+      type: open_problem
+      question: Vấn đề mở nào trong working set, rss/pss/uss, memory pressure, oom
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S22-01
+    - Q-S22-02
+    - Q-S22-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S22.md
+      claims_path: notes/S22.claims.jsonl
+  - section_id: S23
+    task_id: TASK-S03-023
+    questions:
+    - id: Q-S23-01
+      type: definition
+      question: 'Định nghĩa chính xác của allocator: malloc/free, arena, slab, fragmentation
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S23-02
+      type: mechanism
+      question: Vì sao free() không trả bộ nhớ về hệ điều hành?
+    - id: Q-S23-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa allocator: malloc/free,
+        arena, slab, fragmentation?'
+    - id: Q-S23-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của allocator: malloc/free, arena, slab, fragmentation
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S23-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với allocator: malloc/free, arena,
+        slab, fragmentation là gì và hậu quả ra sao?'
+    - id: Q-S23-06
+      type: history
+      question: 'Allocator: malloc/free, arena, slab, fragmentation đã tiến hóa thế
+        nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S23-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý allocator: malloc/free, arena, slab,
+        fragmentation khác nhau ở điểm nào?'
+    - id: Q-S23-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong allocator: malloc/free, arena, slab, fragmentation
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S23-01
+    - Q-S23-02
+    - Q-S23-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S23.md
+      claims_path: notes/S23.claims.jsonl
+  - section_id: S24
+    task_id: TASK-S03-024
+    questions:
+    - id: Q-S24-01
+      type: definition
+      question: 'Định nghĩa chính xác của heap internals: metadata, tcache, jemalloc
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S24-02
+      type: mechanism
+      question: Metadata của heap ảnh hưởng gì đến dung lượng thực và bảo mật?
+    - id: Q-S24-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa heap internals:
+        metadata, tcache, jemalloc?'
+    - id: Q-S24-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của heap internals: metadata, tcache, jemalloc là
+        gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S24-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với heap internals: metadata, tcache,
+        jemalloc là gì và hậu quả ra sao?'
+    - id: Q-S24-06
+      type: history
+      question: 'Heap internals: metadata, tcache, jemalloc đã tiến hóa thế nào từ
+        hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S24-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý heap internals: metadata, tcache, jemalloc
+        khác nhau ở điểm nào?'
+    - id: Q-S24-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong heap internals: metadata, tcache, jemalloc vẫn
+        còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S24-01
+    - Q-S24-02
+    - Q-S24-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S24.md
+      claims_path: notes/S24.claims.jsonl
+  - section_id: S25
+    task_id: TASK-S03-025
+    questions:
+    - id: Q-S25-01
+      type: definition
+      question: Định nghĩa chính xác của mmap, page cache, dirty writeback, fsync
+        là gì và nó gồm những khái niệm con nào?
+    - id: Q-S25-02
+      type: mechanism
+      question: Khi write() trả về, dữ liệu đã thực sự nằm trên đĩa chưa?
+    - id: Q-S25-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa mmap, page cache,
+        dirty writeback, fsync?
+    - id: Q-S25-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của mmap, page cache, dirty writeback, fsync là gì
+        và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S25-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với mmap, page cache, dirty writeback,
+        fsync là gì và hậu quả ra sao?
+    - id: Q-S25-06
+      type: history
+      question: mmap, page cache, dirty writeback, fsync đã tiến hóa thế nào từ hệ
+        điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S25-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý mmap, page cache, dirty writeback, fsync
+        khác nhau ở điểm nào?
+    - id: Q-S25-08
+      type: open_problem
+      question: Vấn đề mở nào trong mmap, page cache, dirty writeback, fsync vẫn còn
+        được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S25-01
+    - Q-S25-02
+    - Q-S25-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S25.md
+      claims_path: notes/S25.claims.jsonl
+  - section_id: S26
+    task_id: TASK-S03-026
+    questions:
+    - id: Q-S26-01
+      type: definition
+      question: Định nghĩa chính xác của copy-on-write và bộ nhớ sau fork là gì và
+        nó gồm những khái niệm con nào?
+    - id: Q-S26-02
+      type: mechanism
+      question: Vì sao fork() gần như tức thời dù process có thể dùng hàng gigabyte?
+    - id: Q-S26-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa copy-on-write và
+        bộ nhớ sau fork?
+    - id: Q-S26-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của copy-on-write và bộ nhớ sau fork là gì và khi
+        nào nên chọn bên này thay bên kia?
+    - id: Q-S26-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với copy-on-write và bộ nhớ sau fork
+        là gì và hậu quả ra sao?
+    - id: Q-S26-06
+      type: history
+      question: Copy-on-write và bộ nhớ sau fork đã tiến hóa thế nào từ hệ điều hành
+        đầu tiên đến Linux hiện đại?
+    - id: Q-S26-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý copy-on-write và bộ nhớ sau fork khác
+        nhau ở điểm nào?
+    - id: Q-S26-08
+      type: open_problem
+      question: Vấn đề mở nào trong copy-on-write và bộ nhớ sau fork vẫn còn được
+        tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S26-01
+    - Q-S26-02
+    - Q-S26-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S26.md
+      claims_path: notes/S26.claims.jsonl
+  - section_id: S27
+    task_id: TASK-S03-027
+    questions:
+    - id: Q-S27-01
+      type: definition
+      question: Định nghĩa chính xác của huge pages, thp và chính sách numa là gì
+        và nó gồm những khái niệm con nào?
+    - id: Q-S27-02
+      type: mechanism
+      question: Khi nào trang lớn tăng tốc và khi nào nó phản tác dụng?
+    - id: Q-S27-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa huge pages, thp và
+        chính sách numa?
+    - id: Q-S27-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của huge pages, thp và chính sách numa là gì và khi
+        nào nên chọn bên này thay bên kia?
+    - id: Q-S27-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với huge pages, thp và chính sách numa
+        là gì và hậu quả ra sao?
+    - id: Q-S27-06
+      type: history
+      question: Huge pages, THP và chính sách NUMA đã tiến hóa thế nào từ hệ điều
+        hành đầu tiên đến Linux hiện đại?
+    - id: Q-S27-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý huge pages, thp và chính sách numa khác
+        nhau ở điểm nào?
+    - id: Q-S27-08
+      type: open_problem
+      question: Vấn đề mở nào trong huge pages, thp và chính sách numa vẫn còn được
+        tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S27-01
+    - Q-S27-02
+    - Q-S27-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S27.md
+      claims_path: notes/S27.claims.jsonl
+  - section_id: S28
+    task_id: TASK-S03-028
+    questions:
+    - id: Q-S28-01
+      type: definition
+      question: Định nghĩa chính xác của stack, guard page và tràn stack là gì và
+        nó gồm những khái niệm con nào?
+    - id: Q-S28-02
+      type: mechanism
+      question: Điều gì chặn một stack frame vô tình ghi đè vùng nhớ khác?
+    - id: Q-S28-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa stack, guard page
+        và tràn stack?
+    - id: Q-S28-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của stack, guard page và tràn stack là gì và khi
+        nào nên chọn bên này thay bên kia?
+    - id: Q-S28-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với stack, guard page và tràn stack
+        là gì và hậu quả ra sao?
+    - id: Q-S28-06
+      type: history
+      question: Stack, guard page và tràn stack đã tiến hóa thế nào từ hệ điều hành
+        đầu tiên đến Linux hiện đại?
+    - id: Q-S28-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý stack, guard page và tràn stack khác nhau
+        ở điểm nào?
+    - id: Q-S28-08
+      type: open_problem
+      question: Vấn đề mở nào trong stack, guard page và tràn stack vẫn còn được tranh
+        luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S28-01
+    - Q-S28-02
+    - Q-S28-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S28.md
+      claims_path: notes/S28.claims.jsonl
+  - section_id: S29
+    task_id: TASK-S03-029
+    questions:
+    - id: Q-S29-01
+      type: definition
+      question: Định nghĩa chính xác của blocking vs non-blocking i/o là gì và nó
+        gồm những khái niệm con nào?
+    - id: Q-S29-02
+      type: mechanism
+      question: Điều gì xảy ra với thread gọi read() khi dữ liệu chưa sẵn sàng?
+    - id: Q-S29-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa blocking vs non-blocking
+        i/o?
+    - id: Q-S29-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của blocking vs non-blocking i/o là gì và khi nào
+        nên chọn bên này thay bên kia?
+    - id: Q-S29-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với blocking vs non-blocking i/o là
+        gì và hậu quả ra sao?
+    - id: Q-S29-06
+      type: history
+      question: Blocking vs non-blocking I/O đã tiến hóa thế nào từ hệ điều hành đầu
+        tiên đến Linux hiện đại?
+    - id: Q-S29-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý blocking vs non-blocking i/o khác nhau
+        ở điểm nào?
+    - id: Q-S29-08
+      type: open_problem
+      question: Vấn đề mở nào trong blocking vs non-blocking i/o vẫn còn được tranh
+        luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S29-01
+    - Q-S29-02
+    - Q-S29-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S29.md
+      claims_path: notes/S29.claims.jsonl
+  - section_id: S30
+    task_id: TASK-S03-030
+    questions:
+    - id: Q-S30-01
+      type: definition
+      question: 'Định nghĩa chính xác của readiness: select, poll, epoll, kqueue là
+        gì và nó gồm những khái niệm con nào?'
+    - id: Q-S30-02
+      type: mechanism
+      question: Vì sao epoll mở rộng tốt hơn select khi số descriptor tăng?
+    - id: Q-S30-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa readiness: select,
+        poll, epoll, kqueue?'
+    - id: Q-S30-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của readiness: select, poll, epoll, kqueue là gì
+        và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S30-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với readiness: select, poll, epoll,
+        kqueue là gì và hậu quả ra sao?'
+    - id: Q-S30-06
+      type: history
+      question: 'Readiness: select, poll, epoll, kqueue đã tiến hóa thế nào từ hệ
+        điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S30-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý readiness: select, poll, epoll, kqueue
+        khác nhau ở điểm nào?'
+    - id: Q-S30-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong readiness: select, poll, epoll, kqueue vẫn còn
+        được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S30-01
+    - Q-S30-02
+    - Q-S30-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S30.md
+      claims_path: notes/S30.claims.jsonl
+  - section_id: S31
+    task_id: TASK-S03-031
+    questions:
+    - id: Q-S31-01
+      type: definition
+      question: Định nghĩa chính xác của io_uring, aio và zero-copy là gì và nó gồm
+        những khái niệm con nào?
+    - id: Q-S31-02
+      type: mechanism
+      question: Vì sao readiness-based I/O vẫn chưa đủ cho thiết bị lưu trữ tốc độ
+        cao?
+    - id: Q-S31-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa io_uring, aio và
+        zero-copy?
+    - id: Q-S31-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của io_uring, aio và zero-copy là gì và khi nào nên
+        chọn bên này thay bên kia?
+    - id: Q-S31-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với io_uring, aio và zero-copy là gì
+        và hậu quả ra sao?
+    - id: Q-S31-06
+      type: history
+      question: io_uring, AIO và zero-copy đã tiến hóa thế nào từ hệ điều hành đầu
+        tiên đến Linux hiện đại?
+    - id: Q-S31-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý io_uring, aio và zero-copy khác nhau ở
+        điểm nào?
+    - id: Q-S31-08
+      type: open_problem
+      question: Vấn đề mở nào trong io_uring, aio và zero-copy vẫn còn được tranh
+        luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S31-01
+    - Q-S31-02
+    - Q-S31-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S31.md
+      claims_path: notes/S31.claims.jsonl
+  - section_id: S32
+    task_id: TASK-S03-032
+    questions:
+    - id: Q-S32-01
+      type: definition
+      question: 'Định nghĩa chính xác của buffering: page cache, direct i/o, durability
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S32-02
+      type: mechanism
+      question: Khi nào nên bỏ page cache để đọc ghi trực tiếp thiết bị?
+    - id: Q-S32-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa buffering: page
+        cache, direct i/o, durability?'
+    - id: Q-S32-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của buffering: page cache, direct i/o, durability
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S32-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với buffering: page cache, direct i/o,
+        durability là gì và hậu quả ra sao?'
+    - id: Q-S32-06
+      type: history
+      question: 'Buffering: page cache, direct I/O, durability đã tiến hóa thế nào
+        từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S32-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý buffering: page cache, direct i/o, durability
+        khác nhau ở điểm nào?'
+    - id: Q-S32-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong buffering: page cache, direct i/o, durability
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S32-01
+    - Q-S32-02
+    - Q-S32-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S32.md
+      claims_path: notes/S32.claims.jsonl
+  - section_id: S33
+    task_id: TASK-S03-033
+    questions:
+    - id: Q-S33-01
+      type: definition
+      question: 'Định nghĩa chính xác của thiết bị lưu trữ: hdd, ssd, queue depth,
+        latency là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S33-02
+      type: mechanism
+      question: Vì sao SSD cần nhiều I/O song song để đạt thông lượng tối đa?
+    - id: Q-S33-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa thiết bị lưu trữ:
+        hdd, ssd, queue depth, latency?'
+    - id: Q-S33-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của thiết bị lưu trữ: hdd, ssd, queue depth, latency
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S33-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với thiết bị lưu trữ: hdd, ssd, queue
+        depth, latency là gì và hậu quả ra sao?'
+    - id: Q-S33-06
+      type: history
+      question: 'Thiết bị lưu trữ: HDD, SSD, queue depth, latency đã tiến hóa thế
+        nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S33-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý thiết bị lưu trữ: hdd, ssd, queue depth,
+        latency khác nhau ở điểm nào?'
+    - id: Q-S33-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong thiết bị lưu trữ: hdd, ssd, queue depth, latency
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S33-01
+    - Q-S33-02
+    - Q-S33-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S33.md
+      claims_path: notes/S33.claims.jsonl
+  - section_id: S34
+    task_id: TASK-S03-034
+    questions:
+    - id: Q-S34-01
+      type: definition
+      question: 'Định nghĩa chính xác của mạng: socket buffer, backpressure, c10k
+        là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S34-02
+      type: mechanism
+      question: Vì sao mô hình thread-per-request sụp đổ ở hàng chục nghìn kết nối?
+    - id: Q-S34-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa mạng: socket buffer,
+        backpressure, c10k?'
+    - id: Q-S34-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của mạng: socket buffer, backpressure, c10k là gì
+        và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S34-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với mạng: socket buffer, backpressure,
+        c10k là gì và hậu quả ra sao?'
+    - id: Q-S34-06
+      type: history
+      question: 'Mạng: socket buffer, backpressure, C10K đã tiến hóa thế nào từ hệ
+        điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S34-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý mạng: socket buffer, backpressure, c10k
+        khác nhau ở điểm nào?'
+    - id: Q-S34-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong mạng: socket buffer, backpressure, c10k vẫn còn
+        được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S34-01
+    - Q-S34-02
+    - Q-S34-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S34.md
+      claims_path: notes/S34.claims.jsonl
+  - section_id: S35
+    task_id: TASK-S03-035
+    questions:
+    - id: Q-S35-01
+      type: definition
+      question: 'Định nghĩa chính xác của vòng đời tài nguyên: acquire/release, raii,
+        refcount là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S35-02
+      type: mechanism
+      question: Làm sao đảm bảo tài nguyên được trả trên cả đường lỗi lẫn đường thành
+        công?
+    - id: Q-S35-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa vòng đời tài nguyên:
+        acquire/release, raii, refcount?'
+    - id: Q-S35-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của vòng đời tài nguyên: acquire/release, raii,
+        refcount là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S35-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với vòng đời tài nguyên: acquire/release,
+        raii, refcount là gì và hậu quả ra sao?'
+    - id: Q-S35-06
+      type: history
+      question: 'Vòng đời tài nguyên: acquire/release, RAII, refcount đã tiến hóa
+        thế nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S35-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý vòng đời tài nguyên: acquire/release,
+        raii, refcount khác nhau ở điểm nào?'
+    - id: Q-S35-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong vòng đời tài nguyên: acquire/release, raii, refcount
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S35-01
+    - Q-S35-02
+    - Q-S35-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S35.md
+      claims_path: notes/S35.claims.jsonl
+  - section_id: S36
+    task_id: TASK-S03-036
+    questions:
+    - id: Q-S36-01
+      type: definition
+      question: Định nghĩa chính xác của phát hiện rò rỉ bộ nhớ và file descriptor
+        là gì và nó gồm những khái niệm con nào?
+    - id: Q-S36-02
+      type: mechanism
+      question: Làm sao phân biệt rò rỉ thật với phình bộ nhớ do allocator giữ lại?
+    - id: Q-S36-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa phát hiện rò rỉ bộ
+        nhớ và file descriptor?
+    - id: Q-S36-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của phát hiện rò rỉ bộ nhớ và file descriptor là
+        gì và khi nào nên chọn bên này thay bên kia?
+    - id: Q-S36-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với phát hiện rò rỉ bộ nhớ và file descriptor
+        là gì và hậu quả ra sao?
+    - id: Q-S36-06
+      type: history
+      question: Phát hiện rò rỉ bộ nhớ và file descriptor đã tiến hóa thế nào từ hệ
+        điều hành đầu tiên đến Linux hiện đại?
+    - id: Q-S36-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý phát hiện rò rỉ bộ nhớ và file descriptor
+        khác nhau ở điểm nào?
+    - id: Q-S36-08
+      type: open_problem
+      question: Vấn đề mở nào trong phát hiện rò rỉ bộ nhớ và file descriptor vẫn
+        còn được tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S36-01
+    - Q-S36-02
+    - Q-S36-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S36.md
+      claims_path: notes/S36.claims.jsonl
+  - section_id: S37
+    task_id: TASK-S03-037
+    questions:
+    - id: Q-S37-01
+      type: definition
+      question: Định nghĩa chính xác của pool, bounded queue và backpressure là gì
+        và nó gồm những khái niệm con nào?
+    - id: Q-S37-02
+      type: mechanism
+      question: Vì sao hàng đợi không giới hạn thường che giấu thay vì giải quyết
+        quá tải?
+    - id: Q-S37-03
+      type: example
+      question: Ví dụ thực tế có số liệu hoặc trace nào minh họa pool, bounded queue
+        và backpressure?
+    - id: Q-S37-04
+      type: tradeoff
+      question: Đánh đổi cốt lõi của pool, bounded queue và backpressure là gì và
+        khi nào nên chọn bên này thay bên kia?
+    - id: Q-S37-05
+      type: pitfall
+      question: Sai lầm phổ biến khi làm việc với pool, bounded queue và backpressure
+        là gì và hậu quả ra sao?
+    - id: Q-S37-06
+      type: history
+      question: Pool, bounded queue và backpressure đã tiến hóa thế nào từ hệ điều
+        hành đầu tiên đến Linux hiện đại?
+    - id: Q-S37-07
+      type: comparison
+      question: Linux, Windows và BSD xử lý pool, bounded queue và backpressure khác
+        nhau ở điểm nào?
+    - id: Q-S37-08
+      type: open_problem
+      question: Vấn đề mở nào trong pool, bounded queue và backpressure vẫn còn được
+        tranh luận trong nghiên cứu hệ điều hành?
+    key_questions:
+    - Q-S37-01
+    - Q-S37-02
+    - Q-S37-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S37.md
+      claims_path: notes/S37.claims.jsonl
+  - section_id: S38
+    task_id: TASK-S03-038
+    questions:
+    - id: Q-S38-01
+      type: definition
+      question: 'Định nghĩa chính xác của queueing theory: little''s law, utilization,
+        bottleneck là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S38-02
+      type: mechanism
+      question: Vì sao độ trễ tăng phi tuyến khi hệ tiến gần công suất tối đa?
+    - id: Q-S38-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa queueing theory:
+        little''s law, utilization, bottleneck?'
+    - id: Q-S38-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của queueing theory: little''s law, utilization,
+        bottleneck là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S38-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với queueing theory: little''s law,
+        utilization, bottleneck là gì và hậu quả ra sao?'
+    - id: Q-S38-06
+      type: history
+      question: 'Queueing theory: Little''s law, utilization, bottleneck đã tiến hóa
+        thế nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S38-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý queueing theory: little''s law, utilization,
+        bottleneck khác nhau ở điểm nào?'
+    - id: Q-S38-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong queueing theory: little''s law, utilization,
+        bottleneck vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S38-01
+    - Q-S38-02
+    - Q-S38-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S38.md
+      claims_path: notes/S38.claims.jsonl
+  - section_id: S39
+    task_id: TASK-S03-039
+    questions:
+    - id: Q-S39-01
+      type: definition
+      question: 'Định nghĩa chính xác của observability: perf, ebpf, vmstat, flame
+        graph là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S39-02
+      type: mechanism
+      question: Chỉ số nào chỉ ra nghẽn đang nằm ở CPU, bộ nhớ, I/O hay khóa?
+    - id: Q-S39-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa observability: perf,
+        ebpf, vmstat, flame graph?'
+    - id: Q-S39-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của observability: perf, ebpf, vmstat, flame graph
+        là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S39-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với observability: perf, ebpf, vmstat,
+        flame graph là gì và hậu quả ra sao?'
+    - id: Q-S39-06
+      type: history
+      question: 'Observability: perf, eBPF, vmstat, flame graph đã tiến hóa thế nào
+        từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S39-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý observability: perf, ebpf, vmstat, flame
+        graph khác nhau ở điểm nào?'
+    - id: Q-S39-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong observability: perf, ebpf, vmstat, flame graph
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S39-01
+    - Q-S39-02
+    - Q-S39-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S39.md
+      claims_path: notes/S39.claims.jsonl
+  - section_id: S40
+    task_id: TASK-S03-040
+    questions:
+    - id: Q-S40-01
+      type: definition
+      question: 'Định nghĩa chính xác của case study tổng hợp: rò rỉ và nghẽn khi
+        tải tăng là gì và nó gồm những khái niệm con nào?'
+    - id: Q-S40-02
+      type: mechanism
+      question: Làm sao tách nguyên nhân gốc khỏi triệu chứng khi độ trễ tăng dần
+        theo thời gian chạy?
+    - id: Q-S40-03
+      type: example
+      question: 'Ví dụ thực tế có số liệu hoặc trace nào minh họa case study tổng
+        hợp: rò rỉ và nghẽn khi tải tăng?'
+    - id: Q-S40-04
+      type: tradeoff
+      question: 'Đánh đổi cốt lõi của case study tổng hợp: rò rỉ và nghẽn khi tải
+        tăng là gì và khi nào nên chọn bên này thay bên kia?'
+    - id: Q-S40-05
+      type: pitfall
+      question: 'Sai lầm phổ biến khi làm việc với case study tổng hợp: rò rỉ và nghẽn
+        khi tải tăng là gì và hậu quả ra sao?'
+    - id: Q-S40-06
+      type: history
+      question: 'Case study tổng hợp: rò rỉ và nghẽn khi tải tăng đã tiến hóa thế
+        nào từ hệ điều hành đầu tiên đến Linux hiện đại?'
+    - id: Q-S40-07
+      type: comparison
+      question: 'Linux, Windows và BSD xử lý case study tổng hợp: rò rỉ và nghẽn khi
+        tải tăng khác nhau ở điểm nào?'
+    - id: Q-S40-08
+      type: open_problem
+      question: 'Vấn đề mở nào trong case study tổng hợp: rò rỉ và nghẽn khi tải tăng
+        vẫn còn được tranh luận trong nghiên cứu hệ điều hành?'
+    key_questions:
+    - Q-S40-01
+    - Q-S40-02
+    - Q-S40-05
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 20
+      fetches: 20
+    output:
+      notes_path: notes/S40.md
+      claims_path: notes/S40.claims.jsonl

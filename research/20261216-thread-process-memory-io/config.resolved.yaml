@@ -1,0 +1,67 @@
+run_id: 20261216-thread-process-memory-io
+spec_version: '1.1'
+framework_version: 1.0.0
+resolved_at: '2026-12-15T17:49:04+00:00'
+params:
+  budget:
+    max_searches: 1000
+    max_fetches: 1000
+    max_parallel: 10
+    time_limit_min: 420
+  citation_style: numeric
+  depth_level: 4
+  gap_fill_max_iterations: 3
+  goal: understand
+  human_gates:
+  - outline
+  - final
+  in_scope: []
+  language: vi
+  learner_level: intermediate
+  max_sections:
+  - 40
+  - 60
+  min_sources_per_claim: 2
+  out_of_scope: []
+  output_format: md
+  output_profile: report
+  preset: expert
+  prior_knowledge: []
+  recency_window_years: null
+  research_questions_per_section:
+  - 8
+  - 10
+  seed_sources: []
+  source_tiers_allowed:
+  - T1
+  - T2
+  - T3
+  sources_per_section_min: 12
+  study_aids:
+  - glossary
+  - self_check
+  style: intuition_first
+  topic: Thread, process, RAM/disk, CPU scheduling, context switch, virtual memory,
+    I/O blocking vs non-blocking, quản lý bộ nhớ và vòng đời tài nguyên (rò rỉ, nghẽn
+    khi tải tăng)
+  verification_rounds: 2
+  words_per_section:
+  - 1800
+  - 2500
+budget_pools:
+  s1_reserved:
+    searches: 10
+    fetches: 10
+  section_work:
+    searches: 800
+    fetches: 800
+  gap_fill_reserve:
+    searches: 190
+    fetches: 190
+warnings:
+- 'C-04: in_scope rỗng: đã tự bật G1 (outline)'
+gates:
+  G0: 'off'
+  G1: 'on'
+  G2: 'on'
+config_hash: sha256:17d8198857bf295c24e9431d42915a8c594f3ba426f6263568a170f4df7675d8

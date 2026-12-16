@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "S31": {
+      "scores": {"terminology": 4, "reasoning": 4, "examples": 4, "intuition": 5, "coherence": 5, "economy": 4},
+      "notes": "terminology: IPC (inter-process) không được định nghĩa. reasoning/examples: 'hơn 60 I/O op mỗi syscall' không tái lập được từ 1.000 request / 79 lần io_uring_enter nêu trong chính đoạn đó. economy: ràng buộc sendfile/splice lặp ở Cơ chế, Phân tích, Điểm nghẽn và Điều chỉnh nhận thức."
+    },
+    "S32": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 4, "economy": 4},
+      "notes": "coherence/economy: khối 'Cơ chế chi tiết' đặt sau toàn bộ 'Phân tích chi tiết', không có câu nối, nhắc lại đúng các câu hỏi outline đã được trả lời sâu ở trên. terminology: kswapd/reclaim/coherency dùng mà chưa định nghĩa."
+    },
+    "S33": {
+      "scores": {"terminology": 4, "reasoning": 4, "examples": 5, "intuition": 5, "coherence": 5, "economy": 4},
+      "notes": "reasoning: từ một benchmark RocksDB-ZNS suy ra 'phần lớn khoảng cách hiệu năng nằm ở interface chứ không ở chip nhớ' là kết luận quá rộng. terminology: FTL, ZNS, over-provisioning không được mở rộng. economy: O_DIRECT/durability (nội dung S32) lặp ở mục Đo đạc, Điểm nghẽn và Điều chỉnh nhận thức."
+    },
+    "S34": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 4, "economy": 4},
+      "notes": "coherence/economy: 'Phân tích chi tiết' đứng trước 'Cơ chế chi tiết'; khối Cơ chế sau đó là bản tóm tắt lặp lại. terminology: Nagle được nhắc mà không giải thích, SO_REUSEPORT chỉ ngầm hiểu."
+    },
+    "S35": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 4, "economy": 4},
+      "notes": "terminology: COM, SBRM, deferred reference counting không được mở rộng. coherence/economy: 'Cơ chế chi tiết' nằm sau bảng, không câu nối, tóm tắt lại ba mục đã phân tích."
+    },
+    "S36": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 4, "economy": 4},
+      "notes": "coherence: 'Cơ chế chi tiết' nằm cuối chương, sau cả 'Điều chỉnh nhận thức'. economy: khối cuối lặp lại toàn bộ mạch phân tích. terminology: UMDH không mở rộng; still reachable được định nghĩa muộn."
+    },
+    "S37": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 4, "economy": 4},
+      "notes": "coherence/economy: 'Cơ chế chi tiết' ở cuối, sau 'Điều chỉnh nhận thức', lặp lại ba câu hỏi đã trả lời. terminology: load shedding và QoS metrics không được định nghĩa."
+    },
+    "S38": {
+      "scores": {"terminology": 4, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 5, "economy": 4},
+      "notes": "terminology: Ca²/Cs² và AQM dùng mà không định nghĩa. economy: khối 'Cơ chế chi tiết' tóm tắt lại phần Phân tích trước bảng. coherence đạt: các mục nối bằng câu chuyển tường minh."
+    },
+    "S39": {
+      "scores": {"terminology": 5, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 5, "economy": 4},
+      "notes": "economy: khối 'Cơ chế chi tiết' sau Phân tích là bản tóm tắt lặp; các tiêu chí còn lại đạt mức tốt."
+    },
+    "S40": {
+      "scores": {"terminology": 5, "reasoning": 5, "examples": 5, "intuition": 5, "coherence": 5, "economy": 4},
+      "notes": "economy: 'Tóm tắt điều hành' của chương trùng nguyên văn phần front matter. Vai trò synthesis đúng: khuyến nghị chia theo Ngay lập tức/Ngắn hạn/Dài hạn và bám phát hiện."
+    }
+  }
+}

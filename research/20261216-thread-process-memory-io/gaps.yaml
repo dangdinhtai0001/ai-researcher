@@ -1,0 +1,37 @@
+gaps:
+- id: G-S18-201
+  section: S18
+  type: low_confidence
+  detail: C-S18-018 vẫn < 0.8 sau gap-fill (0.6)
+  iteration: 2
+  status: open
+- id: G-S18-202
+  section: S18
+  type: low_confidence
+  detail: C-S18-023 vẫn < 0.8 sau gap-fill (0.6)
+  iteration: 2
+  status: open
+- id: G-S24-201
+  section: S24
+  type: low_confidence
+  detail: C-S24-001 vẫn < 0.8 sau gap-fill (0.7)
+  iteration: 2
+  status: open
+- id: G-S24-202
+  section: S24
+  type: low_confidence
+  detail: C-S24-002 vẫn < 0.8 sau gap-fill (0.7)
+  iteration: 2
+  status: open
+- id: G-S24-203
+  section: S24
+  type: low_confidence
+  detail: C-S24-004 vẫn < 0.8 sau gap-fill (0.7)
+  iteration: 2
+  status: open
+- id: G-S24-204
+  section: S24
+  type: low_confidence
+  detail: C-S24-046 vẫn < 0.8 sau gap-fill (0.6)
+  iteration: 2
+  status: open

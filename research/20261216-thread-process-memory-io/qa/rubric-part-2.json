@@ -1,0 +1,114 @@
+{
+  "sections": {
+    "S11": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 4,
+        "examples": 4,
+        "intuition": 4,
+        "coherence": 4,
+        "economy": 4
+      },
+      "notes": "Mạch affinity → balancer → work stealing → NUMA rõ, ví dụ ghim CPU 14,75/11,52/7,89 s có phản chứng. Kéo xuống 4: 'SMT', 'PTE' không giải thích; số liệu NUMA kernel 3.7 chỉ T3/confidence 0,5; khối 'Cơ chế chi tiết' lặp lại phần phân tích sau đó."
+    },
+    "S12": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "Kịch bản H/M/L → chờ vô hạn → PI cắt phần vô hạn → starvation tách khỏi inversion rất chặt; Mars Pathfinder có số liệu 8 Hz/0,125 s và <18 giờ tái hiện. 4 ở thuật ngữ (WCET/EDF/CBS/pi_waiters/deboost không giải thích) và kinh tế (ca Pathfinder kể lại ở 'Cơ chế chi tiết')."
+    },
+    "S13": {
+      "scores": {
+        "terminology": 5,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "Định nghĩa chặt (critical section, safety/liveness, data race qua happens-before) và lập luận counter++ → lost update → atomicity ≠ ordering → khóa đúng phạm vi. Ví dụ Silberschatz 5→4 tốt nhưng ngắn; con số 4 thread × 10^6 chưa xác minh (một nguồn T3); recap lặp ba câu trả lời."
+    },
+    "S14": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "Ba câu hỏi outline dẫn đúng ba mục; đánh đổi spin/ngủ, midpath optimistic spinning và FUTEX_WAIT compare-and-block được lý giải rõ. Số benchmark 10/55 ms, 5/6–7 ms đều là blog T3 chưa xác minh; 'mmap_sem', 'TASK_UNINTERRUPTIBLE' không giải thích; 'Cơ chế chi tiết' đặt sau kết luận nên lặp."
+    },
+    "S15": {
+      "scores": {
+        "terminology": 5,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "Mỗi primitive gắn một bất biến (cv luôn kèm mutex, semaphore nhớ sự kiện, monitor tự động hóa khóa, RW lock đổi chính sách); trace ./a.out 2 3 vs 2 1 có kết luận, bounded buffer Java tăng độ khó. Kinh tế 4 vì 'Cơ chế chi tiết' cuối chương nhắc lại ba câu trả lời; các đoạn lịch sử khá dày."
+    },
+    "S16": {
+      "scores": {
+        "terminology": 3,
+        "reasoning": 4,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 4,
+        "economy": 4
+      },
+      "notes": "Thuật ngữ 3: heading hứa 'Bốn điều kiện Coffman' nhưng bốn điều kiện không được liệt kê ở bất kỳ đâu, cũng không dẫn chương khác, nên bước Coffman bị bỏ ngỏ; coherence vì thế 4. Bù lại ví dụ mạnh (PostgreSQL ABBA, triết gia, Mars Pathfinder) và mạch prevention/avoidance/detection/ostrich rõ; bảng phân biệt deadlock/livelock/starvation hữu ích."
+    },
+    "S17": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "CAS chỉ bảo đảm atomicity cục bộ, acquire/release chặn đúng cặp reorder và phải ghép cặp, lock-free ≠ wait-free – mạch lập luận sát. Trace Dekker 1/6600 vòng và mutex ARM <20 000 000 là ví dụ có kết luận dù một nguồn T3. 4 ở thuật ngữ/kinh tế: coherence order, StoreLoad chỉ giải thích gián tiếp; recap cuối lặp."
+    },
+    "S18": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "Ba hiện tượng tách theo tầng (handoff/scheduler, wake policy, coherence) và bảng chẩn đoán trả lời đúng câu hỏi nhánh; số đo Go/M2, Windows CE có phân tích. 'HITM', 'LLC' không giải thích; 'Cơ chế chi tiết' đầu chương trùng phần phân tích chi tiết."
+    },
+    "S19": {
+      "scores": {
+        "terminology": 5,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "Thuật ngữ tốt nhất nhóm: page table/TLB/page fault đều cross-ref S20/S21 ngay lần đầu; ba câu hỏi nhánh (thời điểm dịch, cô lập, cùng địa chỉ ảo) được trả lời rồi mở rộng. Ví dụ 4: 'mỗi bảng ... phủ 128 TB' chưa chính xác (PGD 512 mục phủ 256 TB; 128 TB là nửa user) và nhiều số liệu T3 chưa xác minh."
+    },
+    "S20": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "Hai nửa câu trả lời (TLB hit-rate, bảng trang thưa) được triển khai và quay lại ở bảng ba trạng thái; huge page được khoanh đúng phạm vi TLB và dẫn S27. Số đo 2,4–2,9/14/50–300 ns và shootdown chỉ từ một nguồn T3 chưa xác minh; 'mTHP', 'folio' dùng mà chưa giải thích."
+    }
+  }
+}

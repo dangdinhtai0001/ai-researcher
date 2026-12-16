@@ -1,0 +1,708 @@
+{
+  "run_id": "20261216-thread-process-memory-io",
+  "reviewed_at": "2026-12-16T07:53:51+00:00",
+  "summary": {
+    "gates_total": 14,
+    "pass": 13,
+    "fail": 0,
+    "error": 0,
+    "skipped": 1,
+    "chapters_scored": 40
+  },
+  "qg12": {
+    "average": 4.5,
+    "min_chapter": 3.0,
+    "status": "pass",
+    "sections": {
+      "S01": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: CFS và futex xuất hiện trước khi được giải thích (đoạn LinuxThreads/NPTL và đoạn CFS mô hình hóa CPU lý tưởng). Kinh tế: khối Cơ chế chi tiết lặp lại đúng ba câu hỏi đã trả lời trong Phân tích. Ví dụ: không có số đo tạo/switch thread–process, chương tự ghi nhận. Chung: Tóm tắt điều hành của báo cáo chỉ bám S40 nên không nêu luận điểm mà các nhánh S01–S10 trả lời."
+      },
+      "S02": {
+        "average": 4.33,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: RSS, VMA, MMU chưa được mở rộng (mục Chi phí sinh process, mục Lịch sử). Kinh tế: khối Cơ chế tóm tắt lại fork/exec/wait đã phân tích. Mạnh: chuỗi fork–exec–exit–wait trả lời trực tiếp câu hỏi tài nguyên nào còn lại; các số spawn đều kèm điều kiện đo."
+      },
+      "S03": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thứ tự khối khác các chương khác: Cơ chế chi tiết đứng trước Phân tích chi tiết, và phần sau nhắc lại join/detach/stack/cancel nên mạch đọc bị lặp. TSD không được mở rộng. Trace worker là ví dụ giả định, chưa có số đo."
+      },
+      "S04": {
+        "average": 4.33,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: slab, pahole, CSpace/VSpace không được giải thích. Mạnh: kích thước task_struct 7168 byte và phép kiểm 16KB × 1 triệu thread = 16GB là bằng chứng định lượng kiểm được; mọi con số chưa xác minh đều được gắn nhãn."
+      },
+      "S05": {
+        "average": 4.17,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 4,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: PTI/KPTI, PCID, lmbench/hbench chưa mở rộng. Mạch: khối Cơ chế chi tiết đặt cuối chương, sau cả Điều chỉnh nhận thức. Số đo hiện đại 1,2–1,5µs chỉ từ một nguồn T3 và đã được cảnh báo."
+      },
+      "S06": {
+        "average": 4.17,
+        "min": 3.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 3
+        },
+        "notes": "Kinh tế 3: Cơ chế chi tiết (working set, baseline) được triển khai lại gần nguyên vẹn ở Phân tích chi tiết; hai khối còn đảo thứ tự so với template. vDSO, SMT không mở rộng. Mạnh: mọi con số đều kèm định nghĩa đo và cảnh báo ngoại suy."
+      },
+      "S07": {
+        "average": 4.17,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: SRTF, EEVDF, util_min/util_max chưa mở rộng. Ví dụ lag A/B/C trùng với S10 và được nêu lại ở đó. Đánh đổi quantum lặp ở cả Cơ chế, Phân tích và Điểm nghẽn."
+      },
+      "S08": {
+        "average": 4.33,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: STCF/SRTF, Gantt chưa mở rộng. Khối Cơ chế cuối chương chỉ tóm tắt lại ba chính sách. Mạnh: bốn chính sách được so trên cùng khuôn định nghĩa–workload–số liệu–cái giá, có bound (n−1)q kiểm được."
+      },
+      "S09": {
+        "average": 4.33,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: ts_dptbl và sched_ext chỉ được giải thích thoáng. Toàn bộ trace mlfq.py chưa xác minh (một nguồn T3). Mạnh: mỗi luật được đọc như một giả thuyết, và ở đâu giả thuyết bị phá thì cơ chế bảo vệ tương ứng xuất hiện."
+      },
+      "S10": {
+        "average": 4.33,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ: RSDL không mở rộng. Kinh tế: khối Cơ chế lặp vruntime/lag/weight rồi Phân tích giải thích lại; ví dụ lag A/B/C đã xuất hiện ở S07. Mạnh: ví dụ lag có phép tính kiểm được và phản chứng nếu A chạy tiếp."
+      },
+      "S11": {
+        "average": 4.0,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 4,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Mạch affinity → balancer → work stealing → NUMA rõ, ví dụ ghim CPU 14,75/11,52/7,89 s có phản chứng. Kéo xuống 4: 'SMT', 'PTE' không giải thích; số liệu NUMA kernel 3.7 chỉ T3/confidence 0,5; khối 'Cơ chế chi tiết' lặp lại phần phân tích sau đó."
+      },
+      "S12": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "Kịch bản H/M/L → chờ vô hạn → PI cắt phần vô hạn → starvation tách khỏi inversion rất chặt; Mars Pathfinder có số liệu 8 Hz/0,125 s và <18 giờ tái hiện. 4 ở thuật ngữ (WCET/EDF/CBS/pi_waiters/deboost không giải thích) và kinh tế (ca Pathfinder kể lại ở 'Cơ chế chi tiết')."
+      },
+      "S13": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 5,
+          "reasoning": 5,
+          "examples": 4,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "Định nghĩa chặt (critical section, safety/liveness, data race qua happens-before) và lập luận counter++ → lost update → atomicity ≠ ordering → khóa đúng phạm vi. Ví dụ Silberschatz 5→4 tốt nhưng ngắn; con số 4 thread × 10^6 chưa xác minh (một nguồn T3); recap lặp ba câu trả lời."
+      },
+      "S14": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 4,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "Ba câu hỏi outline dẫn đúng ba mục; đánh đổi spin/ngủ, midpath optimistic spinning và FUTEX_WAIT compare-and-block được lý giải rõ. Số benchmark 10/55 ms, 5/6–7 ms đều là blog T3 chưa xác minh; 'mmap_sem', 'TASK_UNINTERRUPTIBLE' không giải thích; 'Cơ chế chi tiết' đặt sau kết luận nên lặp."
+      },
+      "S15": {
+        "average": 4.83,
+        "min": 4.0,
+        "scores": {
+          "terminology": 5,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "Mỗi primitive gắn một bất biến (cv luôn kèm mutex, semaphore nhớ sự kiện, monitor tự động hóa khóa, RW lock đổi chính sách); trace ./a.out 2 3 vs 2 1 có kết luận, bounded buffer Java tăng độ khó. Kinh tế 4 vì 'Cơ chế chi tiết' cuối chương nhắc lại ba câu trả lời; các đoạn lịch sử khá dày."
+      },
+      "S16": {
+        "average": 4.17,
+        "min": 3.0,
+        "scores": {
+          "terminology": 3,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ 3: heading hứa 'Bốn điều kiện Coffman' nhưng bốn điều kiện không được liệt kê ở bất kỳ đâu, cũng không dẫn chương khác, nên bước Coffman bị bỏ ngỏ; coherence vì thế 4. Bù lại ví dụ mạnh (PostgreSQL ABBA, triết gia, Mars Pathfinder) và mạch prevention/avoidance/detection/ostrich rõ; bảng phân biệt deadlock/livelock/starvation hữu ích."
+      },
+      "S17": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "CAS chỉ bảo đảm atomicity cục bộ, acquire/release chặn đúng cặp reorder và phải ghép cặp, lock-free ≠ wait-free – mạch lập luận sát. Trace Dekker 1/6600 vòng và mutex ARM <20 000 000 là ví dụ có kết luận dù một nguồn T3. 4 ở thuật ngữ/kinh tế: coherence order, StoreLoad chỉ giải thích gián tiếp; recap cuối lặp."
+      },
+      "S18": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "Ba hiện tượng tách theo tầng (handoff/scheduler, wake policy, coherence) và bảng chẩn đoán trả lời đúng câu hỏi nhánh; số đo Go/M2, Windows CE có phân tích. 'HITM', 'LLC' không giải thích; 'Cơ chế chi tiết' đầu chương trùng phần phân tích chi tiết."
+      },
+      "S19": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 5,
+          "reasoning": 5,
+          "examples": 4,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "Thuật ngữ tốt nhất nhóm: page table/TLB/page fault đều cross-ref S20/S21 ngay lần đầu; ba câu hỏi nhánh (thời điểm dịch, cô lập, cùng địa chỉ ảo) được trả lời rồi mở rộng. Ví dụ 4: 'mỗi bảng ... phủ 128 TB' chưa chính xác (PGD 512 mục phủ 256 TB; 128 TB là nửa user) và nhiều số liệu T3 chưa xác minh."
+      },
+      "S20": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 4,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "Hai nửa câu trả lời (TLB hit-rate, bảng trang thưa) được triển khai và quay lại ở bảng ba trạng thái; huge page được khoanh đúng phạm vi TLB và dẫn S27. Số đo 2,4–2,9/14/50–300 ns và shootdown chỉ từ một nguồn T3 chưa xác minh; 'mTHP', 'folio' dùng mà chưa giải thích."
+      },
+      "S21": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: PSI và MGLRU dùng mà không mở rộng. Kinh tế: mục 'Cơ chế chi tiết' đặt sau 'Điều chỉnh nhận thức' lặp lại ba bước đã phân tích. Mạnh: EAT 110 ns suy ra đúng, Belady 9 vs 10 fault là phản chứng tốt, vòng thrashing được giải thích như phản hồi dương."
+      },
+      "S22": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: PSI, THP không mở rộng. Kinh tế: định nghĩa PSI full và MemAvailable lặp giữa 'Cơ chế chi tiết' và 'Phân tích chi tiết'. Mạnh: ví dụ 100 MB thư viện chia 10 process (10 MB PSS mỗi bên, tổng 1 GB RSS) kèm phản chứng 100 process → 10 GB RSS vs 100 MB vật lý."
+      },
+      "S23": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: LFH và Robson bound không được giải thích. Kinh tế: 'Cơ chế chi tiết' cuối chương lặp lại ba mục phân tích. Mạnh: bảng bốn họ allocator, chuỗi free-list→fragmentation→arena/slab, các bẫy realloc/overcommit/false sharing."
+      },
+      "S24": {
+        "average": 4.83,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 5
+        },
+        "notes": "KT: MTE, ASLR không mở rộng. Kinh tế tốt vì 'Cơ chế chi tiết' đứng trước và phần phân tích thêm nội dung mới (mmap threshold, safe-linking, debug). Mạnh: header 16 byte, usable size, size class 100→112, xác suất 15/16."
+      },
+      "S25": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: DAX không mở rộng. Kinh tế: 'Cơ chế chi tiết' lặp ba câu hỏi đầu của 'Phân tích chi tiết'; đoạn lịch sử API hơi dài. Mạnh: mạch write→page cache→writeback→fsync→msync, bảng theo điểm dừng dữ liệu, cảnh báo fsync lỗi bị xóa."
+      },
+      "S26": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: KSM, PTE không mở rộng. Kinh tế: 'Cơ chế chi tiết' cuối chương lặp ba bước. Mạnh: ẩn dụ 'món nợ' được cơ chế trả lời đầy đủ; ví dụ page table 3356→5432 kB kèm phản chứng 'nếu child exec ngay'; phần fork đa thread rất rõ."
+      },
+      "S27": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: NUMA không mở rộng dù nằm ở tiêu đề và dùng xuyên chương. Kinh tế: con số 512× TLB và tỉ lệ mTHP thất bại 90% lặp ở cả 'Cơ chế' lẫn 'Phân tích'. Mạnh: bảng năm cơ chế trang lớn, phân biệt THP/mTHP/hugetlbfs, bẫy policy NUMA không hồi tố."
+      },
+      "S28": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: VLA không mở rộng. Kinh tế: 'Cơ chế chi tiết' cuối chương lặp ba bước. Mạnh: mạch guard page→Stack Clash→stack sizing; ví dụ độ sâu 8179/16.367 và 1000 thread × 8 MiB = 8 GiB; số liệu T3 được đánh dấu chưa xác minh đúng chỗ."
+      },
+      "S29": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: C10K không được giải thích trong chương. Kinh tế: mục completion/io_uring khá dài, chạm nội dung S31 và một phần lặp lại trong 'Cơ chế'. Mạnh: bảng ba nơi đặt trạng thái chờ, quy tắc drain EAGAIN với ví dụ pipe 2 kB/1 kB, phân biệt EAGAIN với EOF."
+      },
+      "S30": {
+        "average": 4.83,
+        "min": 4.0,
+        "scores": {
+          "terminology": 5,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "KT: đủ (fd_set, pollfd, interest/ready list, LT/ET, kevent, C10K). Kinh tế: 'Cơ chế chi tiết' đầu chương bị lặp phần lớn ở 'Phân tích chi tiết' (quy tắc ET và ví dụ pipe 2 kB xuất hiện hai lần). Mạnh: bảng bốn API cùng bộ tiêu chí, thí nghiệm 16k process, nối về S18/S34."
+      },
+      "S31": {
+        "average": 4.33,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 4,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "terminology: IPC (inter-process) không được định nghĩa. reasoning/examples: 'hơn 60 I/O op mỗi syscall' không tái lập được từ 1.000 request / 79 lần io_uring_enter nêu trong chính đoạn đó. economy: ràng buộc sendfile/splice lặp ở Cơ chế, Phân tích, Điểm nghẽn và Điều chỉnh nhận thức."
+      },
+      "S32": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "coherence/economy: khối 'Cơ chế chi tiết' đặt sau toàn bộ 'Phân tích chi tiết', không có câu nối, nhắc lại đúng các câu hỏi outline đã được trả lời sâu ở trên. terminology: kswapd/reclaim/coherency dùng mà chưa định nghĩa."
+      },
+      "S33": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 4,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "reasoning: từ một benchmark RocksDB-ZNS suy ra 'phần lớn khoảng cách hiệu năng nằm ở interface chứ không ở chip nhớ' là kết luận quá rộng. terminology: FTL, ZNS, over-provisioning không được mở rộng. economy: O_DIRECT/durability (nội dung S32) lặp ở mục Đo đạc, Điểm nghẽn và Điều chỉnh nhận thức."
+      },
+      "S34": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "coherence/economy: 'Phân tích chi tiết' đứng trước 'Cơ chế chi tiết'; khối Cơ chế sau đó là bản tóm tắt lặp lại. terminology: Nagle được nhắc mà không giải thích, SO_REUSEPORT chỉ ngầm hiểu."
+      },
+      "S35": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "terminology: COM, SBRM, deferred reference counting không được mở rộng. coherence/economy: 'Cơ chế chi tiết' nằm sau bảng, không câu nối, tóm tắt lại ba mục đã phân tích."
+      },
+      "S36": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "coherence: 'Cơ chế chi tiết' nằm cuối chương, sau cả 'Điều chỉnh nhận thức'. economy: khối cuối lặp lại toàn bộ mạch phân tích. terminology: UMDH không mở rộng; still reachable được định nghĩa muộn."
+      },
+      "S37": {
+        "average": 4.5,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 4,
+          "economy": 4
+        },
+        "notes": "coherence/economy: 'Cơ chế chi tiết' ở cuối, sau 'Điều chỉnh nhận thức', lặp lại ba câu hỏi đã trả lời. terminology: load shedding và QoS metrics không được định nghĩa."
+      },
+      "S38": {
+        "average": 4.67,
+        "min": 4.0,
+        "scores": {
+          "terminology": 4,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "terminology: Ca²/Cs² và AQM dùng mà không định nghĩa. economy: khối 'Cơ chế chi tiết' tóm tắt lại phần Phân tích trước bảng. coherence đạt: các mục nối bằng câu chuyển tường minh."
+      },
+      "S39": {
+        "average": 4.83,
+        "min": 4.0,
+        "scores": {
+          "terminology": 5,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "economy: khối 'Cơ chế chi tiết' sau Phân tích là bản tóm tắt lặp; các tiêu chí còn lại đạt mức tốt."
+      },
+      "S40": {
+        "average": 4.83,
+        "min": 4.0,
+        "scores": {
+          "terminology": 5,
+          "reasoning": 5,
+          "examples": 5,
+          "intuition": 5,
+          "coherence": 5,
+          "economy": 4
+        },
+        "notes": "economy: 'Tóm tắt điều hành' của chương trùng nguyên văn phần front matter. Vai trò synthesis đúng: khuyến nghị chia theo Ngay lập tức/Ngắn hạn/Dài hạn và bám phát hiện."
+      }
+    }
+  },
+  "gates": [
+    {
+      "id": "QG-01",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "100% in_scope được ánh xạ",
+      "measured": "0/0",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-02",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "0 chu trình; 0 forward reference",
+      "measured": "cycle=False; topo_violations=0; forward_refs=0",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-05",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "100% key >= 0.8 hoặc nhãn; <= 5% nhãn",
+      "measured": "350/350 đạt; 1.7% nhãn",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-06",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": ">= 2 domain gốc; >= 1 T1/T2",
+      "measured": "40/40 chương đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-08",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "mỗi chương trong [min x 0.9, max x 1.1]",
+      "measured": "40/40 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-09",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% chương đủ mục PHẢI theo block-policy",
+      "measured": "40/40 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-10",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "0 trích > 15 từ; <= 2% tổng từ",
+      "measured": "0 vi phạm",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-13",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% thành phần bắt buộc theo depth_level",
+      "measured": "40/40 chương đạt cấu trúc",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Heuristic cấu trúc; Reviewer xác nhận ngữ nghĩa",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-14",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% citation truy vết được (subset; fidelity mẫu do Critic/Reviewer)",
+      "measured": "0 citation không truy vết",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Phần mẫu câu không nguồn cần LLM",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-03",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": ">= 95% đoạn có citation; 100% key",
+      "measured": "2683/2683 citation hợp lệ; 0 key claim không được trích (qa/citation-report.json)",
+      "evidence": "qa/citation-report.json",
+      "routed_to": [],
+      "reason": "Cần mẫu LLM để xác định đoạn chứa claim",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-04",
+      "scope": "run",
+      "status": "pass",
+      "threshold": ">= 98% URL 2xx; 100% citation có trong 99-sources",
+      "measured": "489/494 URL 2xx (99.0%) sau khi đo lại có giãn cách; 5 URL còn lỗi: 4 x HTTP 403 (bot-block) + 1 lỗi SSL",
+      "evidence": "qa/citation-report-urls.json, qa/url-recheck.json",
+      "routed_to": [],
+      "reason": "Lần đo đầu 89.9% do rate-limit (41 x 429) và bot-block; đo lại chậm xác nhận các URL còn sống",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-07",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "0 mâu thuẫn mở không nêu",
+      "measured": "0 conflicted claims; 7 mâu thuẫn biểu kiến đã resolved",
+      "evidence": "gaps.yaml",
+      "routed_to": [],
+      "reason": "Cần Reviewer đánh giá cách trình bày",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-11",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "100% chương áp dụng đạt ngưỡng tự kiểm tra",
+      "measured": "presence đã kiểm bởi QG-09",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Report profile không có khối Tự kiểm tra; không áp dụng (presence đã kiểm bởi QG-09)",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-12",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "trung bình >= 4.0; không chương < 3",
+      "measured": "trung bình 4.5; thấp nhất 3.0",
+      "evidence": "qa/rubric.json",
+      "routed_to": []
+    }
+  ],
+  "routing": [],
+  "status": "pass"
+}

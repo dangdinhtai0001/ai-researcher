@@ -1,0 +1,217 @@
+{
+  "http://www.kegel.com/c10k.html": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://cacm.acm.org/research/the-tail-at-scale/": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://cljdoc.org/d/io.vinarytree/libdictenstein-clojure/4.0.0-rc.5/doc/io-uring-vs-mmap-benchmark-results": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://dev.mysql.com/doc/refman/8.0/en/innodb-deadlocks.html": {
+    "status": 403,
+    "error": null,
+    "attempts": 1
+  },
+  "https://developers.redhat.com/articles/2023/04/12/why-you-should-use-iouring-network-io": {
+    "status": 403,
+    "error": null,
+    "attempts": 1
+  },
+  "https://developers.redhat.com/blog/2013/08/15/c-cpp11-parallelism": {
+    "status": 403,
+    "error": null,
+    "attempts": 1
+  },
+  "https://developers.redhat.com/blog/2017/03/02/malloc-internals-and-you": {
+    "status": 403,
+    "error": null,
+    "attempts": 1
+  },
+  "https://lwn.net/Articles/10710/": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://lwn.net/Articles/10747/": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://lwn.net/Articles/1076018": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://lwn.net/Articles/1100271": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://lwn.net/Articles/230501": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://lwn.net/Articles/253361/": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://lwn.net/Articles/317814": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/360699/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/379748": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/423584": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/457667": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/457667/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/523065": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/552904/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/606925": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/676737": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/717293/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/725832/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/726580/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/727703/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/735275/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/741878": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/752063/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/752093": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/752621": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/759781/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/776703/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/816854": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/865092/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/86859": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/887842/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/894859/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/895870/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/908268": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/925371": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/925371/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/934114/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/969062": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/969062/": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/974826": {
+    "status": 200,
+    "error": null
+  },
+  "https://lwn.net/Articles/998783/": {
+    "status": 200,
+    "error": null
+  },
+  "https://www.kegel.com/c10k.html": {
+    "status": 200,
+    "error": null,
+    "attempts": 1
+  },
+  "https://zte.magtechjournal.com/EN/10.12142/ZTECOM.202402009": {
+    "status": null,
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)>",
+    "attempts": 2
+  }
+}

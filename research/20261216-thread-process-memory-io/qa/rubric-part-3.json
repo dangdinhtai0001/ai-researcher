@@ -1,0 +1,114 @@
+{
+  "sections": {
+    "S21": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: PSI và MGLRU dùng mà không mở rộng. Kinh tế: mục 'Cơ chế chi tiết' đặt sau 'Điều chỉnh nhận thức' lặp lại ba bước đã phân tích. Mạnh: EAT 110 ns suy ra đúng, Belady 9 vs 10 fault là phản chứng tốt, vòng thrashing được giải thích như phản hồi dương."
+    },
+    "S22": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: PSI, THP không mở rộng. Kinh tế: định nghĩa PSI full và MemAvailable lặp giữa 'Cơ chế chi tiết' và 'Phân tích chi tiết'. Mạnh: ví dụ 100 MB thư viện chia 10 process (10 MB PSS mỗi bên, tổng 1 GB RSS) kèm phản chứng 100 process → 10 GB RSS vs 100 MB vật lý."
+    },
+    "S23": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: LFH và Robson bound không được giải thích. Kinh tế: 'Cơ chế chi tiết' cuối chương lặp lại ba mục phân tích. Mạnh: bảng bốn họ allocator, chuỗi free-list→fragmentation→arena/slab, các bẫy realloc/overcommit/false sharing."
+    },
+    "S24": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 5
+      },
+      "notes": "KT: MTE, ASLR không mở rộng. Kinh tế tốt vì 'Cơ chế chi tiết' đứng trước và phần phân tích thêm nội dung mới (mmap threshold, safe-linking, debug). Mạnh: header 16 byte, usable size, size class 100→112, xác suất 15/16."
+    },
+    "S25": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: DAX không mở rộng. Kinh tế: 'Cơ chế chi tiết' lặp ba câu hỏi đầu của 'Phân tích chi tiết'; đoạn lịch sử API hơi dài. Mạnh: mạch write→page cache→writeback→fsync→msync, bảng theo điểm dừng dữ liệu, cảnh báo fsync lỗi bị xóa."
+    },
+    "S26": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: KSM, PTE không mở rộng. Kinh tế: 'Cơ chế chi tiết' cuối chương lặp ba bước. Mạnh: ẩn dụ 'món nợ' được cơ chế trả lời đầy đủ; ví dụ page table 3356→5432 kB kèm phản chứng 'nếu child exec ngay'; phần fork đa thread rất rõ."
+    },
+    "S27": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: NUMA không mở rộng dù nằm ở tiêu đề và dùng xuyên chương. Kinh tế: con số 512× TLB và tỉ lệ mTHP thất bại 90% lặp ở cả 'Cơ chế' lẫn 'Phân tích'. Mạnh: bảng năm cơ chế trang lớn, phân biệt THP/mTHP/hugetlbfs, bẫy policy NUMA không hồi tố."
+    },
+    "S28": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: VLA không mở rộng. Kinh tế: 'Cơ chế chi tiết' cuối chương lặp ba bước. Mạnh: mạch guard page→Stack Clash→stack sizing; ví dụ độ sâu 8179/16.367 và 1000 thread × 8 MiB = 8 GiB; số liệu T3 được đánh dấu chưa xác minh đúng chỗ."
+    },
+    "S29": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: C10K không được giải thích trong chương. Kinh tế: mục completion/io_uring khá dài, chạm nội dung S31 và một phần lặp lại trong 'Cơ chế'. Mạnh: bảng ba nơi đặt trạng thái chờ, quy tắc drain EAGAIN với ví dụ pipe 2 kB/1 kB, phân biệt EAGAIN với EOF."
+    },
+    "S30": {
+      "scores": {
+        "terminology": 5,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "coherence": 5,
+        "economy": 4
+      },
+      "notes": "KT: đủ (fd_set, pollfd, interest/ready list, LT/ET, kevent, C10K). Kinh tế: 'Cơ chế chi tiết' đầu chương bị lặp phần lớn ở 'Phân tích chi tiết' (quy tắc ET và ví dụ pipe 2 kB xuất hiện hai lần). Mạnh: bảng bốn API cùng bộ tiêu chí, thí nghiệm 16k process, nối về S18/S34."
+    }
+  }
+}
