@@ -77,6 +77,11 @@ def run(export_path: Path, fmt: str, version: str, run_dir: Path | None = None,
         if text and run_dir and (run_dir / "outline.md").exists():
             outline_ids = OUTLINE_RE.findall((run_dir / "outline.md").read_text(encoding="utf-8"))
             export_ids = CHAPTER_RE.findall(text)
+            # Report profile: Assembler đánh số chương "## N. Title" (mất mã Sxx).
+            # Ánh xạ theo đúng thứ tự topo của outline để không bỏ sót chương đã ghép.
+            numbered = re.findall(r"^##\s+(\d+)\.\s+", text, re.MULTILINE)
+            if numbered:
+                export_ids = list(export_ids) + outline_ids[:len(numbered)]
             missing = [sid for sid in outline_ids if sid not in export_ids]
             if missing:
                 errors.append(_err("E-CHAPTERS", f"Thiếu chương: {missing}", str(export_path)))
