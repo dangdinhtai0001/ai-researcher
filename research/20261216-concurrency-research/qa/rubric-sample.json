@@ -1,0 +1,178 @@
+{
+  "run_id": "20261216-concurrency-research",
+  "reviewed_at": "2026-12-17T02:23:54+07:00",
+  "rubric_version": "proposed-2",
+  "sections": {
+    "S01": {
+      "scores": {
+        "terminology": 3,
+        "reasoning": 4,
+        "examples": 4,
+        "intuition": 4,
+        "argument_thread": 4,
+        "block_economy": 4
+      },
+      "evidence": {
+        "terminology": "§ 'Hai mô hình giao tiếp, hai kiểu thứ tự', đoạn cuối: 'mutex, spinlock, rw-semaphore, seqlock … optimistic spinning' được liệt kê mà không định nghĩa hay dẫn chương giải thích; § 'Ví dụ: một đô-la biến mất': 'goroutine f/g' và 'busy-wait' dùng trước khi được giải thích.",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Đặt khung tốt và trả lời câu hỏi trung tâm bằng xen kẽ/reordering, nhưng cụm thuật ngữ kernel và ví dụ Go bị nêu kết quả lạ trước khi có cơ chế giải thích. Câu hỏi trung tâm được lặp ba lần (mở đầu, 'Câu hỏi của nhánh', 'Mục tiêu & câu hỏi')."
+    },
+    "S05": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Mạch chặt: câu hỏi 'bảo vệ gì' được trả lời ở mục bất biến, câu hỏi acquire–release ở mục happens-before, rồi quay lại ở 'Điều chỉnh nhận thức'. Ví dụ tốt nhưng không có trace/số liệu cụ thể; một vài tên gọi (futex, cmpxchg) được dùng kèm ngữ cảnh chức năng."
+    },
+    "S09": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Ví dụ litmus có số liệu đo, bảng bốn mức nhất quán dùng cùng bộ tiêu chí, mục 'Điểm nghẽn & rủi ro' rõ. Thuật ngữ cốt lõi được định nghĩa tại chỗ; chỉ còn vài tên barrier/kiến trúc (lwsync, ldar/stlr) để người đọc tự tra."
+    },
+    "S14": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Chứng minh phản chứng gọn và mạch lạc, tách đúng ba mức bằng chứng (tài liệu, tĩnh, động) và quay lại câu hỏi trung tâm ở cuối. Ví dụ chuyển tiền/xv6/friend còn ngắn, chủ yếu được nhắc hơn là được diễn."
+    },
+    "S20": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Tách tốt bốn nhãn thành hai trục, có số liệu độ trễ, trace condition variable hỏng và benchmark Disruptor kèm cảnh báo nguồn. Bảng cấu hình và phần điểm nghẽn đầy đủ."
+    },
+    "S26": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 5,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Ví dụ số (100/95/10/105 ms) và các trace promise/nextTick CJS-ESM cụ thể, có sửa từ vựng 'macrotask' và nêu rõ phụ thuộc phiên bản libuv. Một vài khái niệm nền (agent, handle/request) được dùng ngắn gọn."
+    },
+    "S30": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Cơ chế async mutex được dẫn từng bước (promise queue, FIFO, release, không phải context switch) và nối với P/V. Ví dụ chủ yếu bằng lời (taskA/taskB, thư viện MIT), thiếu một trace xen kẽ cụ thể."
+    },
+    "S38": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Lập luận thứ tự khóa cộng ba lớp kiểm chứng rất rõ, phân biệt đúng 'khóa đúng' với 'thứ tự khóa đúng'. Ví dụ có kịch bản số (5000/6000, sleep 50 ms) nhưng không có trace chạy thật; STM viết tắt không giải thích."
+    },
+    "S45": {
+      "scores": {
+        "terminology": 4,
+        "reasoning": 5,
+        "examples": 4,
+        "intuition": 5,
+        "argument_thread": 5,
+        "block_economy": 5
+      },
+      "evidence": {
+        "terminology": "",
+        "reasoning": "",
+        "examples": "",
+        "intuition": "",
+        "argument_thread": "",
+        "block_economy": ""
+      },
+      "notes": "Đúng vai trò tổng hợp: luận điểm bốn thành tố, ba nhánh trade-off bám đúng ba bước, khuyến nghị chia theo mức ưu tiên và có câu hỏi mở. Ví dụ là bản tóm tắt có số liệu; vài thuật ngữ (DAG, Banker's algorithm) không được giải thích."
+    }
+  }
+}

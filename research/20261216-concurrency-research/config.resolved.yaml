@@ -1,0 +1,76 @@
+run_id: 20261216-concurrency-research
+spec_version: '1.1'
+framework_version: 1.0.0
+resolved_at: '2026-12-16T16:14:04+00:00'
+params:
+  budget:
+    max_searches: 1000
+    max_fetches: 1000
+    max_parallel: 10
+    time_limit_min: 420
+  citation_style: numeric
+  depth_level: 4
+  gap_fill_max_iterations: 3
+  goal: understand
+  human_gates:
+  - brief
+  - outline
+  - final
+  in_scope:
+  - race condition
+  - deadlock (4 điều kiện Coffman)
+  - lock ordering
+  - atomic vs mutex
+  - memory model và reordering
+  - thread pool
+  - event loop
+  - backpressure
+  - vì sao code async vẫn có race
+  language: vi
+  learner_level: intermediate
+  max_sections:
+  - 40
+  - 60
+  min_sources_per_claim: 2
+  out_of_scope: []
+  output_format: md
+  output_profile: report
+  preset: expert
+  prior_knowledge: []
+  recency_window_years: null
+  research_questions_per_section:
+  - 8
+  - 10
+  seed_sources: []
+  source_tiers_allowed:
+  - T1
+  - T2
+  - T3
+  sources_per_section_min: 12
+  study_aids:
+  - glossary
+  - self_check
+  style: intuition_first
+  topic: Race condition, deadlock (4 điều kiện), lock ordering, atomic vs mutex, memory
+    model/reordering, thread pool, event loop, backpressure và vì sao code async vẫn
+    có race
+  verification_rounds: 2
+  words_per_section:
+  - 1800
+  - 2500
+budget_pools:
+  s1_reserved:
+    searches: 10
+    fetches: 10
+  section_work:
+    searches: 800
+    fetches: 800
+  gap_fill_reserve:
+    searches: 190
+    fetches: 190
+warnings: []
+gates:
+  G0: 'on'
+  G1: 'on'
+  G2: 'on'
+config_hash: sha256:0f4193cb6cd169a0d9b64eb6661919fa63fb2780e817b5540cc60f7a08f1eace

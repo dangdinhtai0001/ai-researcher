@@ -1,0 +1,93 @@
+{
+  "task_id": "TASK-S03-032",
+  "run_id": "20261216-concurrency-research",
+  "stage": "S3",
+  "skill": "drp-researcher",
+  "agent": "researcher",
+  "section_id": "S32",
+  "status": "ready",
+  "attempt": 1,
+  "budget": {
+    "searches": 17,
+    "fetches": 17
+  },
+  "write_scope": [
+    "notes/S32.md",
+    "notes/S32.claims.jsonl"
+  ],
+  "input_contract": {
+    "section_id": "S32",
+    "questions": [
+      {
+        "id": "Q-S32-01",
+        "type": "definition",
+        "question": "«Backpressure trong event loop» chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?"
+      },
+      {
+        "id": "Q-S32-02",
+        "type": "mechanism",
+        "question": "Cơ chế nào khiến «Backpressure trong event loop» xảy ra và diễn tiến theo những bước nào?"
+      },
+      {
+        "id": "Q-S32-03",
+        "type": "example",
+        "question": "Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Backpressure trong event loop» và kết quả đo được?"
+      },
+      {
+        "id": "Q-S32-04",
+        "type": "tradeoff",
+        "question": "Đánh đổi nào khi chọn «Backpressure trong event loop» thay vì phương án thay thế, theo tiêu chí nào?"
+      },
+      {
+        "id": "Q-S32-05",
+        "type": "pitfall",
+        "question": "Sai lầm phổ biến nào khi áp dụng «Backpressure trong event loop» và hậu quả của nó?"
+      },
+      {
+        "id": "Q-S32-06",
+        "type": "history",
+        "question": "«Backpressure trong event loop» xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?"
+      },
+      {
+        "id": "Q-S32-07",
+        "type": "comparison",
+        "question": "«Backpressure trong event loop» so với các mô hình hoặc triển khai khác ở những điểm nào?"
+      },
+      {
+        "id": "Q-S32-08",
+        "type": "open_problem",
+        "question": "Vấn đề nào còn mở với «Backpressure trong event loop» trong nghiên cứu và thực tiễn?"
+      },
+      {
+        "id": "Q-S32-09",
+        "type": "mechanism",
+        "question": "Làm sao báo \"chậm lại\" mà không block event loop?"
+      },
+      {
+        "id": "Q-S32-10",
+        "type": "tradeoff",
+        "question": "Stream pause/resume hoạt động dựa trên cơ chế nào?"
+      }
+    ],
+    "key_questions": [
+      "Q-S32-01",
+      "Q-S32-09"
+    ],
+    "constraints": {
+      "sources_per_section_min": 12,
+      "min_sources_per_claim": 2,
+      "allowed_tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "recency_window_years": null
+    }
+  },
+  "output_contract": {
+    "notes": "notes/S32.md",
+    "claims_shard": "notes/S32.claims.jsonl"
+  },
+  "created_at": "2026-12-16T16:58:55+00:00",
+  "updated_at": "2026-12-16T16:58:55+00:00"
+}

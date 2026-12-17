@@ -1,0 +1,13 @@
+gaps:
+  - id: G-S19-901
+    section: S19
+    type: insufficient_sources
+    detail: "C-S19-008: ACM T1 (dl.acm.org) trả 403 không truy cập được; bài simula PDF nói về tranh chấp run-queue riêng từng CPU (mutex) và dẫn Saha rằng hàng đợi tập trung không giới hạn scalability tới 8 CPU, không ủng hộ trực tiếp khẳng định về hàng đợi chung tập trung và tranh cache line."
+    iteration: 1
+    status: open
+  - id: G-S28-901
+    section: S28
+    type: low_confidence
+    detail: "C-S28-009: chỉ có nguồn T3 (dipsylala.github.io xác nhận đúng số liệu đo; async-concurrency.com không chứa thí nghiệm) nên best_weight 0.5, independent_sources 2, confidence 0.6 < 0.8; cần thêm nguồn T1/T2 hoặc nguồn gốc của thí nghiệm."
+    iteration: 1
+    status: open

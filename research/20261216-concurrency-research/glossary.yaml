@@ -1,0 +1,1089 @@
+glossary:
+- term: Concurrency
+  term_vi: đồng thời
+  aliases:
+  - concurrency
+  - đồng thời
+  definition: Đồng thời (concurrency) là tình huống nhiều computation cùng diễn ra
+    trong một khoảng thời gian; nó là thuộc tính cấu trúc của chương trình, không
+    bắt buộc các phần chạy song song trên nhiều processor.
+  source_claim_ids:
+  - C-S01-001
+  introduced_in: S01
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S06
+  - S07
+  - S08
+  - S11
+  - S13
+  - S14
+  - S15
+  - S16
+  - S17
+  - S18
+  - S20
+  - S21
+  - S22
+  - S23
+  - S24
+  - S25
+  - S27
+  - S28
+  - S33
+  - S34
+  - S35
+  - S36
+  - S37
+  - S38
+  - S39
+  - S41
+  - S42
+  - S43
+  - S44
+  - S45
+  status: verified
+- term: Interleaving
+  term_vi: xen kẽ
+  aliases:
+  - interleaving
+  - xen kẽ
+  definition: 'Không thể kiểm thử hết các interleaving: số cách xen kẽ khổng lồ tới
+    mức không thể test nổi một phần nhỏ, nên công cụ phát hiện động như ThreadSanitizer
+    là cần thiết bên cạnh test.'
+  source_claim_ids:
+  - C-S01-026
+  introduced_in: S01
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S07
+  - S08
+  - S10
+  - S11
+  - S12
+  - S15
+  - S25
+  - S27
+  - S28
+  - S29
+  - S30
+  - S35
+  - S37
+  - S38
+  - S41
+  - S44
+  - S45
+  status: verified
+- term: Shared mutable state
+  term_vi: trạng thái chia sẻ khả biến
+  aliases:
+  - shared mutable state
+  - trạng thái chia sẻ khả biến
+  definition: 'Race trong bộ đếm request của web server là điều kiện tranh đua trên
+    trạng thái chia sẻ khả biến: nhiều worker cùng đọc-sửa-ghi một bộ đếm, và tính
+    đúng của tổng phụ thuộc thứ tự xen kẽ các thao tác.'
+  source_claim_ids:
+  - C-S37-001
+  introduced_in: S01
+  chapters_using:
+  - S37
+  - S38
+  status: verified
+- term: Race condition
+  term_vi: điều kiện tranh đua
+  aliases:
+  - race condition
+  - điều kiện tranh đua
+  definition: 'Race condition là tình huống tính đúng đắn của chương trình (postcondition,
+    bất biến) phụ thuộc vào thời điểm tương đối của các sự kiện đồng thời: có lịch
+    trình cho kết quả đúng, có lịch trình vi phạm đặc tả.'
+  source_claim_ids:
+  - C-S02-001
+  introduced_in: S02
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S11
+  - S28
+  - S29
+  - S35
+  - S37
+  - S41
+  - S45
+  status: verified
+- term: Critical section
+  term_vi: vùng tới hạn
+  aliases:
+  - critical section
+  - vùng tới hạn
+  definition: Critical section (vùng tới hạn) là chuỗi thao tác liên tục trên một
+    hay nhiều biến chia sẻ, phải được thi hành như một đơn vị trên một luồng duy nhất
+    - không bị luồng khác sửa biến trong lúc đó - để bảo đảm đúng đắn.
+  source_claim_ids:
+  - C-S02-002
+  introduced_in: S02
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S05
+  - S06
+  - S09
+  - S11
+  - S14
+  - S28
+  - S30
+  - S37
+  - S38
+  - S41
+  - S42
+  - S43
+  - S45
+  status: verified
+- term: Mutual exclusion
+  term_vi: loại trừ tương hỗ
+  aliases:
+  - loại trừ tương hỗ
+  - mutual exclusion
+  definition: Loại trừ tương hỗ (mutual exclusion) nghĩa là mỗi thời điểm chỉ một
+    luồng được ở trong vùng tới hạn; mutex hiện thực hóa điều đó bằng acquire/release
+    - lock chặn cho đến khi khóa rảnh, unlock mở khóa cho người chờ.
+  source_claim_ids:
+  - C-S02-003
+  introduced_in: S02
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S05
+  - S06
+  - S11
+  - S12
+  - S13
+  - S14
+  - S15
+  - S27
+  - S28
+  - S29
+  - S30
+  - S34
+  - S38
+  - S41
+  - S43
+  - S44
+  status: verified
+- term: Data race
+  term_vi: tranh chấp dữ liệu
+  aliases:
+  - data race
+  - tranh chấp dữ liệu
+  definition: 'Data race là thuộc tính của một lần thực thi cụ thể: chỉ cặp truy cập
+    thực sự xảy ra, xung đột và không có cạnh happens-before mới tạo thành race; Java,
+    C++ và Go đều định nghĩa theo cặp truy cập như vậy.'
+  source_claim_ids:
+  - C-S03-003
+  introduced_in: S03
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S07
+  - S08
+  - S09
+  - S10
+  - S28
+  - S29
+  - S34
+  - S35
+  - S37
+  - S41
+  - S42
+  - S45
+  status: verified
+- term: Happens-before
+  term_vi: xảy ra trước
+  aliases:
+  - happens-before
+  - xảy ra trước
+  definition: 'Happens-before là thứ tự từng phần: bao đóng bắc cầu của thứ tự chương
+    trình (sequenced-before) và quan hệ synchronizes-with, với các cạnh đồng bộ như
+    unlock→lock, ghi volatile→đọc volatile, start→hành động của luồng mới, và hành
+    động của luồng→join.'
+  source_claim_ids:
+  - C-S03-002
+  introduced_in: S03
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S05
+  - S06
+  - S07
+  - S08
+  - S09
+  - S10
+  - S28
+  - S29
+  - S33
+  - S34
+  - S35
+  - S41
+  - S44
+  - S45
+  status: verified
+- term: Atomicity
+  term_vi: tính nguyên tử
+  aliases:
+  - atomicity
+  - tính nguyên tử
+  definition: Atomicity nghĩa là một nhóm thao tác hoặc xảy ra trọn vẹn hoặc không
+    xảy ra, và không hiệu ứng phụ nào của nhóm được quan sát trước khi nó hoàn tất.
+  source_claim_ids:
+  - C-S04-001
+  introduced_in: S04
+  chapters_using:
+  - S04
+  - S05
+  - S06
+  - S08
+  - S09
+  - S28
+  - S30
+  - S37
+  - S41
+  - S42
+  status: verified
+- term: Read-modify-write
+  term_vi: đọc-sửa-ghi
+  aliases:
+  - read-modify-write
+  - đọc-sửa-ghi
+  definition: Cạm bẫy phổ biến là tin rằng volatile hoặc từng load/store nguyên tử
+    đủ cho check-then-act hay read-modify-write; volatile chỉ giảm lỗi nhất quán bộ
+    nhớ và không làm c++ nguyên tử, còn bản thân lệnh add đã là ba vi lệnh.
+  source_claim_ids:
+  - C-S04-015
+  introduced_in: S04
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S05
+  - S06
+  - S09
+  - S10
+  - S28
+  - S29
+  - S30
+  - S34
+  - S37
+  - S42
+  - S43
+  - S45
+  status: verified
+- term: Mutex
+  term_vi: khóa loại trừ tương hỗ
+  aliases:
+  - khóa loại trừ tương hỗ
+  - mutex
+  definition: 'Mutex khác binary semaphore ở chủ sở hữu: mutex có ngữ nghĩa owner-release
+    nên có thể hỗ trợ priority inheritance, còn semaphore là bộ đếm permit không có
+    chủ sở hữu.'
+  source_claim_ids:
+  - C-S05-016
+  introduced_in: S05
+  chapters_using:
+  - S01
+  - S02
+  - S04
+  - S05
+  - S06
+  - S11
+  - S12
+  - S13
+  - S14
+  - S15
+  - S16
+  - S23
+  - S28
+  - S29
+  - S30
+  - S34
+  - S35
+  - S36
+  - S38
+  - S39
+  - S41
+  - S42
+  - S43
+  - S44
+  - S45
+  status: verified
+- term: Invariant
+  term_vi: bất biến
+  aliases:
+  - bất biến
+  - invariant
+  definition: Bất biến là quan hệ phải đúng mỗi khi luồng khác có thể quan sát trạng
+    thái, nên khóa phải bảo vệ trọn vẹn một chuyển trạng thái thay vì từng truy cập
+    riêng lẻ.
+  source_claim_ids:
+  - C-S45-005
+  introduced_in: S05
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S05
+  - S06
+  - S08
+  - S11
+  - S16
+  - S25
+  - S27
+  - S28
+  - S29
+  - S30
+  - S33
+  - S34
+  - S35
+  - S37
+  - S38
+  - S41
+  - S42
+  - S45
+  status: verified
+- term: Compare-and-swap
+  term_vi: so sánh và hoán đổi
+  aliases:
+  - compare-and-swap
+  - so sánh và hoán đổi
+  definition: Atomic operation là một thao tác đơn lẻ trên một giá trị (load, store,
+    swap, compare-and-swap, add) mà không tác nhân nào quan sát được trạng thái dở
+    dang; mutex là khóa chỉ cho một tác nhân giữ tại một thời điểm để bảo vệ cả một
+    vùng tới hạn.
+  source_claim_ids:
+  - C-S06-001
+  introduced_in: S06
+  chapters_using:
+  - S04
+  - S06
+  status: verified
+- term: Spinlock
+  term_vi: khóa quay vòng
+  aliases:
+  - khóa quay vòng
+  - spinlock
+  definition: 'Dùng mutex trong ngữ cảnh ngắt hoặc giữ khóa khi ngủ là sai: mutex
+    Linux không được dùng trong ngắt, còn spinlock dùng được ở mọi nơi nhưng không
+    được ngủ khi đang giữ.'
+  source_claim_ids:
+  - C-S06-012
+  introduced_in: S06
+  chapters_using:
+  - S01
+  - S05
+  - S06
+  - S15
+  - S43
+  status: verified
+- term: Contention
+  term_vi: tranh chấp
+  aliases:
+  - contention
+  - tranh chấp
+  definition: 'Tranh chấp khóa là tình huống nhiều luồng cùng giành một khóa: một
+    luồng giữ vùng tới hạn, các luồng còn lại quay vòng hoặc ngủ chờ, nên throughput
+    bị chặn trên bởi nghịch đảo thời gian vùng tới hạn chứ không tăng theo số luồng.'
+  source_claim_ids:
+  - C-S43-001
+  introduced_in: S06
+  chapters_using:
+  - S02
+  - S03
+  - S04
+  - S05
+  - S06
+  - S07
+  - S10
+  - S11
+  - S14
+  - S15
+  - S17
+  - S18
+  - S19
+  - S20
+  - S21
+  - S24
+  - S25
+  - S30
+  - S34
+  - S37
+  - S38
+  - S39
+  - S41
+  - S43
+  - S45
+  status: verified
+- term: Memory model
+  term_vi: mô hình bộ nhớ
+  aliases:
+  - memory model
+  - mô hình bộ nhớ
+  definition: Mô hình bộ nhớ Go (phiên bản 2022) định nghĩa happens-before là bao
+    đóng bắc cầu của sequenced-before và synchronized-before theo cách tiếp cận Boehm–Adve;
+    C++11 (2011) cũng đưa mô hình bộ nhớ vào chuẩn với các mức atomics seq_cst, acquire/release
+    và relaxed.
+  source_claim_ids:
+  - C-S07-020
+  introduced_in: S07
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S04
+  - S07
+  - S08
+  - S10
+  - S19
+  - S28
+  - S34
+  - S37
+  - S41
+  - S42
+  - S44
+  - S45
+  status: verified
+- term: Sequential consistency
+  term_vi: nhất quán tuần tự
+  aliases:
+  - nhất quán tuần tự
+  - sequential consistency
+  definition: 'DRF-SC là thỏa hiệp: phần cứng và ngôn ngữ chỉ cần bảo đảm hành vi
+    nhất quán tuần tự cho chương trình không có data race, nhờ đó vẫn cho phép tái
+    sắp xếp trong các chương trình đúng.'
+  source_claim_ids:
+  - C-S07-014
+  introduced_in: S07
+  chapters_using:
+  - S04
+  - S06
+  - S07
+  - S08
+  - S09
+  - S10
+  - S34
+  - S41
+  status: verified
+- term: Visibility
+  term_vi: khả kiến
+  aliases:
+  - khả kiến
+  - visibility
+  definition: 'Mutex thiết lập quan hệ acquire–release: lock() là acquire, unlock()
+    là release, nên mọi ghi trong vùng tới hạn của luồng trước trở nên khả kiến với
+    luồng sau khi acquire cùng khóa.'
+  source_claim_ids:
+  - C-S06-007
+  introduced_in: S07
+  chapters_using:
+  - S02
+  - S03
+  - S04
+  - S05
+  - S06
+  - S07
+  - S09
+  - S10
+  - S41
+  status: verified
+- term: Reordering
+  term_vi: tái sắp xếp
+  aliases:
+  - reordering
+  - tái sắp xếp
+  definition: Reordering là việc compiler hoặc CPU thay đổi thứ tự các truy cập bộ
+    nhớ có thể quan sát được so với thứ tự trong chương trình, miễn chương trình đơn
+    luồng vẫn cho kết quả như cũ.
+  source_claim_ids:
+  - C-S08-001
+  introduced_in: S08
+  chapters_using:
+  - S01
+  - S03
+  - S07
+  - S08
+  - S09
+  - S35
+  - S41
+  - S42
+  - S45
+  status: verified
+- term: Memory barrier
+  term_vi: hàng rào bộ nhớ
+  aliases:
+  - hàng rào bộ nhớ
+  - memory barrier
+  definition: Hàng rào bộ nhớ đắt, StoreLoad thường đắt nhất vì phải loại bỏ cơ chế
+    bypass store buffer; barrier có thể tốn hàng trăm chu kỳ và trên x86 StoreLoad
+    là loại barrier duy nhất thực sự cần.
+  source_claim_ids:
+  - C-S08-011
+  introduced_in: S08
+  chapters_using:
+  - S07
+  - S09
+  - S10
+  - S37
+  status: verified
+- term: Acquire semantics
+  term_vi: ngữ nghĩa acquire
+  aliases:
+  - acquire semantics
+  - ngữ nghĩa acquire
+  definition: Thao tác đọc không được dời lên trước điểm acquire.
+  source_claim_ids: []
+  introduced_in: S09
+  chapters_using:
+  - S06
+  - S07
+  - S45
+  status: pending
+- term: Release semantics
+  term_vi: ngữ nghĩa release
+  aliases:
+  - ngữ nghĩa release
+  - release semantics
+  definition: Thao tác ghi không được dời xuống sau điểm release.
+  source_claim_ids: []
+  introduced_in: S09
+  chapters_using:
+  - S05
+  - S45
+  status: pending
+- term: Cache coherence
+  term_vi: nhất quán cache
+  aliases:
+  - cache coherence
+  - nhất quán cache
+  definition: 'Cache coherence bảo đảm cho một địa chỉ: mọi lõi đồng ý về thứ tự các
+    lần ghi, và một lần đọc trả về giá trị của lần ghi đứng ngay trước nó trong thứ
+    tự đó.'
+  source_claim_ids:
+  - C-S10-001
+  introduced_in: S10
+  chapters_using:
+  - S07
+  - S08
+  - S10
+  - S43
+  status: verified
+- term: False sharing
+  term_vi: chia sẻ giả
+  aliases:
+  - chia sẻ giả
+  - false sharing
+  definition: 'Tách dòng để chống false sharing cũng là một đánh đổi: mỗi counter
+    chiếm 64 byte thay vì 8, còn gom cục bộ rồi mới cập nhật biến chia sẻ hoặc dùng
+    thread-local thì tiết kiệm bộ nhớ hơn nhưng cần bước merge.'
+  source_claim_ids:
+  - C-S10-032
+  introduced_in: S10
+  chapters_using:
+  - S10
+  - S43
+  status: verified
+- term: Deadlock
+  term_vi: khóa chết
+  aliases:
+  - deadlock
+  - khóa chết
+  definition: Deadlock là trạng thái một nhóm tác nhân đồng thời bị chặn vì mỗi tác
+    nhân chờ một hành động do tác nhân khác trong nhóm thực hiện, tạo thành chu trình
+    phụ thuộc khiến không ai có thể tiến được.
+  source_claim_ids:
+  - C-S11-001
+  introduced_in: S11
+  chapters_using:
+  - S01
+  - S02
+  - S03
+  - S05
+  - S06
+  - S11
+  - S12
+  - S13
+  - S14
+  - S15
+  - S16
+  - S17
+  - S18
+  - S20
+  - S21
+  - S22
+  - S23
+  - S25
+  - S28
+  - S30
+  - S31
+  - S33
+  - S35
+  - S36
+  - S38
+  - S39
+  - S40
+  - S41
+  - S42
+  - S43
+  - S45
+  status: verified
+- term: Wait-for graph
+  term_vi: đồ thị chờ
+  aliases:
+  - wait-for graph
+  - đồ thị chờ
+  definition: 'Đồ thị chờ là đồ thị cấp phát tài nguyên đã bỏ nút tài nguyên: có cạnh
+    từ Pi tới Pj khi Pi chờ tài nguyên do Pj giữ; với tài nguyên một instance, deadlock
+    tồn tại khi và chỉ khi đồ thị chờ có vòng, và đồ thị này nhỏ hơn đồ thị gốc.'
+  source_claim_ids:
+  - C-S11-018
+  introduced_in: S11
+  chapters_using:
+  - S11
+  - S12
+  - S13
+  - S14
+  - S15
+  - S16
+  - S36
+  - S38
+  - S42
+  - S45
+  status: verified
+- term: Livelock
+  term_vi: khóa sống
+  aliases:
+  - khóa sống
+  - livelock
+  definition: 'Ba trạng thái khác nhau ở chỗ: deadlock là thread bị chặn và không
+    thực thi; livelock là thread vẫn đổi trạng thái và chạy nhưng không tiến triển
+    hữu ích; starvation là một số thread không nhận được tài nguyên trong khi phần
+    còn lại của hệ vẫn tiến triển.'
+  source_claim_ids:
+  - C-S11-021
+  introduced_in: S11
+  chapters_using:
+  - S11
+  - S12
+  - S14
+  - S15
+  - S38
+  - S45
+  status: verified
+- term: Coffman conditions
+  term_vi: điều kiện Coffman
+  aliases:
+  - coffman conditions
+  - điều kiện coffman
+  definition: Bốn điều kiện Coffman là loại trừ tương hỗ (mutual exclusion), giữ-và-chờ
+    (hold-and-wait), không tước đoạt (no preemption) và chờ vòng tròn (circular wait);
+    deadlock chỉ có thể xảy ra khi cả bốn cùng đúng.
+  source_claim_ids:
+  - C-S12-001
+  introduced_in: S12
+  chapters_using:
+  - S01
+  - S11
+  - S12
+  - S13
+  - S15
+  - S38
+  - S45
+  status: verified
+- term: Lock ordering
+  term_vi: thứ tự khóa
+  aliases:
+  - lock ordering
+  - thứ tự khóa
+  definition: 'Lock ordering (thứ tự khóa) là kỷ luật phòng deadlock: mọi đoạn mã
+    acquire nhiều khóa theo cùng một thứ tự đã thống nhất, nhờ đó điều kiện chờ vòng
+    tròn không thể hình thành.'
+  source_claim_ids:
+  - C-S14-001
+  introduced_in: S14
+  chapters_using:
+  - S01
+  - S05
+  - S11
+  - S12
+  - S13
+  - S14
+  - S15
+  - S16
+  - S35
+  - S36
+  - S38
+  - S41
+  - S42
+  - S45
+  status: verified
+- term: Thread pool
+  term_vi: bể luồng
+  aliases:
+  - bể luồng
+  - thread pool
+  definition: Thread pool (bể luồng) là tập worker thread tái sử dụng cộng một hàng
+    đợi task; người dùng submit task và nhận một handle, không tự tạo thread cho từng
+    việc.
+  source_claim_ids:
+  - C-S17-001
+  introduced_in: S17
+  chapters_using:
+  - S01
+  - S16
+  - S17
+  - S18
+  - S19
+  - S20
+  - S22
+  - S23
+  - S24
+  - S25
+  - S26
+  - S27
+  - S31
+  - S34
+  - S39
+  - S40
+  - S41
+  - S44
+  - S45
+  status: verified
+- term: Work stealing
+  term_vi: trộm việc
+  aliases:
+  - trộm việc
+  - work stealing
+  definition: 'Work stealing là kỹ thuật lập lịch tách khỏi mô hình lập trình: nó
+    phục vụ fork-join nhưng cũng dùng cho task phẳng và vòng lặp song song, và các
+    scheduler hiện đại không ràng buộc vào một dạng song song duy nhất.'
+  source_claim_ids:
+  - C-S19-003
+  introduced_in: S19
+  chapters_using:
+  - S16
+  - S19
+  - S23
+  - S44
+  status: verified
+- term: Bounded queue
+  term_vi: hàng đợi có giới hạn
+  aliases:
+  - bounded queue
+  - hàng đợi có giới hạn
+  definition: Bounded queue, bounded channel và asyncio.Queue cùng chặn producer khi
+    đầy, nhưng khác nhau ở chỗ chặn thread (Go send, Java put), chặn coroutine (await
+    put) hay chờ bất đồng bộ (WriteAsync); kênh Go còn là công cụ đồng bộ vì không
+    đệm là rendezvous.
+  source_claim_ids:
+  - C-S20-037
+  introduced_in: S20
+  chapters_using:
+  - S16
+  - S17
+  - S20
+  - S21
+  - S22
+  - S24
+  - S39
+  - S45
+  status: verified
+- term: Backpressure
+  term_vi: áp lực ngược
+  aliases:
+  - backpressure
+  - áp lực ngược
+  definition: 'Áp lực ngược (backpressure) là cơ chế phản hồi ngược: consumer xử lý
+    chậm sẽ báo cho producer hoặc upstream giảm tốc độ thay vì để dữ liệu dồn trong
+    buffer.'
+  source_claim_ids:
+  - C-S21-003
+  introduced_in: S21
+  chapters_using:
+  - S01
+  - S16
+  - S20
+  - S21
+  - S22
+  - S24
+  - S32
+  - S39
+  - S40
+  - S44
+  - S45
+  status: verified
+- term: Little's law
+  term_vi: định luật Little
+  aliases:
+  - little's law
+  - định luật little
+  definition: Định luật Little bắt nguồn từ lý thuyết hàng đợi và vận trù học, trong
+    khi áp lực ngược là mối quan tâm của lập trình bất đồng bộ hiện đại khi cần giữ
+    hàng đợi giữa các thread hữu hạn.
+  source_claim_ids:
+  - C-S21-020
+  introduced_in: S21
+  chapters_using:
+  - S18
+  - S21
+  - S24
+  status: verified
+- term: Event loop
+  term_vi: vòng lặp sự kiện
+  aliases:
+  - event loop
+  - vòng lặp sự kiện
+  definition: 'Event loop là vòng lặp điều khiển trung tâm của mô hình I/O hướng sự
+    kiện: nó chờ sự kiện do hệ điều hành báo, rồi chạy lần lượt callback tương ứng
+    với từng sự kiện.'
+  source_claim_ids:
+  - C-S25-001
+  introduced_in: S25
+  chapters_using:
+  - S01
+  - S16
+  - S17
+  - S20
+  - S22
+  - S23
+  - S24
+  - S25
+  - S26
+  - S27
+  - S28
+  - S30
+  - S31
+  - S32
+  - S33
+  - S34
+  - S40
+  - S41
+  - S42
+  - S44
+  - S45
+  status: verified
+- term: Microtask
+  term_vi: vi tác vụ
+  aliases:
+  - microtask
+  - vi tác vụ
+  definition: queueMicrotask là cách chuẩn, khả chuyển giữa các host JavaScript để
+    hoãn việc như microtask và tránh chi phí cấp phát promise.
+  source_claim_ids:
+  - C-S26-022
+  introduced_in: S26
+  chapters_using:
+  - S26
+  - S27
+  - S28
+  - S30
+  - S31
+  status: verified
+- term: Continuation
+  term_vi: phần tiếp tục
+  aliases:
+  - continuation
+  - phần tiếp tục
+  definition: Continuation là phần còn lại của một hàm sau điểm tạm dừng, được lưu
+    cùng trạng thái (vị trí thi hành và các biến cục bộ còn sống) để chạy tiếp khi
+    sự kiện đang chờ hoàn tất.
+  source_claim_ids:
+  - C-S27-001
+  introduced_in: S27
+  chapters_using:
+  - S12
+  - S16
+  - S19
+  - S23
+  - S25
+  - S26
+  - S27
+  - S28
+  - S29
+  - S30
+  - S41
+  - S42
+  - S44
+  status: verified
+- term: Await point
+  term_vi: điểm chờ
+  aliases:
+  - await point
+  - điểm chờ
+  definition: 'Điểm chờ là biên của vùng mã chạy liên tục: giữa hai await, code không
+    bị preempt nên có loại trừ tương hỗ tự nhiên.'
+  source_claim_ids:
+  - C-S28-002
+  introduced_in: S28
+  chapters_using:
+  - S01
+  - S27
+  - S28
+  - S33
+  - S40
+  - S44
+  status: verified
+- term: Check-then-act
+  term_vi: kiểm tra rồi hành động
+  aliases:
+  - check-then-act
+  - kiểm tra rồi hành động
+  definition: 'Check-then-act là mẫu lỗi ba bước: đọc trạng thái chia sẻ, quyết định
+    dựa trên giá trị đọc được, rồi hành động; giữa bước đọc và bước hành động tồn
+    tại một cửa sổ mà trạng thái có thể đổi khiến quyết định hết đúng.'
+  source_claim_ids:
+  - C-S29-001
+  introduced_in: S29
+  chapters_using:
+  - S01
+  - S02
+  - S04
+  - S28
+  - S29
+  - S37
+  - S45
+  status: verified
+- term: Async mutex
+  term_vi: khóa bất đồng bộ
+  aliases:
+  - async mutex
+  - khóa bất đồng bộ
+  definition: Hàng đợi của async mutex hiện đại thường được phục vụ theo FIFO hoặc
+    công bằng, khác ngữ nghĩa P/V cổ điển nơi thứ tự đánh thức một trong các tiến
+    trình chờ là không được xác định.
+  source_claim_ids:
+  - C-S30-010
+  introduced_in: S30
+  chapters_using:
+  - S05
+  - S28
+  - S30
+  status: verified
+- term: Worker pool
+  term_vi: bể công nhân
+  aliases:
+  - bể công nhân
+  - worker pool
+  definition: libuv worker pool mặc định 4 thread (chỉnh tối đa qua UV_THREADPOOL_SIZE,
+    tối đa 1024) và phục vụ chung file system, DNS, crypto, zlib; chỉ vài tác vụ chậm
+    là đủ chặn mọi công việc khác dùng pool đó.
+  source_claim_ids:
+  - C-S39-024
+  introduced_in: S31
+  chapters_using:
+  - S31
+  - S34
+  - S39
+  - S45
+  status: verified
+- term: Cancellation
+  term_vi: hủy
+  aliases:
+  - cancellation
+  - hủy
+  definition: 'Hủy là yêu cầu hợp tác chứ không phải cưỡng bức: bên gọi chỉ báo hiệu
+    dừng, còn tác vụ đích phải tự kiểm tra và quyết định cách phản ứng.'
+  source_claim_ids:
+  - C-S33-001
+  introduced_in: S33
+  chapters_using:
+  - S03
+  - S04
+  - S05
+  - S13
+  - S14
+  - S17
+  - S18
+  - S23
+  - S24
+  - S27
+  - S28
+  - S29
+  - S30
+  - S32
+  - S33
+  - S34
+  - S36
+  - S38
+  - S41
+  - S44
+  status: verified
+- term: ThreadSanitizer
+  term_vi: công cụ TSan
+  aliases:
+  - công cụ tsan
+  - threadsanitizer
+  definition: 'ThreadSanitizer đưa phát hiện happens-before vào thực tiễn công nghiệp:
+    Go tích hợp từ 2012 và tới 2013 đã tìm 42 race trong thư viện chuẩn, sau đó đưa
+    vào build liên tục.'
+  source_claim_ids:
+  - C-S35-022
+  introduced_in: S35
+  chapters_using:
+  - S03
+  - S29
+  - S35
+  - S36
+  - S37
+  - S45
+  status: verified
+- term: Lockdep
+  term_vi: bộ kiểm thứ tự khóa
+  aliases:
+  - bộ kiểm thứ tự khóa
+  - lockdep
+  definition: Lockdep đắt vì mỗi lock acquire phải kiểm tra với mọi lock đang giữ
+    (O(N²)); tài liệu kernel mô tả đây là lượng kiểm tra khổng lồ và chỉ khả thi nhờ
+    tối ưu hóa chuỗi hash.
+  source_claim_ids:
+  - C-S36-016
+  introduced_in: S36
+  chapters_using:
+  - S01
+  - S11
+  - S12
+  - S13
+  - S15
+  - S36
+  - S38
+  - S42
+  - S45
+  status: verified
+- term: Structured concurrency
+  term_vi: đồng thời có cấu trúc
+  aliases:
+  - structured concurrency
+  - đồng thời có cấu trúc
+  definition: 'Structured concurrency là mô hình tổ chức các tác vụ đồng thời thành
+    cây: tác vụ con không thể sống lâu hơn phạm vi đã tạo ra nó, và thoát khỏi phạm
+    vi phải chờ mọi tác vụ con kết thúc.'
+  source_claim_ids:
+  - C-S44-001
+  introduced_in: S44
+  chapters_using:
+  - S33
+  - S44
+  - S45
+  status: verified

@@ -1,0 +1,19 @@
+gaps:
+  - id: G-S17-918
+    section: S17
+    type: insufficient_sources
+    detail: "Nguồn T1 (JDK 26 virtual threads) không đề cập lịch sử green thread M:1 → platform thread 1:1 → virtual thread M:N; cần nguồn lịch sử/JEP khác."
+    iteration: 1
+    status: open
+  - id: G-S09-926
+    section: S09
+    type: low_confidence
+    detail: "Nội dung được 3 nguồn T3 ủng hộ (preshing, cppreference, swtch), confidence 0.7 < 0.8; cần thêm nguồn T1/T2 về chi phí hàng rào."
+    iteration: 1
+    status: open
+  - id: G-S28-919
+    section: S28
+    type: low_confidence
+    detail: "Chỉ có 2 nguồn T3 (blog chrishowie, jshacks) cho lỗi x += await y, confidence 0.6 < 0.8."
+    iteration: 1
+    status: open

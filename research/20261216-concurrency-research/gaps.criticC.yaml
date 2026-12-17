@@ -1,0 +1,7 @@
+gaps:
+  - id: G-S28-901
+    section: S28
+    type: low_confidence
+    detail: "C-S28-016 chỉ có 2 nguồn T3 (engineer-atlas.dev, github.io): best_weight 0.5, confidence 0.6 < 0.8. Nội dung optimistic/conditional write + precondition/retry được nguồn nói chung nhưng thiếu nguồn T1/T2 xác nhận."
+    iteration: 1
+    status: open

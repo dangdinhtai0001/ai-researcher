@@ -1,0 +1,93 @@
+{
+  "task_id": "TASK-S03-012",
+  "run_id": "20261216-concurrency-research",
+  "stage": "S3",
+  "skill": "drp-researcher",
+  "agent": "researcher",
+  "section_id": "S12",
+  "status": "ready",
+  "attempt": 1,
+  "budget": {
+    "searches": 17,
+    "fetches": 17
+  },
+  "write_scope": [
+    "notes/S12.md",
+    "notes/S12.claims.jsonl"
+  ],
+  "input_contract": {
+    "section_id": "S12",
+    "questions": [
+      {
+        "id": "Q-S12-01",
+        "type": "definition",
+        "question": "«Bốn điều kiện Coffman» chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?"
+      },
+      {
+        "id": "Q-S12-02",
+        "type": "mechanism",
+        "question": "Cơ chế nào khiến «Bốn điều kiện Coffman» xảy ra và diễn tiến theo những bước nào?"
+      },
+      {
+        "id": "Q-S12-03",
+        "type": "example",
+        "question": "Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Bốn điều kiện Coffman» và kết quả đo được?"
+      },
+      {
+        "id": "Q-S12-04",
+        "type": "tradeoff",
+        "question": "Đánh đổi nào khi chọn «Bốn điều kiện Coffman» thay vì phương án thay thế, theo tiêu chí nào?"
+      },
+      {
+        "id": "Q-S12-05",
+        "type": "pitfall",
+        "question": "Sai lầm phổ biến nào khi áp dụng «Bốn điều kiện Coffman» và hậu quả của nó?"
+      },
+      {
+        "id": "Q-S12-06",
+        "type": "history",
+        "question": "«Bốn điều kiện Coffman» xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?"
+      },
+      {
+        "id": "Q-S12-07",
+        "type": "comparison",
+        "question": "«Bốn điều kiện Coffman» so với các mô hình hoặc triển khai khác ở những điểm nào?"
+      },
+      {
+        "id": "Q-S12-08",
+        "type": "open_problem",
+        "question": "Vấn đề nào còn mở với «Bốn điều kiện Coffman» trong nghiên cứu và thực tiễn?"
+      },
+      {
+        "id": "Q-S12-09",
+        "type": "mechanism",
+        "question": "Vì sao chỉ khi cả bốn điều kiện cùng đúng thì deadlock mới có thể xảy ra?"
+      },
+      {
+        "id": "Q-S12-10",
+        "type": "tradeoff",
+        "question": "Từng điều kiện được thỏa trong một ví dụ hai khóa như thế nào?"
+      }
+    ],
+    "key_questions": [
+      "Q-S12-01",
+      "Q-S12-09"
+    ],
+    "constraints": {
+      "sources_per_section_min": 12,
+      "min_sources_per_claim": 2,
+      "allowed_tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "recency_window_years": null
+    }
+  },
+  "output_contract": {
+    "notes": "notes/S12.md",
+    "claims_shard": "notes/S12.claims.jsonl"
+  },
+  "created_at": "2026-12-16T16:58:55+00:00",
+  "updated_at": "2026-12-16T16:58:55+00:00"
+}

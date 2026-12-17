@@ -1,0 +1,34 @@
+{
+  "run_id": "20261216-concurrency-research",
+  "version": "1.0.0",
+  "published_at": "2026-12-17T05:31:12+00:00",
+  "formats": [
+    {
+      "format": "md",
+      "path": "research/20261216-concurrency-research/exports/20261216-concurrency-research/concurrency-research-v1.0.0.md",
+      "sha256": "3248ba9ce5ad59e11ddeb9ca6d93c2ce6f2e0000b4b391ac656665e49a2a8b5e",
+      "size_bytes": 1184669
+    }
+  ],
+  "qg_summary": {
+    "total": 14,
+    "pass": 9,
+    "fail": 1,
+    "delegated": 4
+  },
+  "limitation": true,
+  "gate": {
+    "G2": "approved",
+    "accepted_limitations": true
+  },
+  "source_hashes": {
+    "report/full.md": "3248ba9ce5ad59e11ddeb9ca6d93c2ce6f2e0000b4b391ac656665e49a2a8b5e",
+    "claims.jsonl": "65a5087993bdffc7156cdf6dbaa65b09e0504c965060b6d2b067d4b8dd8b1b87",
+    "glossary.yaml": "6f0aa138be4f1c36df17decf5db8bf2cfae2dc1cbd0232d819818dbd70d4fb9a",
+    "sources.jsonl": "ade1cc86b31f3650cf8f676a79975a074bde69a857fff76d7790ff361bfeafa6"
+  },
+  "title": "Race condition, deadlock, lock ordering, atomic vs mutex, memory model, thread pool, event loop, backpressure và vì sao code async vẫn có race",
+  "language": "vi",
+  "author": "DRP",
+  "license": "CC-BY-4.0"
+}

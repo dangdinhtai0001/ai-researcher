@@ -1,0 +1,93 @@
+{
+  "task_id": "TASK-S03-035",
+  "run_id": "20261216-concurrency-research",
+  "stage": "S3",
+  "skill": "drp-researcher",
+  "agent": "researcher",
+  "section_id": "S35",
+  "status": "ready",
+  "attempt": 1,
+  "budget": {
+    "searches": 17,
+    "fetches": 17
+  },
+  "write_scope": [
+    "notes/S35.md",
+    "notes/S35.claims.jsonl"
+  ],
+  "input_contract": {
+    "section_id": "S35",
+    "questions": [
+      {
+        "id": "Q-S35-01",
+        "type": "definition",
+        "question": "«Chẩn đoán race condition: công cụ và chiến lược» chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?"
+      },
+      {
+        "id": "Q-S35-02",
+        "type": "mechanism",
+        "question": "Cơ chế nào khiến «Chẩn đoán race condition: công cụ và chiến lược» xảy ra và diễn tiến theo những bước nào?"
+      },
+      {
+        "id": "Q-S35-03",
+        "type": "example",
+        "question": "Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Chẩn đoán race condition: công cụ và chiến lược» và kết quả đo được?"
+      },
+      {
+        "id": "Q-S35-04",
+        "type": "tradeoff",
+        "question": "Đánh đổi nào khi chọn «Chẩn đoán race condition: công cụ và chiến lược» thay vì phương án thay thế, theo tiêu chí nào?"
+      },
+      {
+        "id": "Q-S35-05",
+        "type": "pitfall",
+        "question": "Sai lầm phổ biến nào khi áp dụng «Chẩn đoán race condition: công cụ và chiến lược» và hậu quả của nó?"
+      },
+      {
+        "id": "Q-S35-06",
+        "type": "history",
+        "question": "«Chẩn đoán race condition: công cụ và chiến lược» xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?"
+      },
+      {
+        "id": "Q-S35-07",
+        "type": "comparison",
+        "question": "«Chẩn đoán race condition: công cụ và chiến lược» so với các mô hình hoặc triển khai khác ở những điểm nào?"
+      },
+      {
+        "id": "Q-S35-08",
+        "type": "open_problem",
+        "question": "Vấn đề nào còn mở với «Chẩn đoán race condition: công cụ và chiến lược» trong nghiên cứu và thực tiễn?"
+      },
+      {
+        "id": "Q-S35-09",
+        "type": "mechanism",
+        "question": "Vì sao test thông thường gần như không phát hiện được race?"
+      },
+      {
+        "id": "Q-S35-10",
+        "type": "tradeoff",
+        "question": "Race hiếm vì sao khó tái hiện?"
+      }
+    ],
+    "key_questions": [
+      "Q-S35-01",
+      "Q-S35-09"
+    ],
+    "constraints": {
+      "sources_per_section_min": 12,
+      "min_sources_per_claim": 2,
+      "allowed_tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "recency_window_years": null
+    }
+  },
+  "output_contract": {
+    "notes": "notes/S35.md",
+    "claims_shard": "notes/S35.claims.jsonl"
+  },
+  "created_at": "2026-12-16T16:58:55+00:00",
+  "updated_at": "2026-12-16T16:58:55+00:00"
+}

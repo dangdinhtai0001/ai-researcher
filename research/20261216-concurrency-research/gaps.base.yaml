@@ -1,0 +1,187 @@
+gaps:
+- id: G-S01-001
+  section: S01
+  type: insufficient_sources
+  detail: '- id: G-S01-001 section: S01 type: fetch_limited'
+  iteration: 1
+  status: open
+- id: G-S08-001
+  section: S08
+  type: insufficient_sources
+  detail: '- G-S08-001 (insufficient_sources, open): tài liệu chính thức của ARM (developer.arm.com,
+    support.arm.com) không fetch được nội dung trong phiên này; chi tiết ARM dựa vào
+    nguồn thứ cấp (Russ Cox, JSR-133 cookbook). Không bịa nội dung đã không đọc.'
+  iteration: 1
+  status: open
+- id: G-S09-001
+  section: S09
+  type: insufficient_sources
+  detail: '- id: G-S09-001 section: S09 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S11-001
+  section: S11
+  type: insufficient_sources
+  detail: '- id: G-S11-001 section: S11 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S12-001
+  section: S12
+  type: insufficient_sources
+  detail: '- G-S12-001 (insufficient_sources, open): Không fetch được OSTEP chapter
+    PDF (application/pdf) và trang ACM DL của bài Coffman 1971 (403); phần lịch sử
+    dựa vào các giáo trình đại học mô tả lại bài báo. Không bịa nội dung chưa đọc.
+    - G-S12-002 (insufficient_sources, open): Không fetch được các PDF về'
+  iteration: 1
+  status: open
+- id: G-S12-002
+  section: S12
+  type: insufficient_sources
+  detail: '- G-S12-002 (insufficient_sources, open): Không fetch được các PDF về độ
+    phức tạp của deadlock detection (NP-complete/PSPACE-complete tùy mô hình), nên
+    chưa đưa tuyên bố độ phức tạp vào claim. ## Terms'
+  iteration: 1
+  status: open
+- id: G-S13-001
+  section: S13
+  type: insufficient_sources
+  detail: '- id: G-S13-001 section: S13 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S14-001
+  section: S14
+  type: insufficient_sources
+  detail: '- Gap G-S14-001: bài Havender 1968 (IBM Systems Journal) không fetch được
+    trong phiên này (PDF bị chặn/không hỗ trợ), nên chi tiết thứ tự tài nguyên trong
+    OS/360 chưa được xác minh trực tiếp ở đây. ## Q-S14-07 (comparison): Lock ordering
+    so với các mô hình/triển khai khác ở điểm nào?'
+  iteration: 1
+  status: open
+- id: G-S15-001
+  section: S15
+  type: insufficient_sources
+  detail: '- id: G-S15-001 type: insufficient_sources detail: "16 URL đã đọc trên
+    11 domain gốc; theo định nghĩa độc lập (khác domain gốc) thiếu 1 domain để đạt
+    12. Ngân sách fetch 17 đã dùng hết (1 lần fetch PDF OSTEP thất bại do content
+    type application/pdf). Validator đếm URL vẫn đạt 16 >= 12."'
+  iteration: 1
+  status: open
+- id: G-S16-001
+  section: S16
+  type: insufficient_sources
+  detail: '- id: G-S16-001 section: S16 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S18-001
+  section: S18
+  type: insufficient_sources
+  detail: '- id: G-S18-001 section: S18 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S19-001
+  section: S19
+  type: insufficient_sources
+  detail: '- id: G-S19-001 section: S19 type: source_unreachable'
+  iteration: 1
+  status: open
+- id: G-S19-002
+  section: S19
+  type: insufficient_sources
+  detail: '- id: G-S19-002 section: S19 type: source_unreachable'
+  iteration: 1
+  status: open
+- id: G-S19-003
+  section: S19
+  type: insufficient_sources
+  detail: '- id: G-S19-003 section: S19 type: source_unreachable'
+  iteration: 1
+  status: open
+- id: G-S20-001
+  section: S20
+  type: insufficient_sources
+  detail: '- id: G-S20-001 section: S20 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S20-002
+  section: S20
+  type: insufficient_sources
+  detail: '- id: G-S20-002 section: S20 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S25-001
+  section: S25
+  type: insufficient_sources
+  detail: '- id: G-S25-001 section: S25 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S27-001
+  section: S27
+  type: insufficient_sources
+  detail: '- id: G-S27-001 section: S27 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S27-002
+  section: S27
+  type: insufficient_sources
+  detail: '- id: G-S27-002 section: S27 type: fetch_failed'
+  iteration: 1
+  status: open
+- id: G-S28-001
+  section: S28
+  type: low_confidence
+  detail: '- G-S28-001: `insufficient_sources` cho phần lowering state machine ở mức
+    implementation (Python/JS): chỉ có nguồn T3 mô tả, chưa có tài liệu T1/T2 đọc
+    được trong ngân sách; không loại bỏ claim mà hạ confidence tương ứng.'
+  iteration: 1
+  status: open
+- id: G-S29-001
+  section: S29
+  type: insufficient_sources
+  detail: '- id: G-S29-001 section: S29 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S31-001
+  section: S31
+  type: insufficient_sources
+  detail: '- id: G-S31-001 section: S31 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S32-001
+  section: S32
+  type: insufficient_sources
+  detail: '- id: G-S32-001 section: S32 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S34-001
+  section: S34
+  type: insufficient_sources
+  detail: '- id: G-S34-001 section: S34 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S35-001
+  section: S35
+  type: insufficient_sources
+  detail: '- id: G-S35-001 section: S35 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S39-001
+  section: S39
+  type: low_confidence
+  detail: 'Gap G-S39-001 (insufficient_sources, mức nhẹ): chưa tìm được bài báo bình
+    duyệt chuyên biệt về cạn bể luồng trong production trong ngân sách 17 search/17
+    fetch; bằng chứng chính đến từ tài liệu chính thức (T1) và blog kỹ thuật có tác
+    giả (T3). Không bịa nguồn để lấp.'
+  iteration: 1
+  status: open
+- id: G-S40-001
+  section: S40
+  type: insufficient_sources
+  detail: '- id: G-S40-001 section: S40 type: insufficient_sources'
+  iteration: 1
+  status: open
+- id: G-S44-001
+  section: S44
+  type: insufficient_sources
+  detail: '- id: G-S44-001 section: S44 type: insufficient_sources'
+  iteration: 1
+  status: open

@@ -1,0 +1,93 @@
+{
+  "task_id": "TASK-S03-022",
+  "run_id": "20261216-concurrency-research",
+  "stage": "S3",
+  "skill": "drp-researcher",
+  "agent": "researcher",
+  "section_id": "S22",
+  "status": "ready",
+  "attempt": 1,
+  "budget": {
+    "searches": 17,
+    "fetches": 17
+  },
+  "write_scope": [
+    "notes/S22.md",
+    "notes/S22.claims.jsonl"
+  ],
+  "input_contract": {
+    "section_id": "S22",
+    "questions": [
+      {
+        "id": "Q-S22-01",
+        "type": "definition",
+        "question": "«Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?"
+      },
+      {
+        "id": "Q-S22-02",
+        "type": "mechanism",
+        "question": "Cơ chế nào khiến «Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» xảy ra và diễn tiến theo những bước nào?"
+      },
+      {
+        "id": "Q-S22-03",
+        "type": "example",
+        "question": "Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» và kết quả đo được?"
+      },
+      {
+        "id": "Q-S22-04",
+        "type": "tradeoff",
+        "question": "Đánh đổi nào khi chọn «Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» thay vì phương án thay thế, theo tiêu chí nào?"
+      },
+      {
+        "id": "Q-S22-05",
+        "type": "pitfall",
+        "question": "Sai lầm phổ biến nào khi áp dụng «Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» và hậu quả của nó?"
+      },
+      {
+        "id": "Q-S22-06",
+        "type": "history",
+        "question": "«Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?"
+      },
+      {
+        "id": "Q-S22-07",
+        "type": "comparison",
+        "question": "«Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» so với các mô hình hoặc triển khai khác ở những điểm nào?"
+      },
+      {
+        "id": "Q-S22-08",
+        "type": "open_problem",
+        "question": "Vấn đề nào còn mở với «Cơ chế backpressure: bounded queue, credit, rate limit, load shedding» trong nghiên cứu và thực tiễn?"
+      },
+      {
+        "id": "Q-S22-09",
+        "type": "mechanism",
+        "question": "Mỗi cơ chế backpressure phù hợp với loại luồng dữ liệu nào?"
+      },
+      {
+        "id": "Q-S22-10",
+        "type": "tradeoff",
+        "question": "Bounded queue báo áp lực bằng cách nào?"
+      }
+    ],
+    "key_questions": [
+      "Q-S22-01",
+      "Q-S22-09"
+    ],
+    "constraints": {
+      "sources_per_section_min": 12,
+      "min_sources_per_claim": 2,
+      "allowed_tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "recency_window_years": null
+    }
+  },
+  "output_contract": {
+    "notes": "notes/S22.md",
+    "claims_shard": "notes/S22.claims.jsonl"
+  },
+  "created_at": "2026-12-16T16:58:55+00:00",
+  "updated_at": "2026-12-16T16:58:55+00:00"
+}

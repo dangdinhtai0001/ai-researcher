@@ -1,0 +1,2916 @@
+plan:
+  run_id: 20261216-concurrency-research
+  version: 1
+  depth_level: 4
+  budget_allocation:
+    sections_total:
+      searches: 765
+      fetches: 765
+    reserve_gap_fill:
+      searches: 235
+      fetches: 235
+  glossary_seed:
+  - term: Concurrency
+    term_vi: đồng thời
+    aliases: []
+    short_definition: Nhiều tác vụ cùng tiến triển trong khoảng thời gian chồng lấn.
+    introduced_in: S01
+    provisional: true
+  - term: Interleaving
+    term_vi: xen kẽ
+    aliases: []
+    short_definition: Thứ tự trộn các thao tác của nhiều luồng.
+    introduced_in: S01
+    provisional: true
+  - term: Shared mutable state
+    term_vi: trạng thái chia sẻ khả biến
+    aliases: []
+    short_definition: Dữ liệu nhiều luồng cùng đọc ghi và có thể thay đổi.
+    introduced_in: S01
+    provisional: true
+  - term: Race condition
+    term_vi: điều kiện tranh đua
+    aliases: []
+    short_definition: Tính đúng đắn phụ thuộc thời điểm xen kẽ các sự kiện.
+    introduced_in: S02
+    provisional: true
+  - term: Critical section
+    term_vi: vùng tới hạn
+    aliases: []
+    short_definition: Đoạn mã phải chạy loại trừ tương hỗ vì thao tác dữ liệu chia
+      sẻ.
+    introduced_in: S02
+    provisional: true
+  - term: Mutual exclusion
+    term_vi: loại trừ tương hỗ
+    aliases: []
+    short_definition: Bảo đảm mỗi thời điểm chỉ một tác nhân vào vùng tới hạn.
+    introduced_in: S02
+    provisional: true
+  - term: Data race
+    term_vi: tranh chấp dữ liệu
+    aliases: []
+    short_definition: Hai truy cập cùng địa chỉ, ít nhất một là ghi, không được sắp
+      thứ tự bởi happens-before.
+    introduced_in: S03
+    provisional: true
+  - term: Happens-before
+    term_vi: xảy ra trước
+    aliases: []
+    short_definition: Quan hệ thứ tự từng phần bảo đảm khả kiến bộ nhớ giữa các thao
+      tác.
+    introduced_in: S03
+    provisional: true
+  - term: Atomicity
+    term_vi: tính nguyên tử
+    aliases: []
+    short_definition: Một nhóm thao tác không thể bị quan sát dở dang.
+    introduced_in: S04
+    provisional: true
+  - term: Read-modify-write
+    term_vi: đọc-sửa-ghi
+    aliases: []
+    short_definition: Chuỗi ba bước đọc, tính, ghi mà không tự nguyên tử.
+    introduced_in: S04
+    provisional: true
+  - term: Mutex
+    term_vi: khóa loại trừ tương hỗ
+    aliases: []
+    short_definition: Khóa nhị phân cho phép một chủ sở hữu tại một thời điểm.
+    introduced_in: S05
+    provisional: true
+  - term: Invariant
+    term_vi: bất biến
+    aliases: []
+    short_definition: Điều kiện dữ liệu luôn đúng ngoài vùng tới hạn.
+    introduced_in: S05
+    provisional: true
+  - term: Compare-and-swap
+    term_vi: so sánh và hoán đổi
+    aliases: []
+    short_definition: Chỉ thị nguyên tử ghi giá trị mới nếu giá trị hiện tại khớp
+      mong đợi.
+    introduced_in: S06
+    provisional: true
+  - term: Spinlock
+    term_vi: khóa quay vòng
+    aliases: []
+    short_definition: Khóa chờ bằng vòng lặp bận thay vì ngủ.
+    introduced_in: S06
+    provisional: true
+  - term: Contention
+    term_vi: tranh chấp
+    aliases: []
+    short_definition: Nhiều tác nhân giành cùng tài nguyên khiến tiến độ giảm.
+    introduced_in: S06
+    provisional: true
+  - term: Memory model
+    term_vi: mô hình bộ nhớ
+    aliases: []
+    short_definition: Hợp đồng về những thứ tự đọc ghi mà chương trình được phép quan
+      sát.
+    introduced_in: S07
+    provisional: true
+  - term: Sequential consistency
+    term_vi: nhất quán tuần tự
+    aliases: []
+    short_definition: Tồn tại một thứ tự toàn cục của thao tác khớp hành vi từng luồng.
+    introduced_in: S07
+    provisional: true
+  - term: Visibility
+    term_vi: khả kiến
+    aliases: []
+    short_definition: Mức độ một lần ghi được quan sát bởi luồng khác.
+    introduced_in: S07
+    provisional: true
+  - term: Reordering
+    term_vi: tái sắp xếp
+    aliases: []
+    short_definition: Compiler hoặc CPU đổi thứ tự truy cập bộ nhớ quan sát được.
+    introduced_in: S08
+    provisional: true
+  - term: Memory barrier
+    term_vi: hàng rào bộ nhớ
+    aliases: []
+    short_definition: Chỉ thị ngăn tái sắp xếp qua một điểm.
+    introduced_in: S08
+    provisional: true
+  - term: Acquire semantics
+    term_vi: ngữ nghĩa acquire
+    aliases: []
+    short_definition: Thao tác đọc không được dời lên trước điểm acquire.
+    introduced_in: S09
+    provisional: true
+  - term: Release semantics
+    term_vi: ngữ nghĩa release
+    aliases: []
+    short_definition: Thao tác ghi không được dời xuống sau điểm release.
+    introduced_in: S09
+    provisional: true
+  - term: Cache coherence
+    term_vi: nhất quán cache
+    aliases: []
+    short_definition: Mọi bộ xử lý thấy cùng thứ tự cho một địa chỉ.
+    introduced_in: S10
+    provisional: true
+  - term: False sharing
+    term_vi: chia sẻ giả
+    aliases: []
+    short_definition: Hai biến độc lập nằm chung dòng cache gây tranh chấp.
+    introduced_in: S10
+    provisional: true
+  - term: Deadlock
+    term_vi: khóa chết
+    aliases: []
+    short_definition: Tập tác nhân chờ vĩnh viễn tạo chu trình.
+    introduced_in: S11
+    provisional: true
+  - term: Wait-for graph
+    term_vi: đồ thị chờ
+    aliases: []
+    short_definition: Đồ thị tác nhân chờ tài nguyên do tác nhân khác giữ.
+    introduced_in: S11
+    provisional: true
+  - term: Livelock
+    term_vi: khóa sống
+    aliases: []
+    short_definition: Tác nhân vẫn chạy nhưng không tiến triển vì phản ứng qua lại.
+    introduced_in: S11
+    provisional: true
+  - term: Coffman conditions
+    term_vi: điều kiện Coffman
+    aliases: []
+    short_definition: 'Bốn điều kiện cần cho deadlock: loại trừ, giữ-chờ, không tước
+      đoạt, chờ vòng tròn.'
+    introduced_in: S12
+    provisional: true
+  - term: Lock ordering
+    term_vi: thứ tự khóa
+    aliases: []
+    short_definition: Quy ước acquire khóa theo một thứ tự toàn cục để phá chờ vòng
+      tròn.
+    introduced_in: S14
+    provisional: true
+  - term: Thread pool
+    term_vi: bể luồng
+    aliases: []
+    short_definition: Tập luồng cố định nhận việc từ hàng đợi.
+    introduced_in: S17
+    provisional: true
+  - term: Work stealing
+    term_vi: trộm việc
+    aliases: []
+    short_definition: Worker rảnh lấy việc từ deque của worker khác.
+    introduced_in: S19
+    provisional: true
+  - term: Bounded queue
+    term_vi: hàng đợi có giới hạn
+    aliases: []
+    short_definition: Hàng đợi có sức chứa hữu hạn, tạo áp lực ngược tự nhiên.
+    introduced_in: S20
+    provisional: true
+  - term: Backpressure
+    term_vi: áp lực ngược
+    aliases: []
+    short_definition: Tín hiệu từ consumer chậm buộc producer giảm tốc.
+    introduced_in: S21
+    provisional: true
+  - term: Little's law
+    term_vi: định luật Little
+    aliases: []
+    short_definition: Số việc trong hệ bằng tốc độ đến nhân thời gian nằm lại.
+    introduced_in: S21
+    provisional: true
+  - term: Event loop
+    term_vi: vòng lặp sự kiện
+    aliases: []
+    short_definition: Vòng lặp một luồng poll sự kiện và chạy callback.
+    introduced_in: S25
+    provisional: true
+  - term: Microtask
+    term_vi: vi tác vụ
+    aliases: []
+    short_definition: Tác vụ được xử lý hết trước khi chuyển bước tiếp theo của vòng
+      lặp.
+    introduced_in: S26
+    provisional: true
+  - term: Continuation
+    term_vi: phần tiếp tục
+    aliases: []
+    short_definition: Phần còn lại của hàm được đăng ký chạy lại sau await.
+    introduced_in: S27
+    provisional: true
+  - term: Await point
+    term_vi: điểm chờ
+    aliases: []
+    short_definition: Vị trí await nơi quyền điều khiển có thể bị nhường cho continuation
+      khác.
+    introduced_in: S28
+    provisional: true
+  - term: Check-then-act
+    term_vi: kiểm tra rồi hành động
+    aliases: []
+    short_definition: Quyết định dựa trên trạng thái có thể đổi trước khi hành động.
+    introduced_in: S29
+    provisional: true
+  - term: Async mutex
+    term_vi: khóa bất đồng bộ
+    aliases: []
+    short_definition: Khóa giữ được qua await bằng hàng đợi promise.
+    introduced_in: S30
+    provisional: true
+  - term: Worker pool
+    term_vi: bể công nhân
+    aliases: []
+    short_definition: Tập luồng xử lý các tác vụ blocking thay cho event loop.
+    introduced_in: S31
+    provisional: true
+  - term: Cancellation
+    term_vi: hủy
+    aliases: []
+    short_definition: Yêu cầu dừng tác vụ có thể đến đồng thời với hoàn thành.
+    introduced_in: S33
+    provisional: true
+  - term: ThreadSanitizer
+    term_vi: công cụ TSan
+    aliases: []
+    short_definition: Công cụ phát hiện data race động dựa trên happens-before.
+    introduced_in: S35
+    provisional: true
+  - term: Lockdep
+    term_vi: bộ kiểm thứ tự khóa
+    aliases: []
+    short_definition: Công cụ kernel chứng minh thứ tự khóa bất khả thi từ trước.
+    introduced_in: S36
+    provisional: true
+  - term: Structured concurrency
+    term_vi: đồng thời có cấu trúc
+    aliases: []
+    short_definition: Tác vụ con thuộc phạm vi tác vụ cha và kết thúc theo nó.
+    introduced_in: S44
+    provisional: true
+  sections:
+  - section_id: S01
+    task_id: TASK-S03-001
+    questions:
+    - id: Q-S01-01
+      type: definition
+      question: '«Đồng thời là gì: khi thứ tự thực thi trở thành biến số» chính xác
+        là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S01-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Đồng thời là gì: khi thứ tự thực thi trở thành
+        biến số» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S01-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Đồng thời là gì:
+        khi thứ tự thực thi trở thành biến số» và kết quả đo được?'
+    - id: Q-S01-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Đồng thời là gì: khi thứ tự thực thi trở thành
+        biến số» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S01-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Đồng thời là gì: khi thứ tự thực
+        thi trở thành biến số» và hậu quả của nó?'
+    - id: Q-S01-06
+      type: history
+      question: '«Đồng thời là gì: khi thứ tự thực thi trở thành biến số» xuất phát
+        từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S01-07
+      type: comparison
+      question: '«Đồng thời là gì: khi thứ tự thực thi trở thành biến số» so với các
+        mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S01-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Đồng thời là gì: khi thứ tự thực thi trở thành
+        biến số» trong nghiên cứu và thực tiễn?'
+    - id: Q-S01-09
+      type: mechanism
+      question: Vì sao hai chương trình cùng mã nguồn lại có thể cho kết quả khác
+        nhau khi chạy đồng thời?
+    - id: Q-S01-10
+      type: tradeoff
+      question: Thứ tự xen kẽ nào là có thể khi hai luồng cùng đọc và ghi một biến?
+    key_questions:
+    - Q-S01-01
+    - Q-S01-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S01.md
+      claims_path: notes/S01.claims.jsonl
+  - section_id: S02
+    task_id: TASK-S03-002
+    questions:
+    - id: Q-S02-01
+      type: definition
+      question: '«Race condition: định nghĩa, critical section và điều kiện cần» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S02-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Race condition: định nghĩa, critical section và
+        điều kiện cần» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S02-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Race condition:
+        định nghĩa, critical section và điều kiện cần» và kết quả đo được?'
+    - id: Q-S02-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Race condition: định nghĩa, critical section
+        và điều kiện cần» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S02-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Race condition: định nghĩa, critical
+        section và điều kiện cần» và hậu quả của nó?'
+    - id: Q-S02-06
+      type: history
+      question: '«Race condition: định nghĩa, critical section và điều kiện cần» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S02-07
+      type: comparison
+      question: '«Race condition: định nghĩa, critical section và điều kiện cần» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S02-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Race condition: định nghĩa, critical section
+        và điều kiện cần» trong nghiên cứu và thực tiễn?'
+    - id: Q-S02-09
+      type: mechanism
+      question: Một race condition cần những điều kiện nào để xuất hiện?
+    - id: Q-S02-10
+      type: tradeoff
+      question: Khi nào hai thao tác được gọi là xen kẽ nguy hiểm?
+    key_questions:
+    - Q-S02-01
+    - Q-S02-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S02.md
+      claims_path: notes/S02.claims.jsonl
+  - section_id: S03
+    task_id: TASK-S03-003
+    questions:
+    - id: Q-S03-01
+      type: definition
+      question: «Data race khác race condition ở đâu» chính xác là gì, gồm những khái
+        niệm con nào và không bao gồm gì?
+    - id: Q-S03-02
+      type: mechanism
+      question: Cơ chế nào khiến «Data race khác race condition ở đâu» xảy ra và diễn
+        tiến theo những bước nào?
+    - id: Q-S03-03
+      type: example
+      question: Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Data race khác
+        race condition ở đâu» và kết quả đo được?
+    - id: Q-S03-04
+      type: tradeoff
+      question: Đánh đổi nào khi chọn «Data race khác race condition ở đâu» thay vì
+        phương án thay thế, theo tiêu chí nào?
+    - id: Q-S03-05
+      type: pitfall
+      question: Sai lầm phổ biến nào khi áp dụng «Data race khác race condition ở
+        đâu» và hậu quả của nó?
+    - id: Q-S03-06
+      type: history
+      question: «Data race khác race condition ở đâu» xuất phát từ bối cảnh lịch sử
+        và thiết kế nào, và đã tiến hóa ra sao?
+    - id: Q-S03-07
+      type: comparison
+      question: «Data race khác race condition ở đâu» so với các mô hình hoặc triển
+        khai khác ở những điểm nào?
+    - id: Q-S03-08
+      type: open_problem
+      question: Vấn đề nào còn mở với «Data race khác race condition ở đâu» trong
+        nghiên cứu và thực tiễn?
+    - id: Q-S03-09
+      type: mechanism
+      question: Vì sao một chương trình không có data race vẫn có thể sai vì race
+        condition, và ngược lại?
+    - id: Q-S03-10
+      type: tradeoff
+      question: Data race được định nghĩa chính xác bằng happens-before như thế nào?
+    key_questions:
+    - Q-S03-01
+    - Q-S03-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S03.md
+      claims_path: notes/S03.claims.jsonl
+  - section_id: S04
+    task_id: TASK-S03-004
+    questions:
+    - id: Q-S04-01
+      type: definition
+      question: '«Atomicity: từ chỉ thị phần cứng đến giao dịch logic» chính xác là
+        gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S04-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Atomicity: từ chỉ thị phần cứng đến giao dịch logic»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S04-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Atomicity: từ
+        chỉ thị phần cứng đến giao dịch logic» và kết quả đo được?'
+    - id: Q-S04-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Atomicity: từ chỉ thị phần cứng đến giao dịch
+        logic» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S04-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Atomicity: từ chỉ thị phần cứng
+        đến giao dịch logic» và hậu quả của nó?'
+    - id: Q-S04-06
+      type: history
+      question: '«Atomicity: từ chỉ thị phần cứng đến giao dịch logic» xuất phát từ
+        bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S04-07
+      type: comparison
+      question: '«Atomicity: từ chỉ thị phần cứng đến giao dịch logic» so với các
+        mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S04-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Atomicity: từ chỉ thị phần cứng đến giao dịch
+        logic» trong nghiên cứu và thực tiễn?'
+    - id: Q-S04-09
+      type: mechanism
+      question: '"Atomic" ở mức nào thì đảm bảo điều gì?'
+    - id: Q-S04-10
+      type: tradeoff
+      question: Một lệnh máy atomic đảm bảo điều gì với các luồng khác?
+    key_questions:
+    - Q-S04-01
+    - Q-S04-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S04.md
+      claims_path: notes/S04.claims.jsonl
+  - section_id: S05
+    task_id: TASK-S03-005
+    questions:
+    - id: Q-S05-01
+      type: definition
+      question: '«Mutex: loại trừ tương hỗ và vòng đời khóa» chính xác là gì, gồm
+        những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S05-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Mutex: loại trừ tương hỗ và vòng đời khóa» xảy
+        ra và diễn tiến theo những bước nào?'
+    - id: Q-S05-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Mutex: loại trừ
+        tương hỗ và vòng đời khóa» và kết quả đo được?'
+    - id: Q-S05-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Mutex: loại trừ tương hỗ và vòng đời khóa»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S05-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Mutex: loại trừ tương hỗ và vòng
+        đời khóa» và hậu quả của nó?'
+    - id: Q-S05-06
+      type: history
+      question: '«Mutex: loại trừ tương hỗ và vòng đời khóa» xuất phát từ bối cảnh
+        lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S05-07
+      type: comparison
+      question: '«Mutex: loại trừ tương hỗ và vòng đời khóa» so với các mô hình hoặc
+        triển khai khác ở những điểm nào?'
+    - id: Q-S05-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Mutex: loại trừ tương hỗ và vòng đời khóa»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S05-09
+      type: mechanism
+      question: 'Mutex thực sự bảo vệ điều gì: biến, đoạn mã hay bất biến?'
+    - id: Q-S05-10
+      type: tradeoff
+      question: Acquire và release tạo ra quan hệ gì giữa các luồng?
+    key_questions:
+    - Q-S05-01
+    - Q-S05-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S05.md
+      claims_path: notes/S05.claims.jsonl
+  - section_id: S06
+    task_id: TASK-S03-006
+    questions:
+    - id: Q-S06-01
+      type: definition
+      question: '«Atomic vs mutex: chi phí, bảo đảm và lựa chọn» chính xác là gì,
+        gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S06-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Atomic vs mutex: chi phí, bảo đảm và lựa chọn»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S06-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Atomic vs mutex:
+        chi phí, bảo đảm và lựa chọn» và kết quả đo được?'
+    - id: Q-S06-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Atomic vs mutex: chi phí, bảo đảm và lựa chọn»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S06-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Atomic vs mutex: chi phí, bảo đảm
+        và lựa chọn» và hậu quả của nó?'
+    - id: Q-S06-06
+      type: history
+      question: '«Atomic vs mutex: chi phí, bảo đảm và lựa chọn» xuất phát từ bối
+        cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S06-07
+      type: comparison
+      question: '«Atomic vs mutex: chi phí, bảo đảm và lựa chọn» so với các mô hình
+        hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S06-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Atomic vs mutex: chi phí, bảo đảm và lựa chọn»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S06-09
+      type: mechanism
+      question: Khi nào atomic thắng mutex và khi nào mutex là lựa chọn đúng?
+    - id: Q-S06-10
+      type: tradeoff
+      question: Atomic đảm bảo được gì mà mutex không cần?
+    key_questions:
+    - Q-S06-01
+    - Q-S06-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S06.md
+      claims_path: notes/S06.claims.jsonl
+  - section_id: S07
+    task_id: TASK-S03-007
+    questions:
+    - id: Q-S07-01
+      type: definition
+      question: '«Memory model: sequential consistency và happens-before» chính xác
+        là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S07-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Memory model: sequential consistency và happens-before»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S07-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Memory model:
+        sequential consistency và happens-before» và kết quả đo được?'
+    - id: Q-S07-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Memory model: sequential consistency và happens-before»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S07-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Memory model: sequential consistency
+        và happens-before» và hậu quả của nó?'
+    - id: Q-S07-06
+      type: history
+      question: '«Memory model: sequential consistency và happens-before» xuất phát
+        từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S07-07
+      type: comparison
+      question: '«Memory model: sequential consistency và happens-before» so với các
+        mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S07-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Memory model: sequential consistency và happens-before»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S07-09
+      type: mechanism
+      question: Vì sao cần một mô hình bộ nhớ thay vì chỉ nói "đọc thấy giá trị mới
+        nhất"?
+    - id: Q-S07-10
+      type: tradeoff
+      question: Sequential consistency nói gì và vì sao nó quá đắt?
+    key_questions:
+    - Q-S07-01
+    - Q-S07-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S07.md
+      claims_path: notes/S07.claims.jsonl
+  - section_id: S08
+    task_id: TASK-S03-008
+    questions:
+    - id: Q-S08-01
+      type: definition
+      question: '«Reordering: trình biên dịch và CPU được phép đổi thứ tự gì» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S08-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Reordering: trình biên dịch và CPU được phép đổi
+        thứ tự gì» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S08-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Reordering: trình
+        biên dịch và CPU được phép đổi thứ tự gì» và kết quả đo được?'
+    - id: Q-S08-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Reordering: trình biên dịch và CPU được phép
+        đổi thứ tự gì» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S08-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Reordering: trình biên dịch và
+        CPU được phép đổi thứ tự gì» và hậu quả của nó?'
+    - id: Q-S08-06
+      type: history
+      question: '«Reordering: trình biên dịch và CPU được phép đổi thứ tự gì» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S08-07
+      type: comparison
+      question: '«Reordering: trình biên dịch và CPU được phép đổi thứ tự gì» so với
+        các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S08-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Reordering: trình biên dịch và CPU được phép
+        đổi thứ tự gì» trong nghiên cứu và thực tiễn?'
+    - id: Q-S08-09
+      type: mechanism
+      question: Những phép đổi thứ tự nào là hợp lệ và chúng phá trực giác ở đâu?
+    - id: Q-S08-10
+      type: tradeoff
+      question: Compiler được phép dịch chuyển những truy cập nào?
+    key_questions:
+    - Q-S08-01
+    - Q-S08-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S08.md
+      claims_path: notes/S08.claims.jsonl
+  - section_id: S09
+    task_id: TASK-S03-009
+    questions:
+    - id: Q-S09-01
+      type: definition
+      question: '«Memory ordering trong thực hành: relaxed, acquire, release, seq_cst»
+        chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S09-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Memory ordering trong thực hành: relaxed, acquire,
+        release, seq_cst» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S09-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Memory ordering
+        trong thực hành: relaxed, acquire, release, seq_cst» và kết quả đo được?'
+    - id: Q-S09-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Memory ordering trong thực hành: relaxed,
+        acquire, release, seq_cst» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S09-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Memory ordering trong thực hành:
+        relaxed, acquire, release, seq_cst» và hậu quả của nó?'
+    - id: Q-S09-06
+      type: history
+      question: '«Memory ordering trong thực hành: relaxed, acquire, release, seq_cst»
+        xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S09-07
+      type: comparison
+      question: '«Memory ordering trong thực hành: relaxed, acquire, release, seq_cst»
+        so với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S09-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Memory ordering trong thực hành: relaxed,
+        acquire, release, seq_cst» trong nghiên cứu và thực tiễn?'
+    - id: Q-S09-09
+      type: mechanism
+      question: Bốn mức memory order mua được những bảo đảm nào với giá nào?
+    - id: Q-S09-10
+      type: tradeoff
+      question: Release và acquire ghép lại tạo ra cạnh happens-before nào?
+    key_questions:
+    - Q-S09-01
+    - Q-S09-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S09.md
+      claims_path: notes/S09.claims.jsonl
+  - section_id: S10
+    task_id: TASK-S03-010
+    questions:
+    - id: Q-S10-01
+      type: definition
+      question: '«Visibility và cache coherence: vì sao dữ liệu "cũ" vẫn đọc được»
+        chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S10-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Visibility và cache coherence: vì sao dữ liệu "cũ"
+        vẫn đọc được» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S10-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Visibility và
+        cache coherence: vì sao dữ liệu "cũ" vẫn đọc được» và kết quả đo được?'
+    - id: Q-S10-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Visibility và cache coherence: vì sao dữ liệu
+        "cũ" vẫn đọc được» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S10-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Visibility và cache coherence:
+        vì sao dữ liệu "cũ" vẫn đọc được» và hậu quả của nó?'
+    - id: Q-S10-06
+      type: history
+      question: '«Visibility và cache coherence: vì sao dữ liệu "cũ" vẫn đọc được»
+        xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S10-07
+      type: comparison
+      question: '«Visibility và cache coherence: vì sao dữ liệu "cũ" vẫn đọc được»
+        so với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S10-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Visibility và cache coherence: vì sao dữ liệu
+        "cũ" vẫn đọc được» trong nghiên cứu và thực tiễn?'
+    - id: Q-S10-09
+      type: mechanism
+      question: Nếu cache phần cứng vẫn nhất quán thì vì sao chương trình vẫn thấy
+        dữ liệu cũ?
+    - id: Q-S10-10
+      type: tradeoff
+      question: Coherence bảo đảm gì cho một địa chỉ?
+    key_questions:
+    - Q-S10-01
+    - Q-S10-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S10.md
+      claims_path: notes/S10.claims.jsonl
+  - section_id: S11
+    task_id: TASK-S03-011
+    questions:
+    - id: Q-S11-01
+      type: definition
+      question: '«Deadlock: định nghĩa bằng chu trình chờ» chính xác là gì, gồm những
+        khái niệm con nào và không bao gồm gì?'
+    - id: Q-S11-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Deadlock: định nghĩa bằng chu trình chờ» xảy ra
+        và diễn tiến theo những bước nào?'
+    - id: Q-S11-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Deadlock: định
+        nghĩa bằng chu trình chờ» và kết quả đo được?'
+    - id: Q-S11-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Deadlock: định nghĩa bằng chu trình chờ» thay
+        vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S11-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Deadlock: định nghĩa bằng chu trình
+        chờ» và hậu quả của nó?'
+    - id: Q-S11-06
+      type: history
+      question: '«Deadlock: định nghĩa bằng chu trình chờ» xuất phát từ bối cảnh lịch
+        sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S11-07
+      type: comparison
+      question: '«Deadlock: định nghĩa bằng chu trình chờ» so với các mô hình hoặc
+        triển khai khác ở những điểm nào?'
+    - id: Q-S11-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Deadlock: định nghĩa bằng chu trình chờ» trong
+        nghiên cứu và thực tiễn?'
+    - id: Q-S11-09
+      type: mechanism
+      question: Làm sao phân biệt deadlock với chậm hoặc livelock?
+    - id: Q-S11-10
+      type: tradeoff
+      question: Chu trình chờ được vẽ từ đồ thị cấp phát tài nguyên như thế nào?
+    key_questions:
+    - Q-S11-01
+    - Q-S11-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S11.md
+      claims_path: notes/S11.claims.jsonl
+  - section_id: S12
+    task_id: TASK-S03-012
+    questions:
+    - id: Q-S12-01
+      type: definition
+      question: «Bốn điều kiện Coffman» chính xác là gì, gồm những khái niệm con nào
+        và không bao gồm gì?
+    - id: Q-S12-02
+      type: mechanism
+      question: Cơ chế nào khiến «Bốn điều kiện Coffman» xảy ra và diễn tiến theo
+        những bước nào?
+    - id: Q-S12-03
+      type: example
+      question: Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Bốn điều kiện Coffman»
+        và kết quả đo được?
+    - id: Q-S12-04
+      type: tradeoff
+      question: Đánh đổi nào khi chọn «Bốn điều kiện Coffman» thay vì phương án thay
+        thế, theo tiêu chí nào?
+    - id: Q-S12-05
+      type: pitfall
+      question: Sai lầm phổ biến nào khi áp dụng «Bốn điều kiện Coffman» và hậu quả
+        của nó?
+    - id: Q-S12-06
+      type: history
+      question: «Bốn điều kiện Coffman» xuất phát từ bối cảnh lịch sử và thiết kế
+        nào, và đã tiến hóa ra sao?
+    - id: Q-S12-07
+      type: comparison
+      question: «Bốn điều kiện Coffman» so với các mô hình hoặc triển khai khác ở
+        những điểm nào?
+    - id: Q-S12-08
+      type: open_problem
+      question: Vấn đề nào còn mở với «Bốn điều kiện Coffman» trong nghiên cứu và
+        thực tiễn?
+    - id: Q-S12-09
+      type: mechanism
+      question: Vì sao chỉ khi cả bốn điều kiện cùng đúng thì deadlock mới có thể
+        xảy ra?
+    - id: Q-S12-10
+      type: tradeoff
+      question: Từng điều kiện được thỏa trong một ví dụ hai khóa như thế nào?
+    key_questions:
+    - Q-S12-01
+    - Q-S12-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S12.md
+      claims_path: notes/S12.claims.jsonl
+  - section_id: S13
+    task_id: TASK-S03-013
+    questions:
+    - id: Q-S13-01
+      type: definition
+      question: '«Phá deadlock: prevention, avoidance, detection, recovery» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S13-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Phá deadlock: prevention, avoidance, detection,
+        recovery» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S13-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Phá deadlock:
+        prevention, avoidance, detection, recovery» và kết quả đo được?'
+    - id: Q-S13-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Phá deadlock: prevention, avoidance, detection,
+        recovery» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S13-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Phá deadlock: prevention, avoidance,
+        detection, recovery» và hậu quả của nó?'
+    - id: Q-S13-06
+      type: history
+      question: '«Phá deadlock: prevention, avoidance, detection, recovery» xuất phát
+        từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S13-07
+      type: comparison
+      question: '«Phá deadlock: prevention, avoidance, detection, recovery» so với
+        các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S13-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Phá deadlock: prevention, avoidance, detection,
+        recovery» trong nghiên cứu và thực tiễn?'
+    - id: Q-S13-09
+      type: mechanism
+      question: Nên ngăn deadlock từ đầu hay phát hiện và phục hồi?
+    - id: Q-S13-10
+      type: tradeoff
+      question: Prevention phá điều kiện nào và hạn chế gì?
+    key_questions:
+    - Q-S13-01
+    - Q-S13-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S13.md
+      claims_path: notes/S13.claims.jsonl
+  - section_id: S14
+    task_id: TASK-S03-014
+    questions:
+    - id: Q-S14-01
+      type: definition
+      question: '«Lock ordering: thứ tự toàn cục phá chu trình chờ» chính xác là gì,
+        gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S14-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Lock ordering: thứ tự toàn cục phá chu trình chờ»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S14-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Lock ordering:
+        thứ tự toàn cục phá chu trình chờ» và kết quả đo được?'
+    - id: Q-S14-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Lock ordering: thứ tự toàn cục phá chu trình
+        chờ» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S14-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Lock ordering: thứ tự toàn cục
+        phá chu trình chờ» và hậu quả của nó?'
+    - id: Q-S14-06
+      type: history
+      question: '«Lock ordering: thứ tự toàn cục phá chu trình chờ» xuất phát từ bối
+        cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S14-07
+      type: comparison
+      question: '«Lock ordering: thứ tự toàn cục phá chu trình chờ» so với các mô
+        hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S14-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Lock ordering: thứ tự toàn cục phá chu trình
+        chờ» trong nghiên cứu và thực tiễn?'
+    - id: Q-S14-09
+      type: mechanism
+      question: Vì sao một thứ tự toàn cục của các khóa là đủ để loại bỏ deadlock?
+    - id: Q-S14-10
+      type: tradeoff
+      question: Thứ tự từng phần cần điều kiện gì để mọi cặp khóa so sánh được?
+    key_questions:
+    - Q-S14-01
+    - Q-S14-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S14.md
+      claims_path: notes/S14.claims.jsonl
+  - section_id: S15
+    task_id: TASK-S03-015
+    questions:
+    - id: Q-S15-01
+      type: definition
+      question: '«Lock ordering trong thực tế: khóa lồng, try-lock và timeout» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S15-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Lock ordering trong thực tế: khóa lồng, try-lock
+        và timeout» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S15-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Lock ordering
+        trong thực tế: khóa lồng, try-lock và timeout» và kết quả đo được?'
+    - id: Q-S15-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Lock ordering trong thực tế: khóa lồng, try-lock
+        và timeout» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S15-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Lock ordering trong thực tế: khóa
+        lồng, try-lock và timeout» và hậu quả của nó?'
+    - id: Q-S15-06
+      type: history
+      question: '«Lock ordering trong thực tế: khóa lồng, try-lock và timeout» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S15-07
+      type: comparison
+      question: '«Lock ordering trong thực tế: khóa lồng, try-lock và timeout» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S15-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Lock ordering trong thực tế: khóa lồng, try-lock
+        và timeout» trong nghiên cứu và thực tiễn?'
+    - id: Q-S15-09
+      type: mechanism
+      question: Khi không thể áp một thứ tự toàn cục, còn những kỹ thuật nào chống
+        deadlock?
+    - id: Q-S15-10
+      type: tradeoff
+      question: Try-lock phá chu trình chờ ở đâu?
+    key_questions:
+    - Q-S15-01
+    - Q-S15-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S15.md
+      claims_path: notes/S15.claims.jsonl
+  - section_id: S16
+    task_id: TASK-S03-016
+    questions:
+    - id: Q-S16-01
+      type: definition
+      question: '«Deadlock không do mutex: thread pool, message passing, database»
+        chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S16-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Deadlock không do mutex: thread pool, message passing,
+        database» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S16-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Deadlock không
+        do mutex: thread pool, message passing, database» và kết quả đo được?'
+    - id: Q-S16-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Deadlock không do mutex: thread pool, message
+        passing, database» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S16-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Deadlock không do mutex: thread
+        pool, message passing, database» và hậu quả của nó?'
+    - id: Q-S16-06
+      type: history
+      question: '«Deadlock không do mutex: thread pool, message passing, database»
+        xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S16-07
+      type: comparison
+      question: '«Deadlock không do mutex: thread pool, message passing, database»
+        so với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S16-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Deadlock không do mutex: thread pool, message
+        passing, database» trong nghiên cứu và thực tiễn?'
+    - id: Q-S16-09
+      type: mechanism
+      question: Vì sao deadlock vẫn xuất hiện khi không có khóa nào được acquire lồng
+        nhau?
+    - id: Q-S16-10
+      type: tradeoff
+      question: Thread pool có thể tạo chu trình chờ giữa các task như thế nào?
+    key_questions:
+    - Q-S16-01
+    - Q-S16-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S16.md
+      claims_path: notes/S16.claims.jsonl
+  - section_id: S17
+    task_id: TASK-S03-017
+    questions:
+    - id: Q-S17-01
+      type: definition
+      question: '«Thread pool: kiến trúc và vòng đời» chính xác là gì, gồm những khái
+        niệm con nào và không bao gồm gì?'
+    - id: Q-S17-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Thread pool: kiến trúc và vòng đời» xảy ra và diễn
+        tiến theo những bước nào?'
+    - id: Q-S17-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Thread pool: kiến
+        trúc và vòng đời» và kết quả đo được?'
+    - id: Q-S17-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Thread pool: kiến trúc và vòng đời» thay vì
+        phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S17-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Thread pool: kiến trúc và vòng
+        đời» và hậu quả của nó?'
+    - id: Q-S17-06
+      type: history
+      question: '«Thread pool: kiến trúc và vòng đời» xuất phát từ bối cảnh lịch sử
+        và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S17-07
+      type: comparison
+      question: '«Thread pool: kiến trúc và vòng đời» so với các mô hình hoặc triển
+        khai khác ở những điểm nào?'
+    - id: Q-S17-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Thread pool: kiến trúc và vòng đời» trong
+        nghiên cứu và thực tiễn?'
+    - id: Q-S17-09
+      type: mechanism
+      question: Thread pool thực chất tối ưu điều gì so với tạo thread theo yêu cầu?
+    - id: Q-S17-10
+      type: tradeoff
+      question: Tạo thread mới đắt ở đâu?
+    key_questions:
+    - Q-S17-01
+    - Q-S17-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S17.md
+      claims_path: notes/S17.claims.jsonl
+  - section_id: S18
+    task_id: TASK-S03-018
+    questions:
+    - id: Q-S18-01
+      type: definition
+      question: '«Kích thước thread pool: CPU-bound, I/O-bound và Little''s law» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S18-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Kích thước thread pool: CPU-bound, I/O-bound và
+        Little''s law» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S18-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Kích thước thread
+        pool: CPU-bound, I/O-bound và Little''s law» và kết quả đo được?'
+    - id: Q-S18-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Kích thước thread pool: CPU-bound, I/O-bound
+        và Little''s law» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S18-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Kích thước thread pool: CPU-bound,
+        I/O-bound và Little''s law» và hậu quả của nó?'
+    - id: Q-S18-06
+      type: history
+      question: '«Kích thước thread pool: CPU-bound, I/O-bound và Little''s law» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S18-07
+      type: comparison
+      question: '«Kích thước thread pool: CPU-bound, I/O-bound và Little''s law» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S18-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Kích thước thread pool: CPU-bound, I/O-bound
+        và Little''s law» trong nghiên cứu và thực tiễn?'
+    - id: Q-S18-09
+      type: mechanism
+      question: Có công thức nào cho kích thước pool đúng không?
+    - id: Q-S18-10
+      type: tradeoff
+      question: Với workload CPU-bound, pool lớn hơn số nhân có lợi gì?
+    key_questions:
+    - Q-S18-01
+    - Q-S18-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S18.md
+      claims_path: notes/S18.claims.jsonl
+  - section_id: S19
+    task_id: TASK-S03-019
+    questions:
+    - id: Q-S19-01
+      type: definition
+      question: «Work stealing và fork-join» chính xác là gì, gồm những khái niệm
+        con nào và không bao gồm gì?
+    - id: Q-S19-02
+      type: mechanism
+      question: Cơ chế nào khiến «Work stealing và fork-join» xảy ra và diễn tiến
+        theo những bước nào?
+    - id: Q-S19-03
+      type: example
+      question: Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Work stealing và
+        fork-join» và kết quả đo được?
+    - id: Q-S19-04
+      type: tradeoff
+      question: Đánh đổi nào khi chọn «Work stealing và fork-join» thay vì phương
+        án thay thế, theo tiêu chí nào?
+    - id: Q-S19-05
+      type: pitfall
+      question: Sai lầm phổ biến nào khi áp dụng «Work stealing và fork-join» và hậu
+        quả của nó?
+    - id: Q-S19-06
+      type: history
+      question: «Work stealing và fork-join» xuất phát từ bối cảnh lịch sử và thiết
+        kế nào, và đã tiến hóa ra sao?
+    - id: Q-S19-07
+      type: comparison
+      question: «Work stealing và fork-join» so với các mô hình hoặc triển khai khác
+        ở những điểm nào?
+    - id: Q-S19-08
+      type: open_problem
+      question: Vấn đề nào còn mở với «Work stealing và fork-join» trong nghiên cứu
+        và thực tiễn?
+    - id: Q-S19-09
+      type: mechanism
+      question: Vì sao mỗi thread một deque riêng lại giảm tranh chấp so với một queue
+        chung?
+    - id: Q-S19-10
+      type: tradeoff
+      question: Hàng đợi chung tranh chấp ở đâu khi số worker tăng?
+    key_questions:
+    - Q-S19-01
+    - Q-S19-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S19.md
+      claims_path: notes/S19.claims.jsonl
+  - section_id: S20
+    task_id: TASK-S03-020
+    questions:
+    - id: Q-S20-01
+      type: definition
+      question: '«Hàng đợi task: bounded, unbounded, blocking và non-blocking» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S20-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Hàng đợi task: bounded, unbounded, blocking và
+        non-blocking» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S20-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Hàng đợi task:
+        bounded, unbounded, blocking và non-blocking» và kết quả đo được?'
+    - id: Q-S20-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Hàng đợi task: bounded, unbounded, blocking
+        và non-blocking» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S20-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Hàng đợi task: bounded, unbounded,
+        blocking và non-blocking» và hậu quả của nó?'
+    - id: Q-S20-06
+      type: history
+      question: '«Hàng đợi task: bounded, unbounded, blocking và non-blocking» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S20-07
+      type: comparison
+      question: '«Hàng đợi task: bounded, unbounded, blocking và non-blocking» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S20-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Hàng đợi task: bounded, unbounded, blocking
+        và non-blocking» trong nghiên cứu và thực tiễn?'
+    - id: Q-S20-09
+      type: mechanism
+      question: Hàng đợi vô hạn trông an toàn nhưng thực chất che giấu điều gì?
+    - id: Q-S20-10
+      type: tradeoff
+      question: Khi producer nhanh hơn consumer, điều gì xảy ra với hàng đợi vô hạn?
+    key_questions:
+    - Q-S20-01
+    - Q-S20-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S20.md
+      claims_path: notes/S20.claims.jsonl
+  - section_id: S21
+    task_id: TASK-S03-021
+    questions:
+    - id: Q-S21-01
+      type: definition
+      question: '«Backpressure: định nghĩa và Little''s law» chính xác là gì, gồm
+        những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S21-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Backpressure: định nghĩa và Little''s law» xảy
+        ra và diễn tiến theo những bước nào?'
+    - id: Q-S21-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Backpressure:
+        định nghĩa và Little''s law» và kết quả đo được?'
+    - id: Q-S21-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Backpressure: định nghĩa và Little''s law»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S21-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Backpressure: định nghĩa và Little''s
+        law» và hậu quả của nó?'
+    - id: Q-S21-06
+      type: history
+      question: '«Backpressure: định nghĩa và Little''s law» xuất phát từ bối cảnh
+        lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S21-07
+      type: comparison
+      question: '«Backpressure: định nghĩa và Little''s law» so với các mô hình hoặc
+        triển khai khác ở những điểm nào?'
+    - id: Q-S21-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Backpressure: định nghĩa và Little''s law»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S21-09
+      type: mechanism
+      question: Backpressure giải quyết vấn đề gì mà tăng buffer không giải quyết?
+    - id: Q-S21-10
+      type: tradeoff
+      question: Little's law nói số việc trong hệ bằng tích tốc độ đến và thời gian
+        nằm lại như thế nào?
+    key_questions:
+    - Q-S21-01
+    - Q-S21-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S21.md
+      claims_path: notes/S21.claims.jsonl
+  - section_id: S22
+    task_id: TASK-S03-022
+    questions:
+    - id: Q-S22-01
+      type: definition
+      question: '«Cơ chế backpressure: bounded queue, credit, rate limit, load shedding»
+        chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S22-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Cơ chế backpressure: bounded queue, credit, rate
+        limit, load shedding» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S22-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Cơ chế backpressure:
+        bounded queue, credit, rate limit, load shedding» và kết quả đo được?'
+    - id: Q-S22-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Cơ chế backpressure: bounded queue, credit,
+        rate limit, load shedding» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S22-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Cơ chế backpressure: bounded queue,
+        credit, rate limit, load shedding» và hậu quả của nó?'
+    - id: Q-S22-06
+      type: history
+      question: '«Cơ chế backpressure: bounded queue, credit, rate limit, load shedding»
+        xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S22-07
+      type: comparison
+      question: '«Cơ chế backpressure: bounded queue, credit, rate limit, load shedding»
+        so với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S22-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Cơ chế backpressure: bounded queue, credit,
+        rate limit, load shedding» trong nghiên cứu và thực tiễn?'
+    - id: Q-S22-09
+      type: mechanism
+      question: Mỗi cơ chế backpressure phù hợp với loại luồng dữ liệu nào?
+    - id: Q-S22-10
+      type: tradeoff
+      question: Bounded queue báo áp lực bằng cách nào?
+    key_questions:
+    - Q-S22-01
+    - Q-S22-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S22.md
+      claims_path: notes/S22.claims.jsonl
+  - section_id: S23
+    task_id: TASK-S03-023
+    questions:
+    - id: Q-S23-01
+      type: definition
+      question: «Cạn thread pool và deadlock tài nguyên ẩn» chính xác là gì, gồm những
+        khái niệm con nào và không bao gồm gì?
+    - id: Q-S23-02
+      type: mechanism
+      question: Cơ chế nào khiến «Cạn thread pool và deadlock tài nguyên ẩn» xảy ra
+        và diễn tiến theo những bước nào?
+    - id: Q-S23-03
+      type: example
+      question: Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Cạn thread pool
+        và deadlock tài nguyên ẩn» và kết quả đo được?
+    - id: Q-S23-04
+      type: tradeoff
+      question: Đánh đổi nào khi chọn «Cạn thread pool và deadlock tài nguyên ẩn»
+        thay vì phương án thay thế, theo tiêu chí nào?
+    - id: Q-S23-05
+      type: pitfall
+      question: Sai lầm phổ biến nào khi áp dụng «Cạn thread pool và deadlock tài
+        nguyên ẩn» và hậu quả của nó?
+    - id: Q-S23-06
+      type: history
+      question: «Cạn thread pool và deadlock tài nguyên ẩn» xuất phát từ bối cảnh
+        lịch sử và thiết kế nào, và đã tiến hóa ra sao?
+    - id: Q-S23-07
+      type: comparison
+      question: «Cạn thread pool và deadlock tài nguyên ẩn» so với các mô hình hoặc
+        triển khai khác ở những điểm nào?
+    - id: Q-S23-08
+      type: open_problem
+      question: Vấn đề nào còn mở với «Cạn thread pool và deadlock tài nguyên ẩn»
+        trong nghiên cứu và thực tiễn?
+    - id: Q-S23-09
+      type: mechanism
+      question: Vì sao pool đầy thread không đồng nghĩa với CPU đầy tải?
+    - id: Q-S23-10
+      type: tradeoff
+      question: Task cha chờ task con chiếm tài nguyên gì?
+    key_questions:
+    - Q-S23-01
+    - Q-S23-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S23.md
+      claims_path: notes/S23.claims.jsonl
+  - section_id: S24
+    task_id: TASK-S03-024
+    questions:
+    - id: Q-S24-01
+      type: definition
+      question: '«Backpressure thất bại: hàng đợi vô hạn, OOM và độ trễ bùng nổ» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S24-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Backpressure thất bại: hàng đợi vô hạn, OOM và
+        độ trễ bùng nổ» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S24-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Backpressure thất
+        bại: hàng đợi vô hạn, OOM và độ trễ bùng nổ» và kết quả đo được?'
+    - id: Q-S24-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Backpressure thất bại: hàng đợi vô hạn, OOM
+        và độ trễ bùng nổ» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S24-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Backpressure thất bại: hàng đợi
+        vô hạn, OOM và độ trễ bùng nổ» và hậu quả của nó?'
+    - id: Q-S24-06
+      type: history
+      question: '«Backpressure thất bại: hàng đợi vô hạn, OOM và độ trễ bùng nổ» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S24-07
+      type: comparison
+      question: '«Backpressure thất bại: hàng đợi vô hạn, OOM và độ trễ bùng nổ» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S24-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Backpressure thất bại: hàng đợi vô hạn, OOM
+        và độ trễ bùng nổ» trong nghiên cứu và thực tiễn?'
+    - id: Q-S24-09
+      type: mechanism
+      question: Hệ mất backpressure sẽ suy sụp theo trình tự nào?
+    - id: Q-S24-10
+      type: tradeoff
+      question: Độ trễ tăng làm tốc độ phục vụ giảm ra sao?
+    key_questions:
+    - Q-S24-01
+    - Q-S24-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S24.md
+      claims_path: notes/S24.claims.jsonl
+  - section_id: S25
+    task_id: TASK-S03-025
+    questions:
+    - id: Q-S25-01
+      type: definition
+      question: '«Event loop: kiến trúc reactor và vòng lặp sự kiện» chính xác là
+        gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S25-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Event loop: kiến trúc reactor và vòng lặp sự kiện»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S25-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Event loop: kiến
+        trúc reactor và vòng lặp sự kiện» và kết quả đo được?'
+    - id: Q-S25-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Event loop: kiến trúc reactor và vòng lặp
+        sự kiện» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S25-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Event loop: kiến trúc reactor và
+        vòng lặp sự kiện» và hậu quả của nó?'
+    - id: Q-S25-06
+      type: history
+      question: '«Event loop: kiến trúc reactor và vòng lặp sự kiện» xuất phát từ
+        bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S25-07
+      type: comparison
+      question: '«Event loop: kiến trúc reactor và vòng lặp sự kiện» so với các mô
+        hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S25-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Event loop: kiến trúc reactor và vòng lặp
+        sự kiện» trong nghiên cứu và thực tiễn?'
+    - id: Q-S25-09
+      type: mechanism
+      question: Vì sao một thread duy nhất lại phục vụ được nhiều kết nối I/O?
+    - id: Q-S25-10
+      type: tradeoff
+      question: Blocking I/O lãng phí thread ở đâu?
+    key_questions:
+    - Q-S25-01
+    - Q-S25-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S25.md
+      claims_path: notes/S25.claims.jsonl
+  - section_id: S26
+    task_id: TASK-S03-026
+    questions:
+    - id: Q-S26-01
+      type: definition
+      question: '«Event loop của Node.js: phase, microtask, macrotask» chính xác là
+        gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S26-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Event loop của Node.js: phase, microtask, macrotask»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S26-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Event loop của
+        Node.js: phase, microtask, macrotask» và kết quả đo được?'
+    - id: Q-S26-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Event loop của Node.js: phase, microtask,
+        macrotask» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S26-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Event loop của Node.js: phase,
+        microtask, macrotask» và hậu quả của nó?'
+    - id: Q-S26-06
+      type: history
+      question: '«Event loop của Node.js: phase, microtask, macrotask» xuất phát từ
+        bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S26-07
+      type: comparison
+      question: '«Event loop của Node.js: phase, microtask, macrotask» so với các
+        mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S26-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Event loop của Node.js: phase, microtask,
+        macrotask» trong nghiên cứu và thực tiễn?'
+    - id: Q-S26-09
+      type: mechanism
+      question: Vì sao thứ tự thực thi của promise, setTimeout và I/O callback khó
+        đoán đến vậy?
+    - id: Q-S26-10
+      type: tradeoff
+      question: Các phase timers, poll, check chạy theo thứ tự nào?
+    key_questions:
+    - Q-S26-01
+    - Q-S26-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S26.md
+      claims_path: notes/S26.claims.jsonl
+  - section_id: S27
+    task_id: TASK-S03-027
+    questions:
+    - id: Q-S27-01
+      type: definition
+      question: '«Từ callback đến async/await: continuation như state machine» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S27-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Từ callback đến async/await: continuation như state
+        machine» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S27-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Từ callback đến
+        async/await: continuation như state machine» và kết quả đo được?'
+    - id: Q-S27-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Từ callback đến async/await: continuation
+        như state machine» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S27-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Từ callback đến async/await: continuation
+        như state machine» và hậu quả của nó?'
+    - id: Q-S27-06
+      type: history
+      question: '«Từ callback đến async/await: continuation như state machine» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S27-07
+      type: comparison
+      question: '«Từ callback đến async/await: continuation như state machine» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S27-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Từ callback đến async/await: continuation
+        như state machine» trong nghiên cứu và thực tiễn?'
+    - id: Q-S27-09
+      type: mechanism
+      question: Async/await có làm cho code chạy song song theo nghĩa vật lý không?
+    - id: Q-S27-10
+      type: tradeoff
+      question: Tại await, điều gì được lưu vào continuation?
+    key_questions:
+    - Q-S27-01
+    - Q-S27-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S27.md
+      claims_path: notes/S27.claims.jsonl
+  - section_id: S28
+    task_id: TASK-S03-028
+    questions:
+    - id: Q-S28-01
+      type: definition
+      question: '«Vì sao async vẫn có race: await là điểm interleaving» chính xác
+        là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S28-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Vì sao async vẫn có race: await là điểm interleaving»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S28-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Vì sao async vẫn
+        có race: await là điểm interleaving» và kết quả đo được?'
+    - id: Q-S28-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Vì sao async vẫn có race: await là điểm interleaving»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S28-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Vì sao async vẫn có race: await
+        là điểm interleaving» và hậu quả của nó?'
+    - id: Q-S28-06
+      type: history
+      question: '«Vì sao async vẫn có race: await là điểm interleaving» xuất phát
+        từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S28-07
+      type: comparison
+      question: '«Vì sao async vẫn có race: await là điểm interleaving» so với các
+        mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S28-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Vì sao async vẫn có race: await là điểm interleaving»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S28-09
+      type: mechanism
+      question: Nếu event loop chạy một thread thì race đến từ đâu?
+    - id: Q-S28-10
+      type: tradeoff
+      question: Đoạn mã giữa hai await có gì đặc biệt?
+    key_questions:
+    - Q-S28-01
+    - Q-S28-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S28.md
+      claims_path: notes/S28.claims.jsonl
+  - section_id: S29
+    task_id: TASK-S03-029
+    questions:
+    - id: Q-S29-01
+      type: definition
+      question: '«Các race async điển hình: check-then-act, lost update, TOCTOU» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S29-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Các race async điển hình: check-then-act, lost
+        update, TOCTOU» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S29-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Các race async
+        điển hình: check-then-act, lost update, TOCTOU» và kết quả đo được?'
+    - id: Q-S29-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Các race async điển hình: check-then-act,
+        lost update, TOCTOU» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S29-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Các race async điển hình: check-then-act,
+        lost update, TOCTOU» và hậu quả của nó?'
+    - id: Q-S29-06
+      type: history
+      question: '«Các race async điển hình: check-then-act, lost update, TOCTOU» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S29-07
+      type: comparison
+      question: '«Các race async điển hình: check-then-act, lost update, TOCTOU» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S29-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Các race async điển hình: check-then-act,
+        lost update, TOCTOU» trong nghiên cứu và thực tiễn?'
+    - id: Q-S29-09
+      type: mechanism
+      question: Những mẫu race nào xuất hiện thường xuyên nhất trong code async?
+    - id: Q-S29-10
+      type: tradeoff
+      question: Check-then-act sai ở khoảng thời gian nào?
+    key_questions:
+    - Q-S29-01
+    - Q-S29-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S29.md
+      claims_path: notes/S29.claims.jsonl
+  - section_id: S30
+    task_id: TASK-S03-030
+    questions:
+    - id: Q-S30-01
+      type: definition
+      question: '«Critical section quanh await: async mutex và hàng đợi» chính xác
+        là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S30-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Critical section quanh await: async mutex và hàng
+        đợi» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S30-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Critical section
+        quanh await: async mutex và hàng đợi» và kết quả đo được?'
+    - id: Q-S30-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Critical section quanh await: async mutex
+        và hàng đợi» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S30-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Critical section quanh await: async
+        mutex và hàng đợi» và hậu quả của nó?'
+    - id: Q-S30-06
+      type: history
+      question: '«Critical section quanh await: async mutex và hàng đợi» xuất phát
+        từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S30-07
+      type: comparison
+      question: '«Critical section quanh await: async mutex và hàng đợi» so với các
+        mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S30-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Critical section quanh await: async mutex
+        và hàng đợi» trong nghiên cứu và thực tiễn?'
+    - id: Q-S30-09
+      type: mechanism
+      question: Làm sao giữ loại trừ tương hỗ khi bên trong critical section buộc
+        phải await?
+    - id: Q-S30-10
+      type: tradeoff
+      question: Vì sao mutex thường chết khi await bên trong?
+    key_questions:
+    - Q-S30-01
+    - Q-S30-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S30.md
+      claims_path: notes/S30.claims.jsonl
+  - section_id: S31
+    task_id: TASK-S03-031
+    questions:
+    - id: Q-S31-01
+      type: definition
+      question: '«Event loop bị chặn: CPU-bound và I/O đồng bộ» chính xác là gì, gồm
+        những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S31-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Event loop bị chặn: CPU-bound và I/O đồng bộ» xảy
+        ra và diễn tiến theo những bước nào?'
+    - id: Q-S31-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Event loop bị
+        chặn: CPU-bound và I/O đồng bộ» và kết quả đo được?'
+    - id: Q-S31-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Event loop bị chặn: CPU-bound và I/O đồng
+        bộ» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S31-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Event loop bị chặn: CPU-bound và
+        I/O đồng bộ» và hậu quả của nó?'
+    - id: Q-S31-06
+      type: history
+      question: '«Event loop bị chặn: CPU-bound và I/O đồng bộ» xuất phát từ bối cảnh
+        lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S31-07
+      type: comparison
+      question: '«Event loop bị chặn: CPU-bound và I/O đồng bộ» so với các mô hình
+        hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S31-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Event loop bị chặn: CPU-bound và I/O đồng
+        bộ» trong nghiên cứu và thực tiễn?'
+    - id: Q-S31-09
+      type: mechanism
+      question: Vì sao một đoạn tính toán nặng làm cả server đứng?
+    - id: Q-S31-10
+      type: tradeoff
+      question: Event loop xử lý callback tuần tự nghĩa là gì khi một callback chậm?
+    key_questions:
+    - Q-S31-01
+    - Q-S31-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S31.md
+      claims_path: notes/S31.claims.jsonl
+  - section_id: S32
+    task_id: TASK-S03-032
+    questions:
+    - id: Q-S32-01
+      type: definition
+      question: «Backpressure trong event loop» chính xác là gì, gồm những khái niệm
+        con nào và không bao gồm gì?
+    - id: Q-S32-02
+      type: mechanism
+      question: Cơ chế nào khiến «Backpressure trong event loop» xảy ra và diễn tiến
+        theo những bước nào?
+    - id: Q-S32-03
+      type: example
+      question: Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Backpressure trong
+        event loop» và kết quả đo được?
+    - id: Q-S32-04
+      type: tradeoff
+      question: Đánh đổi nào khi chọn «Backpressure trong event loop» thay vì phương
+        án thay thế, theo tiêu chí nào?
+    - id: Q-S32-05
+      type: pitfall
+      question: Sai lầm phổ biến nào khi áp dụng «Backpressure trong event loop» và
+        hậu quả của nó?
+    - id: Q-S32-06
+      type: history
+      question: «Backpressure trong event loop» xuất phát từ bối cảnh lịch sử và thiết
+        kế nào, và đã tiến hóa ra sao?
+    - id: Q-S32-07
+      type: comparison
+      question: «Backpressure trong event loop» so với các mô hình hoặc triển khai
+        khác ở những điểm nào?
+    - id: Q-S32-08
+      type: open_problem
+      question: Vấn đề nào còn mở với «Backpressure trong event loop» trong nghiên
+        cứu và thực tiễn?
+    - id: Q-S32-09
+      type: mechanism
+      question: Làm sao báo "chậm lại" mà không block event loop?
+    - id: Q-S32-10
+      type: tradeoff
+      question: Stream pause/resume hoạt động dựa trên cơ chế nào?
+    key_questions:
+    - Q-S32-01
+    - Q-S32-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S32.md
+      claims_path: notes/S32.claims.jsonl
+  - section_id: S33
+    task_id: TASK-S03-033
+    questions:
+    - id: Q-S33-01
+      type: definition
+      question: «Cancellation, timeout và race khi hủy» chính xác là gì, gồm những
+        khái niệm con nào và không bao gồm gì?
+    - id: Q-S33-02
+      type: mechanism
+      question: Cơ chế nào khiến «Cancellation, timeout và race khi hủy» xảy ra và
+        diễn tiến theo những bước nào?
+    - id: Q-S33-03
+      type: example
+      question: Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Cancellation, timeout
+        và race khi hủy» và kết quả đo được?
+    - id: Q-S33-04
+      type: tradeoff
+      question: Đánh đổi nào khi chọn «Cancellation, timeout và race khi hủy» thay
+        vì phương án thay thế, theo tiêu chí nào?
+    - id: Q-S33-05
+      type: pitfall
+      question: Sai lầm phổ biến nào khi áp dụng «Cancellation, timeout và race khi
+        hủy» và hậu quả của nó?
+    - id: Q-S33-06
+      type: history
+      question: «Cancellation, timeout và race khi hủy» xuất phát từ bối cảnh lịch
+        sử và thiết kế nào, và đã tiến hóa ra sao?
+    - id: Q-S33-07
+      type: comparison
+      question: «Cancellation, timeout và race khi hủy» so với các mô hình hoặc triển
+        khai khác ở những điểm nào?
+    - id: Q-S33-08
+      type: open_problem
+      question: Vấn đề nào còn mở với «Cancellation, timeout và race khi hủy» trong
+        nghiên cứu và thực tiễn?
+    - id: Q-S33-09
+      type: mechanism
+      question: Điều gì xảy ra nếu tác vụ hoàn thành cùng lúc bị hủy?
+    - id: Q-S33-10
+      type: tradeoff
+      question: Cancel và complete đến cùng lúc thì trạng thái nào thắng?
+    key_questions:
+    - Q-S33-01
+    - Q-S33-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S33.md
+      claims_path: notes/S33.claims.jsonl
+  - section_id: S34
+    task_id: TASK-S03-034
+    questions:
+    - id: Q-S34-01
+      type: definition
+      question: '«Khi event loop có nhiều thread: async đa luồng» chính xác là gì,
+        gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S34-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Khi event loop có nhiều thread: async đa luồng»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S34-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Khi event loop
+        có nhiều thread: async đa luồng» và kết quả đo được?'
+    - id: Q-S34-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Khi event loop có nhiều thread: async đa luồng»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S34-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Khi event loop có nhiều thread:
+        async đa luồng» và hậu quả của nó?'
+    - id: Q-S34-06
+      type: history
+      question: '«Khi event loop có nhiều thread: async đa luồng» xuất phát từ bối
+        cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S34-07
+      type: comparison
+      question: '«Khi event loop có nhiều thread: async đa luồng» so với các mô hình
+        hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S34-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Khi event loop có nhiều thread: async đa luồng»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S34-09
+      type: mechanism
+      question: Nhiều event loop song song thay đổi bản chất race như thế nào?
+    - id: Q-S34-10
+      type: tradeoff
+      question: Dữ liệu chia sẻ giữa hai loop cần đồng bộ gì?
+    key_questions:
+    - Q-S34-01
+    - Q-S34-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S34.md
+      claims_path: notes/S34.claims.jsonl
+  - section_id: S35
+    task_id: TASK-S03-035
+    questions:
+    - id: Q-S35-01
+      type: definition
+      question: '«Chẩn đoán race condition: công cụ và chiến lược» chính xác là gì,
+        gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S35-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Chẩn đoán race condition: công cụ và chiến lược»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S35-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Chẩn đoán race
+        condition: công cụ và chiến lược» và kết quả đo được?'
+    - id: Q-S35-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Chẩn đoán race condition: công cụ và chiến
+        lược» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S35-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Chẩn đoán race condition: công
+        cụ và chiến lược» và hậu quả của nó?'
+    - id: Q-S35-06
+      type: history
+      question: '«Chẩn đoán race condition: công cụ và chiến lược» xuất phát từ bối
+        cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S35-07
+      type: comparison
+      question: '«Chẩn đoán race condition: công cụ và chiến lược» so với các mô hình
+        hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S35-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Chẩn đoán race condition: công cụ và chiến
+        lược» trong nghiên cứu và thực tiễn?'
+    - id: Q-S35-09
+      type: mechanism
+      question: Vì sao test thông thường gần như không phát hiện được race?
+    - id: Q-S35-10
+      type: tradeoff
+      question: Race hiếm vì sao khó tái hiện?
+    key_questions:
+    - Q-S35-01
+    - Q-S35-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S35.md
+      claims_path: notes/S35.claims.jsonl
+  - section_id: S36
+    task_id: TASK-S03-036
+    questions:
+    - id: Q-S36-01
+      type: definition
+      question: '«Chẩn đoán deadlock: lockdep, thread dump, timeout» chính xác là
+        gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S36-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Chẩn đoán deadlock: lockdep, thread dump, timeout»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S36-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Chẩn đoán deadlock:
+        lockdep, thread dump, timeout» và kết quả đo được?'
+    - id: Q-S36-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Chẩn đoán deadlock: lockdep, thread dump,
+        timeout» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S36-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Chẩn đoán deadlock: lockdep, thread
+        dump, timeout» và hậu quả của nó?'
+    - id: Q-S36-06
+      type: history
+      question: '«Chẩn đoán deadlock: lockdep, thread dump, timeout» xuất phát từ
+        bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S36-07
+      type: comparison
+      question: '«Chẩn đoán deadlock: lockdep, thread dump, timeout» so với các mô
+        hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S36-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Chẩn đoán deadlock: lockdep, thread dump,
+        timeout» trong nghiên cứu và thực tiễn?'
+    - id: Q-S36-09
+      type: mechanism
+      question: Làm sao chứng minh một tiến trình đang deadlock chứ không chỉ chậm?
+    - id: Q-S36-10
+      type: tradeoff
+      question: Lockdep phát hiện thứ tự khóa nguy hiểm ở đâu?
+    key_questions:
+    - Q-S36-01
+    - Q-S36-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S36.md
+      claims_path: notes/S36.claims.jsonl
+  - section_id: S37
+    task_id: TASK-S03-037
+    questions:
+    - id: Q-S37-01
+      type: definition
+      question: '«Case study: race trong bộ đếm của web server» chính xác là gì, gồm
+        những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S37-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Case study: race trong bộ đếm của web server» xảy
+        ra và diễn tiến theo những bước nào?'
+    - id: Q-S37-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Case study: race
+        trong bộ đếm của web server» và kết quả đo được?'
+    - id: Q-S37-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Case study: race trong bộ đếm của web server»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S37-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Case study: race trong bộ đếm của
+        web server» và hậu quả của nó?'
+    - id: Q-S37-06
+      type: history
+      question: '«Case study: race trong bộ đếm của web server» xuất phát từ bối cảnh
+        lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S37-07
+      type: comparison
+      question: '«Case study: race trong bộ đếm của web server» so với các mô hình
+        hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S37-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Case study: race trong bộ đếm của web server»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S37-09
+      type: mechanism
+      question: Vì sao bộ đếm request bị mất số dù chỉ i++?
+    - id: Q-S37-10
+      type: tradeoff
+      question: Hai worker xen kẽ i++ theo thứ tự nào làm mất một đơn vị?
+    key_questions:
+    - Q-S37-01
+    - Q-S37-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S37.md
+      claims_path: notes/S37.claims.jsonl
+  - section_id: S38
+    task_id: TASK-S03-038
+    questions:
+    - id: Q-S38-01
+      type: definition
+      question: '«Case study: deadlock chuyển tiền giữa hai tài khoản» chính xác là
+        gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S38-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Case study: deadlock chuyển tiền giữa hai tài khoản»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S38-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Case study: deadlock
+        chuyển tiền giữa hai tài khoản» và kết quả đo được?'
+    - id: Q-S38-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Case study: deadlock chuyển tiền giữa hai
+        tài khoản» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S38-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Case study: deadlock chuyển tiền
+        giữa hai tài khoản» và hậu quả của nó?'
+    - id: Q-S38-06
+      type: history
+      question: '«Case study: deadlock chuyển tiền giữa hai tài khoản» xuất phát từ
+        bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S38-07
+      type: comparison
+      question: '«Case study: deadlock chuyển tiền giữa hai tài khoản» so với các
+        mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S38-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Case study: deadlock chuyển tiền giữa hai
+        tài khoản» trong nghiên cứu và thực tiễn?'
+    - id: Q-S38-09
+      type: mechanism
+      question: Vì sao chuyển tiền ngược chiều tạo deadlock kinh điển?
+    - id: Q-S38-10
+      type: tradeoff
+      question: Hai giao dịch ngược chiều giữ-chờ tài nguyên nào?
+    key_questions:
+    - Q-S38-01
+    - Q-S38-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S38.md
+      claims_path: notes/S38.claims.jsonl
+  - section_id: S39
+    task_id: TASK-S03-039
+    questions:
+    - id: Q-S39-01
+      type: definition
+      question: '«Case study: cạn thread pool trong production» chính xác là gì, gồm
+        những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S39-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Case study: cạn thread pool trong production» xảy
+        ra và diễn tiến theo những bước nào?'
+    - id: Q-S39-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Case study: cạn
+        thread pool trong production» và kết quả đo được?'
+    - id: Q-S39-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Case study: cạn thread pool trong production»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S39-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Case study: cạn thread pool trong
+        production» và hậu quả của nó?'
+    - id: Q-S39-06
+      type: history
+      question: '«Case study: cạn thread pool trong production» xuất phát từ bối cảnh
+        lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S39-07
+      type: comparison
+      question: '«Case study: cạn thread pool trong production» so với các mô hình
+        hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S39-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Case study: cạn thread pool trong production»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S39-09
+      type: mechanism
+      question: Vì sao độ trễ tăng dần rồi đứng hẳn khi pool đầy?
+    - id: Q-S39-10
+      type: tradeoff
+      question: Dấu hiệu nào phân biệt cạn pool với quá tải CPU?
+    key_questions:
+    - Q-S39-01
+    - Q-S39-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S39.md
+      claims_path: notes/S39.claims.jsonl
+  - section_id: S40
+    task_id: TASK-S03-040
+    questions:
+    - id: Q-S40-01
+      type: definition
+      question: '«Case study: backpressure trong pipeline streaming» chính xác là
+        gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S40-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Case study: backpressure trong pipeline streaming»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S40-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Case study: backpressure
+        trong pipeline streaming» và kết quả đo được?'
+    - id: Q-S40-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Case study: backpressure trong pipeline streaming»
+        thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S40-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Case study: backpressure trong
+        pipeline streaming» và hậu quả của nó?'
+    - id: Q-S40-06
+      type: history
+      question: '«Case study: backpressure trong pipeline streaming» xuất phát từ
+        bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S40-07
+      type: comparison
+      question: '«Case study: backpressure trong pipeline streaming» so với các mô
+        hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S40-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Case study: backpressure trong pipeline streaming»
+        trong nghiên cứu và thực tiễn?'
+    - id: Q-S40-09
+      type: mechanism
+      question: Làm sao áp backpressure xuyên nhiều tầng mà không chặn tầng nào?
+    - id: Q-S40-10
+      type: tradeoff
+      question: Tầng nào là nguồn áp lực thực sự?
+    key_questions:
+    - Q-S40-01
+    - Q-S40-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S40.md
+      claims_path: notes/S40.claims.jsonl
+  - section_id: S41
+    task_id: TASK-S03-041
+    questions:
+    - id: Q-S41-01
+      type: definition
+      question: '«So sánh mô hình đồng thời: Java, Go, Rust, JavaScript/Python» chính
+        xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S41-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «So sánh mô hình đồng thời: Java, Go, Rust, JavaScript/Python»
+        xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S41-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «So sánh mô hình
+        đồng thời: Java, Go, Rust, JavaScript/Python» và kết quả đo được?'
+    - id: Q-S41-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «So sánh mô hình đồng thời: Java, Go, Rust,
+        JavaScript/Python» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S41-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «So sánh mô hình đồng thời: Java,
+        Go, Rust, JavaScript/Python» và hậu quả của nó?'
+    - id: Q-S41-06
+      type: history
+      question: '«So sánh mô hình đồng thời: Java, Go, Rust, JavaScript/Python» xuất
+        phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S41-07
+      type: comparison
+      question: '«So sánh mô hình đồng thời: Java, Go, Rust, JavaScript/Python» so
+        với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S41-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «So sánh mô hình đồng thời: Java, Go, Rust,
+        JavaScript/Python» trong nghiên cứu và thực tiễn?'
+    - id: Q-S41-09
+      type: mechanism
+      question: Mỗi ngôn ngữ ép lập trình viên suy nghĩ khác nhau về đồng thời ở đâu?
+    - id: Q-S41-10
+      type: tradeoff
+      question: Java bảo vệ bất biến bằng cấu trúc nào?
+    key_questions:
+    - Q-S41-01
+    - Q-S41-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S41.md
+      claims_path: notes/S41.claims.jsonl
+  - section_id: S42
+    task_id: TASK-S03-042
+    questions:
+    - id: Q-S42-01
+      type: definition
+      question: «Checklist thiết kế đồng thời an toàn» chính xác là gì, gồm những
+        khái niệm con nào và không bao gồm gì?
+    - id: Q-S42-02
+      type: mechanism
+      question: Cơ chế nào khiến «Checklist thiết kế đồng thời an toàn» xảy ra và
+        diễn tiến theo những bước nào?
+    - id: Q-S42-03
+      type: example
+      question: Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Checklist thiết
+        kế đồng thời an toàn» và kết quả đo được?
+    - id: Q-S42-04
+      type: tradeoff
+      question: Đánh đổi nào khi chọn «Checklist thiết kế đồng thời an toàn» thay
+        vì phương án thay thế, theo tiêu chí nào?
+    - id: Q-S42-05
+      type: pitfall
+      question: Sai lầm phổ biến nào khi áp dụng «Checklist thiết kế đồng thời an
+        toàn» và hậu quả của nó?
+    - id: Q-S42-06
+      type: history
+      question: «Checklist thiết kế đồng thời an toàn» xuất phát từ bối cảnh lịch
+        sử và thiết kế nào, và đã tiến hóa ra sao?
+    - id: Q-S42-07
+      type: comparison
+      question: «Checklist thiết kế đồng thời an toàn» so với các mô hình hoặc triển
+        khai khác ở những điểm nào?
+    - id: Q-S42-08
+      type: open_problem
+      question: Vấn đề nào còn mở với «Checklist thiết kế đồng thời an toàn» trong
+        nghiên cứu và thực tiễn?
+    - id: Q-S42-09
+      type: mechanism
+      question: Cần trả lời những câu hỏi nào trước khi thêm một khóa?
+    - id: Q-S42-10
+      type: tradeoff
+      question: Bất biến nào cần bảo vệ và ai ghi dữ liệu?
+    key_questions:
+    - Q-S42-01
+    - Q-S42-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S42.md
+      claims_path: notes/S42.claims.jsonl
+  - section_id: S43
+    task_id: TASK-S03-043
+    questions:
+    - id: Q-S43-01
+      type: definition
+      question: '«Hiệu năng: contention, false sharing và độ hạt của khóa» chính xác
+        là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S43-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Hiệu năng: contention, false sharing và độ hạt
+        của khóa» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S43-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Hiệu năng: contention,
+        false sharing và độ hạt của khóa» và kết quả đo được?'
+    - id: Q-S43-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Hiệu năng: contention, false sharing và độ
+        hạt của khóa» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S43-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Hiệu năng: contention, false sharing
+        và độ hạt của khóa» và hậu quả của nó?'
+    - id: Q-S43-06
+      type: history
+      question: '«Hiệu năng: contention, false sharing và độ hạt của khóa» xuất phát
+        từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S43-07
+      type: comparison
+      question: '«Hiệu năng: contention, false sharing và độ hạt của khóa» so với
+        các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S43-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Hiệu năng: contention, false sharing và độ
+        hạt của khóa» trong nghiên cứu và thực tiễn?'
+    - id: Q-S43-09
+      type: mechanism
+      question: Vì sao thêm khóa hoặc atomic có thể làm chương trình chậm đi hàng
+        chục lần?
+    - id: Q-S43-10
+      type: tradeoff
+      question: Contention biểu hiện bằng metric nào?
+    key_questions:
+    - Q-S43-01
+    - Q-S43-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S43.md
+      claims_path: notes/S43.claims.jsonl
+  - section_id: S44
+    task_id: TASK-S03-044
+    questions:
+    - id: Q-S44-01
+      type: definition
+      question: '«Vấn đề mở: cancellation, structured concurrency và memory model
+        cho async» chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S44-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Vấn đề mở: cancellation, structured concurrency
+        và memory model cho async» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S44-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Vấn đề mở: cancellation,
+        structured concurrency và memory model cho async» và kết quả đo được?'
+    - id: Q-S44-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Vấn đề mở: cancellation, structured concurrency
+        và memory model cho async» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S44-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Vấn đề mở: cancellation, structured
+        concurrency và memory model cho async» và hậu quả của nó?'
+    - id: Q-S44-06
+      type: history
+      question: '«Vấn đề mở: cancellation, structured concurrency và memory model
+        cho async» xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra
+        sao?'
+    - id: Q-S44-07
+      type: comparison
+      question: '«Vấn đề mở: cancellation, structured concurrency và memory model
+        cho async» so với các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S44-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Vấn đề mở: cancellation, structured concurrency
+        và memory model cho async» trong nghiên cứu và thực tiễn?'
+    - id: Q-S44-09
+      type: mechanism
+      question: Những vấn đề nào của async chưa có lời giải được chấp nhận rộng rãi?
+    - id: Q-S44-10
+      type: tradeoff
+      question: Vì sao cleanup khi cancel vẫn khó đúng?
+    key_questions:
+    - Q-S44-01
+    - Q-S44-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S44.md
+      claims_path: notes/S44.claims.jsonl
+  - section_id: S45
+    task_id: TASK-S03-045
+    questions:
+    - id: Q-S45-01
+      type: definition
+      question: '«Tổng hợp: mô hình tư duy đồng thời và lộ trình học tiếp» chính xác
+        là gì, gồm những khái niệm con nào và không bao gồm gì?'
+    - id: Q-S45-02
+      type: mechanism
+      question: 'Cơ chế nào khiến «Tổng hợp: mô hình tư duy đồng thời và lộ trình
+        học tiếp» xảy ra và diễn tiến theo những bước nào?'
+    - id: Q-S45-03
+      type: example
+      question: 'Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Tổng hợp: mô hình
+        tư duy đồng thời và lộ trình học tiếp» và kết quả đo được?'
+    - id: Q-S45-04
+      type: tradeoff
+      question: 'Đánh đổi nào khi chọn «Tổng hợp: mô hình tư duy đồng thời và lộ trình
+        học tiếp» thay vì phương án thay thế, theo tiêu chí nào?'
+    - id: Q-S45-05
+      type: pitfall
+      question: 'Sai lầm phổ biến nào khi áp dụng «Tổng hợp: mô hình tư duy đồng thời
+        và lộ trình học tiếp» và hậu quả của nó?'
+    - id: Q-S45-06
+      type: history
+      question: '«Tổng hợp: mô hình tư duy đồng thời và lộ trình học tiếp» xuất phát
+        từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?'
+    - id: Q-S45-07
+      type: comparison
+      question: '«Tổng hợp: mô hình tư duy đồng thời và lộ trình học tiếp» so với
+        các mô hình hoặc triển khai khác ở những điểm nào?'
+    - id: Q-S45-08
+      type: open_problem
+      question: 'Vấn đề nào còn mở với «Tổng hợp: mô hình tư duy đồng thời và lộ trình
+        học tiếp» trong nghiên cứu và thực tiễn?'
+    - id: Q-S45-09
+      type: mechanism
+      question: Có một mô hình tư duy chung nào nối race, deadlock, async và backpressure
+        không?
+    - id: Q-S45-10
+      type: tradeoff
+      question: Bất biến và chủ sở hữu ghi giải thích race ra sao?
+    key_questions:
+    - Q-S45-01
+    - Q-S45-09
+    constraints:
+      sources_per_section_min: 12
+      min_sources_per_claim: 2
+      allowed_tiers:
+      - T1
+      - T2
+      - T3
+      recency_window_years: null
+    budget:
+      searches: 17
+      fetches: 17
+    output:
+      notes_path: notes/S45.md
+      claims_path: notes/S45.claims.jsonl

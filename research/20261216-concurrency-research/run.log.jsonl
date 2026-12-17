@@ -1,0 +1,11 @@
+{"ts": "2026-12-16T16:22:32+00:00", "run_id": "20261216-concurrency-research", "stage": "S0", "event": "gate_decision", "gate": "G0", "actor": "user", "decision": "approve", "comment": "Giữ nguyên expert"}
+{"ts": "2026-12-16T16:22:32+00:00", "run_id": "20261216-concurrency-research", "stage": "S0", "event": "stage_completed", "outputs": ["brief.yaml", "config.resolved.yaml", "run.state.json"]}
+{"ts": "2026-12-16T16:22:32+00:00", "run_id": "20261216-concurrency-research", "stage": "S1", "event": "stage_completed", "outputs": ["outline.md"], "metrics": {"sections": 45, "structural_sources_verified": 6}}
+{"event": "gate_decision", "gate": "G1", "actor": "user", "decision": "approve", "stage": "S1", "ts": "2026-12-16T16:56:57+00:00", "run_id": "20261216-concurrency-research"}
+{"event": "stage_completed", "stage": "S2", "outputs": ["plan.yaml"], "metrics": {"sections": 45, "glossary_terms": 45}, "ts": "2026-12-16T16:56:57+00:00", "run_id": "20261216-concurrency-research"}
+{"event": "stage_started", "stage": "S3", "note": "research 45 sections, budget 17 search/17 fetch per section", "ts": "2026-12-16T16:56:57+00:00", "run_id": "20261216-concurrency-research"}
+{"event": "stage_completed", "stage": "S3", "metrics": {"sections": 45, "claims": 1387, "sources": 446}, "ts": "2026-12-16T19:14:38+00:00", "run_id": "20261216-concurrency-research"}
+{"event": "stage_completed", "stage": "S4", "metrics": {"key_claims_reviewed": 633, "fidelity_sample": 127, "gaps": 36}, "ts": "2026-12-16T19:14:38+00:00", "run_id": "20261216-concurrency-research"}
+{"event": "stage_completed", "stage": "S5", "metrics": {"chapters": 45}, "ts": "2026-12-16T19:14:38+00:00", "run_id": "20261216-concurrency-research"}
+{"event": "stage_completed", "stage": "S5A", "metrics": {"references": 1317, "words": 165671}, "ts": "2026-12-16T19:14:38+00:00", "run_id": "20261216-concurrency-research"}
+{"event": "stage_started", "stage": "S6", "ts": "2026-12-16T19:14:38+00:00", "run_id": "20261216-concurrency-research"}

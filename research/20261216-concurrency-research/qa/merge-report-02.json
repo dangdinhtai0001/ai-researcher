@@ -1,0 +1,16 @@
+{
+  "tool": "merge_claims",
+  "skill": "drp-evidence-manager",
+  "status": "pass",
+  "checked": {
+    "claims": 443,
+    "shards": 15,
+    "rejected_lines": 0
+  },
+  "by_status": {
+    "verified": 414,
+    "unverified": 29
+  },
+  "errors": [],
+  "warnings": []
+}

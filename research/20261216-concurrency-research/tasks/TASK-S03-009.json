@@ -1,0 +1,93 @@
+{
+  "task_id": "TASK-S03-009",
+  "run_id": "20261216-concurrency-research",
+  "stage": "S3",
+  "skill": "drp-researcher",
+  "agent": "researcher",
+  "section_id": "S09",
+  "status": "ready",
+  "attempt": 1,
+  "budget": {
+    "searches": 17,
+    "fetches": 17
+  },
+  "write_scope": [
+    "notes/S09.md",
+    "notes/S09.claims.jsonl"
+  ],
+  "input_contract": {
+    "section_id": "S09",
+    "questions": [
+      {
+        "id": "Q-S09-01",
+        "type": "definition",
+        "question": "«Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?"
+      },
+      {
+        "id": "Q-S09-02",
+        "type": "mechanism",
+        "question": "Cơ chế nào khiến «Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» xảy ra và diễn tiến theo những bước nào?"
+      },
+      {
+        "id": "Q-S09-03",
+        "type": "example",
+        "question": "Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» và kết quả đo được?"
+      },
+      {
+        "id": "Q-S09-04",
+        "type": "tradeoff",
+        "question": "Đánh đổi nào khi chọn «Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» thay vì phương án thay thế, theo tiêu chí nào?"
+      },
+      {
+        "id": "Q-S09-05",
+        "type": "pitfall",
+        "question": "Sai lầm phổ biến nào khi áp dụng «Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» và hậu quả của nó?"
+      },
+      {
+        "id": "Q-S09-06",
+        "type": "history",
+        "question": "«Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?"
+      },
+      {
+        "id": "Q-S09-07",
+        "type": "comparison",
+        "question": "«Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» so với các mô hình hoặc triển khai khác ở những điểm nào?"
+      },
+      {
+        "id": "Q-S09-08",
+        "type": "open_problem",
+        "question": "Vấn đề nào còn mở với «Memory ordering trong thực hành: relaxed, acquire, release, seq_cst» trong nghiên cứu và thực tiễn?"
+      },
+      {
+        "id": "Q-S09-09",
+        "type": "mechanism",
+        "question": "Bốn mức memory order mua được những bảo đảm nào với giá nào?"
+      },
+      {
+        "id": "Q-S09-10",
+        "type": "tradeoff",
+        "question": "Release và acquire ghép lại tạo ra cạnh happens-before nào?"
+      }
+    ],
+    "key_questions": [
+      "Q-S09-01",
+      "Q-S09-09"
+    ],
+    "constraints": {
+      "sources_per_section_min": 12,
+      "min_sources_per_claim": 2,
+      "allowed_tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "recency_window_years": null
+    }
+  },
+  "output_contract": {
+    "notes": "notes/S09.md",
+    "claims_shard": "notes/S09.claims.jsonl"
+  },
+  "created_at": "2026-12-16T16:58:55+00:00",
+  "updated_at": "2026-12-16T16:58:55+00:00"
+}

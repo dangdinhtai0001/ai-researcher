@@ -1,0 +1,337 @@
+{
+  "tool": "merge_claims",
+  "skill": "drp-evidence-manager",
+  "status": "fail",
+  "checked": {
+    "claims": 923,
+    "shards": 31,
+    "rejected_lines": 43
+  },
+  "by_status": {
+    "verified": 852,
+    "unverified": 71
+  },
+  "errors": [
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:1"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:2"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:2"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:3"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:3"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:4"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:4"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:8"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:9"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:9"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:9"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:10"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:10"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:13"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:14"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:14"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:16"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:16"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:16"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:17"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:17"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:18"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:18"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:19"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:21"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:21"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:23"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:24"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:24"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:25"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:26"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:28"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:28"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:30"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S29.claims.jsonl:33"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:1"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:2"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:3"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:3"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:5"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:6"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:8"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:8"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:9"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:9"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:12"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:13"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:13"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:14"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:19"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:19"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:20"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:20"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:21"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:22"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:22"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:23"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:24"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:25"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:26"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:27"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:28"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:29"
+    },
+    {
+      "code": "E-SOURCE-REGISTRY",
+      "message": "Nguồn không có trong registry",
+      "location": "research/20261216-concurrency-research/notes/S32.claims.jsonl:30"
+    }
+  ],
+  "warnings": []
+}

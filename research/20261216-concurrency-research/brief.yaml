@@ -1,0 +1,33 @@
+spec_version: "1.1"
+run_id: 20261216-concurrency-research
+topic: "Race condition, deadlock (4 điều kiện), lock ordering, atomic vs mutex, memory model/reordering, thread pool, event loop, backpressure và vì sao code async vẫn có race"
+
+goal: understand
+output_profile: report
+learner_level: intermediate
+prior_knowledge: []
+in_scope:
+  - race condition
+  - deadlock (4 điều kiện Coffman)
+  - lock ordering
+  - atomic vs mutex
+  - memory model và reordering
+  - thread pool
+  - event loop
+  - backpressure
+  - vì sao code async vẫn có race
+out_of_scope: []
+seed_sources: []
+
+preset: expert
+min_sources_per_claim: 2
+source_tiers_allowed: [T1, T2, T3]
+recency_window_years: null
+
+language: vi
+style: intuition_first
+study_aids: [glossary, self_check]
+output_format: md
+citation_style: numeric
+
+human_gates: [brief, outline, final]

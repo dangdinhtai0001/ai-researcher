@@ -1,0 +1,19 @@
+gaps:
+  - id: G-S05-901
+    section: S05
+    type: insufficient_sources
+    detail: "C-S05-020: nguồn duy nhất rt-mutex.html chỉ nói PI kế thừa ưu tiên và 'not a magic bullet', không trình bày kịch bản priority inversion không giới hạn (luồng ưu tiên trung bình preempt luồng giữ khóa); cần nguồn nói rõ kịch bản này hoặc sửa claim theo đúng nội dung nguồn."
+    iteration: 1
+    status: open
+  - id: G-S28-921
+    section: S28
+    type: low_confidence
+    detail: "C-S28-008: chỉ có nguồn T3 (jshacks.dev xác nhận đúng ví dụ withdraw 30/50 in ra 50; upskill.trilochanprasad.com chỉ ủng hộ hiện tượng chung), best_weight 0.5, independent_sources 2, confidence 0.6 < 0.8; cần thêm nguồn T1/T2."
+    iteration: 1
+    status: open
+  - id: G-S28-922
+    section: S28
+    type: low_confidence
+    detail: "C-S28-029: chỉ có nguồn T3 (jshacks.dev nói race phụ thuộc timing và cần ép interleaving; arXiv 2610.18831 là công cụ phân tích async), best_weight 0.5, independent_sources 2, confidence 0.6 < 0.8; cần thêm nguồn T1/T2."
+    iteration: 1
+    status: open

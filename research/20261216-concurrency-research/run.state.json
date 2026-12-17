@@ -1,0 +1,133 @@
+{
+  "run_id": "20261216-concurrency-research",
+  "status": "published",
+  "current_stage": "S6",
+  "active_gate": null,
+  "gates": {
+    "G0": "approved",
+    "G1": "approved",
+    "G2": "approved"
+  },
+  "stages": {
+    "S0": "completed",
+    "S1": "completed",
+    "S2": "completed",
+    "S3": "completed",
+    "S4": "completed",
+    "S5": "completed",
+    "S5A": "completed",
+    "S6": "running"
+  },
+  "tasks": {
+    "TASK-S03-001": "completed",
+    "TASK-S03-002": "completed",
+    "TASK-S03-003": "completed",
+    "TASK-S03-004": "completed",
+    "TASK-S03-005": "completed",
+    "TASK-S03-006": "completed",
+    "TASK-S03-007": "completed",
+    "TASK-S03-008": "completed",
+    "TASK-S03-009": "completed",
+    "TASK-S03-010": "completed",
+    "TASK-S03-011": "completed",
+    "TASK-S03-012": "completed",
+    "TASK-S03-013": "completed",
+    "TASK-S03-014": "completed",
+    "TASK-S03-015": "completed",
+    "TASK-S03-016": "completed",
+    "TASK-S03-017": "completed",
+    "TASK-S03-018": "completed",
+    "TASK-S03-019": "completed",
+    "TASK-S03-020": "completed",
+    "TASK-S03-021": "completed",
+    "TASK-S03-022": "completed",
+    "TASK-S03-023": "completed",
+    "TASK-S03-024": "completed",
+    "TASK-S03-025": "completed",
+    "TASK-S03-026": "completed",
+    "TASK-S03-027": "completed",
+    "TASK-S03-028": "completed",
+    "TASK-S03-029": "completed",
+    "TASK-S03-030": "completed",
+    "TASK-S03-031": "completed",
+    "TASK-S03-032": "completed",
+    "TASK-S03-033": "completed",
+    "TASK-S03-034": "completed",
+    "TASK-S03-035": "completed",
+    "TASK-S03-036": "completed",
+    "TASK-S03-037": "completed",
+    "TASK-S03-038": "completed",
+    "TASK-S03-039": "completed",
+    "TASK-S03-040": "completed",
+    "TASK-S03-041": "completed",
+    "TASK-S03-042": "completed",
+    "TASK-S03-043": "completed",
+    "TASK-S03-044": "completed",
+    "TASK-S03-045": "completed"
+  },
+  "completed_units": [],
+  "budget_used": {
+    "searches": 285,
+    "fetches": 736
+  },
+  "last_checkpoint": "2026-12-16T19:14:38+00:00",
+  "history": [
+    {
+      "from": "initialized",
+      "event": "intake_valid",
+      "to": "running",
+      "gate": null,
+      "at": "2026-12-16T16:14:10+00:00"
+    },
+    {
+      "from": "running",
+      "event": "gate_reached",
+      "to": "awaiting_human_gate",
+      "gate": "G0",
+      "at": "2026-12-16T16:14:10+00:00"
+    },
+    {
+      "from": "awaiting_human_gate",
+      "event": "gate_approved",
+      "to": "running",
+      "gate": "G0",
+      "at": "2026-12-16T16:17:07+00:00"
+    },
+    {
+      "from": "running",
+      "event": "gate_reached",
+      "to": "awaiting_human_gate",
+      "gate": "G1",
+      "at": "2026-12-16T16:22:32+00:00"
+    },
+    {
+      "from": "awaiting_human_gate",
+      "event": "gate_approved",
+      "to": "running",
+      "gate": "G1",
+      "at": "2026-12-16T16:56:57+00:00"
+    },
+    {
+      "from": "running",
+      "event": "gate_reached",
+      "to": "awaiting_human_gate",
+      "gate": "G2",
+      "at": "2026-12-16T19:25:28+00:00"
+    },
+    {
+      "from": "awaiting_human_gate",
+      "event": "gate_approved",
+      "to": "running",
+      "gate": "G2",
+      "at": "2026-12-17T05:30:26+00:00"
+    },
+    {
+      "from": "running",
+      "event": "publish_completed",
+      "to": "published",
+      "gate": null,
+      "at": "2026-12-17T05:31:12+00:00"
+    }
+  ],
+  "updated_at": "2026-12-17T05:31:12+00:00"
+}

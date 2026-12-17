@@ -1,0 +1,93 @@
+{
+  "task_id": "TASK-S03-021",
+  "run_id": "20261216-concurrency-research",
+  "stage": "S3",
+  "skill": "drp-researcher",
+  "agent": "researcher",
+  "section_id": "S21",
+  "status": "ready",
+  "attempt": 1,
+  "budget": {
+    "searches": 17,
+    "fetches": 17
+  },
+  "write_scope": [
+    "notes/S21.md",
+    "notes/S21.claims.jsonl"
+  ],
+  "input_contract": {
+    "section_id": "S21",
+    "questions": [
+      {
+        "id": "Q-S21-01",
+        "type": "definition",
+        "question": "«Backpressure: định nghĩa và Little's law» chính xác là gì, gồm những khái niệm con nào và không bao gồm gì?"
+      },
+      {
+        "id": "Q-S21-02",
+        "type": "mechanism",
+        "question": "Cơ chế nào khiến «Backpressure: định nghĩa và Little's law» xảy ra và diễn tiến theo những bước nào?"
+      },
+      {
+        "id": "Q-S21-03",
+        "type": "example",
+        "question": "Ví dụ cụ thể nào (có số liệu hoặc trace) minh họa «Backpressure: định nghĩa và Little's law» và kết quả đo được?"
+      },
+      {
+        "id": "Q-S21-04",
+        "type": "tradeoff",
+        "question": "Đánh đổi nào khi chọn «Backpressure: định nghĩa và Little's law» thay vì phương án thay thế, theo tiêu chí nào?"
+      },
+      {
+        "id": "Q-S21-05",
+        "type": "pitfall",
+        "question": "Sai lầm phổ biến nào khi áp dụng «Backpressure: định nghĩa và Little's law» và hậu quả của nó?"
+      },
+      {
+        "id": "Q-S21-06",
+        "type": "history",
+        "question": "«Backpressure: định nghĩa và Little's law» xuất phát từ bối cảnh lịch sử và thiết kế nào, và đã tiến hóa ra sao?"
+      },
+      {
+        "id": "Q-S21-07",
+        "type": "comparison",
+        "question": "«Backpressure: định nghĩa và Little's law» so với các mô hình hoặc triển khai khác ở những điểm nào?"
+      },
+      {
+        "id": "Q-S21-08",
+        "type": "open_problem",
+        "question": "Vấn đề nào còn mở với «Backpressure: định nghĩa và Little's law» trong nghiên cứu và thực tiễn?"
+      },
+      {
+        "id": "Q-S21-09",
+        "type": "mechanism",
+        "question": "Backpressure giải quyết vấn đề gì mà tăng buffer không giải quyết?"
+      },
+      {
+        "id": "Q-S21-10",
+        "type": "tradeoff",
+        "question": "Little's law nói số việc trong hệ bằng tích tốc độ đến và thời gian nằm lại như thế nào?"
+      }
+    ],
+    "key_questions": [
+      "Q-S21-01",
+      "Q-S21-09"
+    ],
+    "constraints": {
+      "sources_per_section_min": 12,
+      "min_sources_per_claim": 2,
+      "allowed_tiers": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "recency_window_years": null
+    }
+  },
+  "output_contract": {
+    "notes": "notes/S21.md",
+    "claims_shard": "notes/S21.claims.jsonl"
+  },
+  "created_at": "2026-12-16T16:58:55+00:00",
+  "updated_at": "2026-12-16T16:58:55+00:00"
+}

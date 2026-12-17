@@ -1,0 +1,186 @@
+{
+  "tool": "run_gates",
+  "skill": "drp-quality-gates",
+  "status": "fail",
+  "summary": {
+    "total": 14,
+    "pass": 8,
+    "fail": 1,
+    "error": 0,
+    "skipped": 5
+  },
+  "gates": [
+    {
+      "id": "QG-01",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "100% in_scope được ánh xạ",
+      "measured": "9/9",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-02",
+      "scope": "run",
+      "status": "fail",
+      "threshold": "0 chu trình; 0 forward reference",
+      "measured": "cycle=False; topo_violations=0; forward_refs=108",
+      "evidence": "Race condition dùng ở S01 trước S02; Critical section dùng ở S01 trước S02; Mutual exclusion dùng ở S01 trước S02; Data race dùng ở S01 trước S03; Data race dùng ở S02 trước S03; Happens-before dùng ở S01 trước S03; Happens-before dùng ở S02 trước S03; Read-modify-write dùng ở S01 trước S04; Read-modify-write dùng ở S02 trước S04; Read-modify-write dùng ở S03 trước S04; Mutex dùng ở S01 trước S05; Mutex dùng ở S02 trước S05; Mutex dùng ở S04 trước S05; Invariant dùng ở S01 trước S05; Invariant dùng ở S02 trước S05; Invariant dùng ở S03 trước S05; Invariant dùng ở S04 trước S05; Compare-and-swap dùng ở S04 trước S06; Spinlock dùng ở S01 trước S06; Spinlock dùng ở S05 trước S06; Contention dùng ở S02 trước S06; Contention dùng ở S03 trước S06; Contention dùng ở S04 trước S06; Contention dùng ở S05 trước S06; Memory model dùng ở S01 trước S07; Memory model dùng ở S02 trước S07; Memory model dùng ở S03 trước S07; Memory model dùng ở S04 trước S07; Sequential consistency dùng ở S04 trước S07; Sequential consistency dùng ở S06 trước S07; Visibility dùng ở S02 trước S07; Visibility dùng ở S03 trước S07; Visibility dùng ở S04 trước S07; Visibility dùng ở S05 trước S07; Visibility dùng ở S06 trước S07; Reordering dùng ở S01 trước S08; Reordering dùng ở S03 trước S08; Reordering dùng ở S07 trước S08; Memory barrier dùng ở S07 trước S08; Acquire semantics dùng ở S06 trước S09; Acquire semantics dùng ở S07 trước S09; Release semantics dùng ở S05 trước S09; Cache coherence dùng ở S07 trước S10; Cache coherence dùng ở S08 trước S10; Deadlock dùng ở S01 trước S11; Deadlock dùng ở S02 trước S11; Deadlock dùng ở S03 trước S11; Deadlock dùng ở S05 trước S11; Deadlock dùng ở S06 trước S11; Coffman conditions dùng ở S01 trước S12; Coffman conditions dùng ở S11 trước S12; Lock ordering dùng ở S01 trước S14; Lock ordering dùng ở S05 trước S14; Lock ordering dùng ở S11 trước S14; Lock ordering dùng ở S12 trước S14; Lock ordering dùng ở S13 trước S14; Thread pool dùng ở S01 trước S17; Thread pool dùng ở S16 trước S17; Work stealing dùng ở S16 trước S19; Bounded queue dùng ở S16 trước S20; Bounded queue dùng ở S17 trước S20; Backpressure dùng ở S01 trước S21; Backpressure dùng ở S16 trước S21; Backpressure dùng ở S20 trước S21; Little's law dùng ở S18 trước S21; Event loop dùng ở S01 trước S25; Event loop dùng ở S16 trước S25; Event loop dùng ở S17 trước S25; Event loop dùng ở S20 trước S25; Event loop dùng ở S22 trước S25; Event loop dùng ở S23 trước S25; Event loop dùng ở S24 trước S25; Continuation dùng ở S12 trước S27; Continuation dùng ở S16 trước S27; Continuation dùng ở S19 trước S27; Continuation dùng ở S23 trước S27; Continuation dùng ở S25 trước S27; Continuation dùng ở S26 trước S27; Await point dùng ở S01 trước S28; Await point dùng ở S27 trước S28; Check-then-act dùng ở S01 trước S29; Check-then-act dùng ở S02 trước S29; Check-then-act dùng ở S04 trước S29; Check-then-act dùng ở S28 trước S29; Async mutex dùng ở S05 trước S30; Async mutex dùng ở S28 trước S30; Cancellation dùng ở S03 trước S33; Cancellation dùng ở S04 trước S33; Cancellation dùng ở S05 trước S33; Cancellation dùng ở S13 trước S33; Cancellation dùng ở S14 trước S33; Cancellation dùng ở S17 trước S33; Cancellation dùng ở S18 trước S33; Cancellation dùng ở S23 trước S33; Cancellation dùng ở S24 trước S33; Cancellation dùng ở S27 trước S33; Cancellation dùng ở S28 trước S33; Cancellation dùng ở S29 trước S33; Cancellation dùng ở S30 trước S33; Cancellation dùng ở S32 trước S33; ThreadSanitizer dùng ở S03 trước S35; ThreadSanitizer dùng ở S29 trước S35; Lockdep dùng ở S01 trước S36; Lockdep dùng ở S11 trước S36; Lockdep dùng ở S12 trước S36; Lockdep dùng ở S13 trước S36; Lockdep dùng ở S15 trước S36; Structured concurrency dùng ở S33 trước S44",
+      "routed_to": [
+        "S1",
+        "S5",
+        "drp-glossary-manager"
+      ],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-05",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "100% key >= 0.8 hoặc nhãn; <= 5% nhãn",
+      "measured": "633/633 đạt; 1.7% nhãn",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-06",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": ">= 2 domain gốc; >= 1 T1/T2",
+      "measured": "45/45 chương đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-08",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "mỗi chương trong [min x 0.9, max x 1.1]",
+      "measured": "45/45 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-09",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% chương đủ mục PHẢI theo block-policy",
+      "measured": "45/45 đạt",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-10",
+      "scope": "run",
+      "status": "pass",
+      "threshold": "0 trích > 15 từ; <= 2% tổng từ",
+      "measured": "0 vi phạm",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "",
+      "delegated_to": null,
+      "partial": false
+    },
+    {
+      "id": "QG-13",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% thành phần bắt buộc theo depth_level",
+      "measured": "45/45 chương đạt cấu trúc",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Heuristic cấu trúc; Reviewer xác nhận ngữ nghĩa",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-14",
+      "scope": "chapter",
+      "status": "pass",
+      "threshold": "100% citation truy vết được (subset; fidelity mẫu do Critic/Reviewer)",
+      "measured": "0 citation không truy vết",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Phần mẫu câu không nguồn cần LLM",
+      "delegated_to": null,
+      "partial": true
+    },
+    {
+      "id": "QG-03",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": ">= 95% đoạn có citation; 100% key",
+      "measured": "structural subset đã có trong drp-citation-validator",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Cần mẫu LLM để xác định đoạn chứa claim",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-04",
+      "scope": "run",
+      "status": "skipped",
+      "threshold": ">= 98% URL 2xx; 100% citation có trong 99-sources",
+      "measured": "index subset đã có trong drp-citation-validator",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Kiểm HTTP cần network adapter",
+      "delegated_to": "drp-citation-validator",
+      "partial": false
+    },
+    {
+      "id": "QG-07",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "0 mâu thuẫn mở không nêu",
+      "measured": "0 conflicted claims",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Cần Reviewer đánh giá cách trình bày",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-11",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "100% chương áp dụng đạt ngưỡng tự kiểm tra",
+      "measured": "presence đã kiểm bởi QG-09",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Chất lượng câu hỏi tự kiểm tra cần phán đoán",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    },
+    {
+      "id": "QG-12",
+      "scope": "chapter",
+      "status": "skipped",
+      "threshold": "trung bình >= 4.0; không chương < 3",
+      "measured": "chưa chấm",
+      "evidence": "",
+      "routed_to": [],
+      "reason": "Rubric 1-5 do Reviewer chấm",
+      "delegated_to": "drp-reviewer",
+      "partial": false
+    }
+  ]
+}

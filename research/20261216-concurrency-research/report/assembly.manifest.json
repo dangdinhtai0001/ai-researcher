@@ -1,0 +1,286 @@
+{
+  "run_id": "20261216-concurrency-research",
+  "version": "1.0.0",
+  "assembled_at": "2026-12-16T19:25:28+00:00",
+  "output_profile": "report",
+  "citation_style": "numeric",
+  "references": 1317,
+  "order": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "S23",
+    "S24",
+    "S25",
+    "S26",
+    "S27",
+    "S28",
+    "S29",
+    "S30",
+    "S31",
+    "S32",
+    "S33",
+    "S34",
+    "S35",
+    "S36",
+    "S37",
+    "S38",
+    "S39",
+    "S40",
+    "S41",
+    "S42",
+    "S43",
+    "S44",
+    "S45"
+  ],
+  "chapters": [
+    {
+      "section": "S01",
+      "file": "report/S01-dong-thoi-la-gi.md",
+      "sha256": "8636854256aa939489a06ddadcff64d22b7b88ceeaf8700ad3663aac0da8d5db"
+    },
+    {
+      "section": "S02",
+      "file": "report/S02-race-condition-critical-section.md",
+      "sha256": "c1bf55390f00ede2ecec7d1a12ccd7a0184cd1c06de8e94fc3ed2ac3b213b8e4"
+    },
+    {
+      "section": "S03",
+      "file": "report/S03-data-race-vs-race-condition.md",
+      "sha256": "a687023c067c674bed203544541c372b1706debf8c2e9cd20be9175cc8f40a3f"
+    },
+    {
+      "section": "S04",
+      "file": "report/S04-atomicity.md",
+      "sha256": "4f9f81230182cb683062b7966ef086988c202fbb4f088a1c63754e272053d4de"
+    },
+    {
+      "section": "S05",
+      "file": "report/S05-mutex-va-vong-doi-khoa.md",
+      "sha256": "f006c960309c531e626330775754c9c16f969eead80c3e470878312364dccfdc"
+    },
+    {
+      "section": "S06",
+      "file": "report/S06-atomic-vs-mutex.md",
+      "sha256": "e296e63e620a23139a8ffa55452544f75794a6730a8fc7baacd294d46e98fee2"
+    },
+    {
+      "section": "S07",
+      "file": "report/S07-memory-model-sc-hb.md",
+      "sha256": "e3976df5adbd60ad7c5d50951553eb9de0adb5c0e486fe5383025917f0e42506"
+    },
+    {
+      "section": "S08",
+      "file": "report/S08-reordering-compiler-cpu.md",
+      "sha256": "3fa4f0c429b3156dffb44c4d5b1e0090057ebdfdbbd6a67a8156ef7bd1a3e56e"
+    },
+    {
+      "section": "S09",
+      "file": "report/S09-memory-ordering.md",
+      "sha256": "7d439c16b5e578a33e5517ec05bb80b5768c515a7c0f5a0a9ae4bc080e88360a"
+    },
+    {
+      "section": "S10",
+      "file": "report/S10-visibility-cache-coherence.md",
+      "sha256": "e2e65480c37bdb9a0b119a2f74adc9859353d05bf63560c39cffcb60c60fabdf"
+    },
+    {
+      "section": "S11",
+      "file": "report/S11-deadlock-wait-cycle.md",
+      "sha256": "729893e6809bd47f14fb7323d4566c035491df0cb21cc944cbaffa73cfd4ad19"
+    },
+    {
+      "section": "S12",
+      "file": "report/S12-bon-dieu-kien-coffman.md",
+      "sha256": "9e3bd220bd4523e16e34385745203a91537bbc2a95da23616bd659b9c223bddd"
+    },
+    {
+      "section": "S13",
+      "file": "report/S13-deadlock-handling.md",
+      "sha256": "3494fa7bd444082542dcfe55a5ffd09717fb14c0bc3c4dff1d8baf283aa0b4a7"
+    },
+    {
+      "section": "S14",
+      "file": "report/S14-lock-ordering.md",
+      "sha256": "c68cc1478292af730a259d83a21907eb8ce34d3f92e91eda725d911b852dbbf6"
+    },
+    {
+      "section": "S15",
+      "file": "report/S15-lock-ordering-practice.md",
+      "sha256": "e6b53d51085a048c310d63897106b028e1a692b793f1d98261a0660eac0569f0"
+    },
+    {
+      "section": "S16",
+      "file": "report/S16-deadlock-khong-mutex.md",
+      "sha256": "11003b7a8e4070f9a6ee166b2ea0e5593617d46bdd57ded5e1b6d2edc9ecee62"
+    },
+    {
+      "section": "S17",
+      "file": "report/S17-thread-pool-architecture.md",
+      "sha256": "44bb58929147a6c3010620004640eaa99305a3dd9f1d6597078514590f2ea155"
+    },
+    {
+      "section": "S18",
+      "file": "report/S18-thread-pool-sizing.md",
+      "sha256": "7166a2047b73789d56e1f21ce84becec319b81fe75f4b9ffa36ce2609b35348d"
+    },
+    {
+      "section": "S19",
+      "file": "report/S19-work-stealing-fork-join.md",
+      "sha256": "ccd4073f2aef57b9851de870f2acadd486129b1986a23f0087f6cac54f5752d5"
+    },
+    {
+      "section": "S20",
+      "file": "report/S20-task-queues.md",
+      "sha256": "7a5297957d31575160b5a3014194f7ec590efcd9663ba192edd57c6089450c47"
+    },
+    {
+      "section": "S21",
+      "file": "report/S21-backpressure-littles-law.md",
+      "sha256": "34a8f49fb9419eec902b2147d859315e17da73b1e777522f95f250c0d7b03526"
+    },
+    {
+      "section": "S22",
+      "file": "report/S22-backpressure-co-che.md",
+      "sha256": "3ae673d1f04a477df2c7611965b1ca5e8757c839b39a5d05aae7d60043e9393e"
+    },
+    {
+      "section": "S23",
+      "file": "report/S23-thread-pool-exhaustion.md",
+      "sha256": "0f32706a855a15f01550b4b7e00e12421f340d30131c6f1510fdd96f422a91bb"
+    },
+    {
+      "section": "S24",
+      "file": "report/S24-backpressure-failure.md",
+      "sha256": "94cfdc8a8e530fc8af3c6929464cfcdb1d4b198667db3f9680906216aa34802e"
+    },
+    {
+      "section": "S25",
+      "file": "report/S25-event-loop-reactor.md",
+      "sha256": "1740508a3a9bd6594552486036e952535ed37cfd5608af0f34426df956ef2f16"
+    },
+    {
+      "section": "S26",
+      "file": "report/S26-node-event-loop.md",
+      "sha256": "144d1e2d9ceff8652d3abc6891dd4683b66ab09e9e5fd2bb047fc5b146fb4602"
+    },
+    {
+      "section": "S27",
+      "file": "report/S27-continuation-state-machine.md",
+      "sha256": "0ce0a69ea798529d125471fad8a395561956d18b0ab2992abe06299c9768f44d"
+    },
+    {
+      "section": "S28",
+      "file": "report/S28-await-interleaving.md",
+      "sha256": "a24e243f25cc72e43832d209820baa1c8d8b2d8fee17d113690548f73098fc5c"
+    },
+    {
+      "section": "S29",
+      "file": "report/S29-async-race-patterns.md",
+      "sha256": "228414e533fa94e97533e3f87c6b274e5065983ff583404d2d280b20ddbae05c"
+    },
+    {
+      "section": "S30",
+      "file": "report/S30-critical-section-await.md",
+      "sha256": "7a38baec1702778d87c73aa0e4409402c3c514c18e16b7c630f87bbc2224cd79"
+    },
+    {
+      "section": "S31",
+      "file": "report/S31-event-loop-blocking.md",
+      "sha256": "7612df8e25fe4b470840b9e279a3551877f39cbfbc5591c84265cf98511831da"
+    },
+    {
+      "section": "S32",
+      "file": "report/S32-backpressure-event-loop.md",
+      "sha256": "ac839e41316d294e88bfc0b916df9cd8d4be68363003aed8c830d6d45ffe2b50"
+    },
+    {
+      "section": "S33",
+      "file": "report/S33-cancellation-timeout-race.md",
+      "sha256": "8fcc07524a5917bbbf3670366dbf2e3f2d17facc0901541f1a0dd4fcdfbd6295"
+    },
+    {
+      "section": "S34",
+      "file": "report/S34-multithreaded-event-loop.md",
+      "sha256": "2a54b742690684abcaada2d6df79abe5d4fb43bf3e82c79182b016e3f7aa4f85"
+    },
+    {
+      "section": "S35",
+      "file": "report/S35-chan-doan-race-condition.md",
+      "sha256": "f564601d8f58173811d27512c0e3ded71aff3a40847abe5783cae0afb2f58c95"
+    },
+    {
+      "section": "S36",
+      "file": "report/S36-deadlock-diagnosis.md",
+      "sha256": "90d8a54ded32796cd9aabf041006d2f07e046e3b7c19e0ce5d1159575aebce6d"
+    },
+    {
+      "section": "S37",
+      "file": "report/S37-request-counter-race.md",
+      "sha256": "a81f6609fae3f471ec3e0a1cf5653dc680485adfebe92b5eeb5e56a22a106138"
+    },
+    {
+      "section": "S38",
+      "file": "report/S38-bank-transfer-deadlock.md",
+      "sha256": "be6800298f3ce03f1d64b7239b16f23bd62b90b5498fbeae82e9dd40e0faa61f"
+    },
+    {
+      "section": "S39",
+      "file": "report/S39-thread-pool-exhaustion.md",
+      "sha256": "774c759ffb5d97b0212c5c5d49ba61200f605585096c31c1cb8c76499702437e"
+    },
+    {
+      "section": "S40",
+      "file": "report/S40-backpressure-streaming-pipeline.md",
+      "sha256": "ac079b971360d6193e5a852136fcfc875fb2d6c4ad8c43974a964f480cc621c0"
+    },
+    {
+      "section": "S41",
+      "file": "report/S41-concurrency-models.md",
+      "sha256": "da0b18756be7aa9cfebe6892f18278e868f2afed017fd2d17bae032481fd8700"
+    },
+    {
+      "section": "S42",
+      "file": "report/S42-concurrency-design-checklist.md",
+      "sha256": "24357b994893ea4e6c6d7f53cb04c3e040335954a1e63160c54f8694682a94e4"
+    },
+    {
+      "section": "S43",
+      "file": "report/S43-contention-false-sharing-granularity.md",
+      "sha256": "d48138ae24110fcb880546df66cb00b802ced745770d4d43368fea851f576a9d"
+    },
+    {
+      "section": "S44",
+      "file": "report/S44-async-open-problems.md",
+      "sha256": "3f37f6c5a2762cb0f7054640bf4e0db9e42be67cb1362ee8877a3e849580dfeb"
+    },
+    {
+      "section": "S45",
+      "file": "report/S45-mo-hinh-tu-duy-dong-thoi.md",
+      "sha256": "55f7927804b08d27af431b39fbf2549bcf11c1d07e5cd5371a5d92a0dea233ad"
+    }
+  ],
+  "glossary_entries": 45,
+  "sources": 446,
+  "limitation_report": true,
+  "warnings": []
+}
